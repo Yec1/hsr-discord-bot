@@ -123,9 +123,9 @@ export async function setUserBgPref(
 	bgUrl: string | null
 ): Promise<void> {
 	if (bgUrl === null) {
-		database.delete(`hsr_bg_pref_${userId}`);
+		await database.delete(`hsr_bg_pref_${userId}`);
 	} else {
-		database.set(`hsr_bg_pref_${userId}`, bgUrl);
+		await database.set(`hsr_bg_pref_${userId}`, bgUrl);
 	}
 }
 

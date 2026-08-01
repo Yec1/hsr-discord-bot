@@ -1,9 +1,10 @@
 import { client, cluster } from "@/index.js";
-import { Events, WebhookClient, EmbedBuilder, Guild } from "discord.js";
+import { Events, EmbedBuilder, Guild } from "discord.js";
 import moment from "moment";
 import { loadConfig } from "@/utilities/core/config.js";
+import { createWebhookClient } from "@/utilities/core/webhook.js";
 const config = loadConfig();
-const webhook = new WebhookClient({ url: config.JLWEBHOOK || "" });
+const webhook = createWebhookClient(config.JLWEBHOOK);
 
 client.on(Events.GuildDelete, async (guild: Guild) => {
 	let totalGuilds = client.guilds.cache.size;
@@ -19,7 +20,8 @@ client.on(Events.GuildDelete, async (guild: Guild) => {
 		totalGuilds = client.guilds.cache.size;
 	}
 
-	webhook.send({
+	if (!webhook) return;
+	void webhook.send({
 		embeds: [
 			new EmbedBuilder()
 				.setColor("#ED4245")
@@ -57,5 +59,5 @@ client.on(Events.GuildDelete, async (guild: Guild) => {
 				})
 				.setTimestamp()
 		]
-	});
+	}).catch(console.error);
 });

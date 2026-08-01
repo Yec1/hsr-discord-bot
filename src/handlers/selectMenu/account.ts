@@ -15,7 +15,14 @@ import {
 import type { TranslationFunction } from "@/types/index.js";
 
 function getCookieValue(cookie: string, key: string): string {
-	return cookie.match(new RegExp(`${key}=([^;]+)`))?.[1]?.trim() ?? "";
+	const keys = key === "account_mid_v2"
+		? ["account_mid_v2", "ltmid_v2", "account_id_v2"]
+		: [key];
+	for (const candidate of keys) {
+		const value = cookie.match(new RegExp(`${candidate}=([^;]+)`))?.[1]?.trim();
+		if (value) return value;
+	}
+	return "";
 }
 
 export async function handleAccountAction(
@@ -40,7 +47,10 @@ export async function handleAccountAction(
 		return;
 	}
 
-	if (customId === "account_EditAccountSelect") {
+	if (
+		customId === "account_EditAccountSelect" ||
+		customId === "account_SetUserCookieSelect"
+	) {
 		const accountIndex = value;
 		const cookie = accounts[Number(accountIndex)]?.cookie ?? "";
 		const fields = [
@@ -55,16 +65,16 @@ export async function handleAccountAction(
 				.setCustomId(`cookie_set-${accountIndex}`)
 				.setTitle(tr("account_SetUserCookie"))
 				.addComponents(
-					...fields.map(([id, label]) =>
-						new ActionRowBuilder<TextInputBuilder>().addComponents(
-							new TextInputBuilder()
-								.setCustomId(id)
-								.setLabel(label)
-								.setStyle(TextInputStyle.Short)
-								.setRequired(true)
-								.setValue(getCookieValue(cookie, id))
-						)
-					)
+					...fields.map(([id, label]) => {
+						const input = new TextInputBuilder()
+							.setCustomId(id)
+							.setLabel(label)
+							.setStyle(TextInputStyle.Short)
+							.setRequired(true);
+						const currentValue = getCookieValue(cookie, id);
+						if (currentValue) input.setValue(currentValue);
+						return new ActionRowBuilder<TextInputBuilder>().addComponents(input);
+					})
 				)
 		);
 		return;

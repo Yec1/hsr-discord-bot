@@ -118,6 +118,10 @@ export function loadConfig(): Config {
 		);
 	}
 
+	merged.TEST_TOKEN ||= merged.TOKEN;
+	merged.DEVIDS ||= [];
+	merged.WEBSERVER_PORT ||= 3000;
+
 	config = merged;
 	return config;
 }

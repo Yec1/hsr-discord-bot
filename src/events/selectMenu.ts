@@ -47,6 +47,10 @@ import {
 import {
 	handleForgottenHall as handleForgottenHallAction
 } from "../handlers/selectMenu/forgottenHall.js";
+import {
+	getBgPool,
+	setUserBgPref
+} from "@/utilities/hsr/wallpaperManager.js";
 import Queue from "queue";
 
 const DRAW_QUEUE_MAX = 50;
@@ -60,6 +64,69 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 	const { locale, customId, values } = interaction;
 	const userLocale = await getUserLang(interaction.user.id);
 	const tr = createTranslator(userLocale || toI18nLang(locale) || "en");
+	const runHandler = async (task: Promise<void>): Promise<void> => {
+		try {
+			await task;
+		} catch (error) {
+			console.error("Select menu handler failed:", error);
+			await interaction.editReply({
+				embeds: [
+					new EmbedBuilder()
+						.setColor("#E76161")
+						.setTitle(tr("DrawError"))
+				],
+				components: []
+			}).catch(() => {});
+		}
+	};
+
+	if (customId.startsWith("profilebg_select:")) {
+		const ownerId = customId.slice("profilebg_select:".length);
+		if (ownerId !== interaction.user.id) {
+			await interaction.reply({
+				content: "這個選單不屬於你。",
+				flags: MessageFlags.Ephemeral
+			});
+			return;
+		}
+
+		await interaction.deferUpdate();
+		try {
+			const selection = values[0];
+			let bgUrl: string | null;
+			if (selection === "random") {
+				bgUrl = null;
+			} else if (selection?.startsWith("fixed:")) {
+				const index = Number(selection.slice("fixed:".length));
+				const pool = await getBgPool();
+				bgUrl = Number.isInteger(index) && index >= 0 ? pool[index]?.url ?? null : null;
+				if (!bgUrl) throw new Error("找不到所選背景圖片");
+			} else {
+				throw new Error("無效的背景圖片選項");
+			}
+
+			await setUserBgPref(ownerId, bgUrl);
+			await interaction.editReply({
+				embeds: [
+					new EmbedBuilder()
+						.setColor("#7B8CDE")
+						.setTitle("已更新個人簡介背景")
+						.setDescription(bgUrl ? "已固定選擇的背景圖片。" : "已切換為每日隨機背景。")
+				],
+				components: []
+			});
+		} catch (error) {
+			await interaction.editReply({
+				embeds: [
+					new EmbedBuilder()
+						.setColor("#E76161")
+						.setTitle("背景圖片設定失敗")
+				],
+				components: []
+			}).catch(() => {});
+		}
+		return;
+	}
 
 	if (
 		!customId.startsWith("account") &&
@@ -69,16 +136,19 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 		!customId.startsWith("news") &&
 		!customId.startsWith("guide") &&
 		customId !== "forgottenHall_Floor"
-	)
+	) {
 		await interaction.update({}).catch(() => {});
+		return;
+	}
+
 	if (customId.startsWith("guide") && values[0])
-		handleGuide(interaction, tr, values[0]);
+		await runHandler(handleGuide(interaction, tr, values[0]));
 	if (customId.startsWith("news") && values[0])
-		handleNewsAction(interaction, tr, values[0]);
+		await runHandler(handleNewsAction(interaction, tr, values[0]));
 	if (customId.startsWith("leaderboard") && values[0])
-		handleLeaderboardAction(interaction, tr, values[0]);
+		await runHandler(handleLeaderboardAction(interaction, tr, values[0]));
 	if (customId.startsWith("account") && values[0])
-		handleAccountAction(interaction, tr, customId, values[0]);
+		await runHandler(handleAccountAction(interaction, tr, customId, values[0]));
 	if (customId === "account_AddAccount") {
 		await interaction.showModal(
 			new ModalBuilder()
@@ -99,51 +169,48 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 		);
 		return;
 	}
-	if (customId == "forgottenHall_Floor" && values[0])
-		handleForgottenHallAction(
+	if (customId === "forgottenHall_Floor" && values[0])
+		await runHandler(handleForgottenHallAction(
 			interaction,
 			tr,
 			values[0],
 			drawQueue,
 			DRAW_QUEUE_MAX
-		);
+		));
 	if (customId.startsWith("profile_SelectCharacter") && values[0]) {
 		const v = values[0];
 		if (v.startsWith("__prev__:") || v.startsWith("__next__:")) {
 			// value 格式: __prev__:{uid}:{userId}:{accountIndex}:{useAllCharacters}:{currentPage}
-			// 或        __next__:...
 			const parts = v.split(":");
-			// parts[0] = __prev__ or __next__, [1]=uid, [2]=userId, [3]=accountIndex, [4]=useAllCharacters, [5]=currentPage
 			const direction = parts[0] === "__prev__" ? -1 : 1;
 			const uid = parts[1] ?? "";
 			const userId = parts[2] ?? "";
 			const accountIndex = parseInt(parts[3] ?? "0");
 			const useAllCharacters = parts[4] === "true";
 			const currentPage = parseInt(parts[5] ?? "0");
-			const newPage = currentPage + direction;
-			await handlePageTurn(
+			await runHandler(handlePageTurn(
 				interaction,
 				tr,
 				uid,
 				userId,
 				accountIndex,
 				useAllCharacters,
-				newPage
-			);
+				currentPage + direction
+			));
 		} else {
-			handleSelectCharacter(interaction, tr, v);
+			await runHandler(handleSelectCharacter(interaction, tr, v));
 		}
 	}
 	if (customId.startsWith("profile_Filter")) {
 		const [_, userId, accountIndex] = customId.split("-");
 		if (userId && accountIndex) {
-			handleProfileFilter(
+			await runHandler(handleProfileFilter(
 				interaction,
 				tr,
 				userId,
 				parseInt(accountIndex),
 				values
-			);
+			));
 		}
 	}
 });

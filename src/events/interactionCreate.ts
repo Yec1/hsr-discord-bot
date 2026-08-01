@@ -3,7 +3,6 @@ import {
 	ApplicationCommandOptionType,
 	Events,
 	EmbedBuilder,
-	WebhookClient,
 	ChannelType,
 	Interaction,
 	ContextMenuCommandInteraction,
@@ -18,9 +17,10 @@ import {
 	replyOrfollowUp
 } from "@/utilities/index.js";
 import { loadConfig } from "@/utilities/core/config.js";
+import { createWebhookClient } from "@/utilities/core/webhook.js";
 import { drainPendingLogins } from "@/utilities/webhookLogin.js";
 const config = loadConfig();
-const webhook = new WebhookClient({ url: config.CMDWEBHOOK || "" });
+const webhook = createWebhookClient(config.CMDWEBHOOK);
 
 client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 	if (interaction.channel?.type == ChannelType.DM) return;
@@ -33,10 +33,6 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 			toI18nLang(interaction.locale) ||
 			"en"
 	);
-
-	if (interaction.isButton()) {
-		await interaction.deferUpdate().catch(() => {});
-	}
 
 	if (interaction.isCommand()) {
 		const command = commands.slash.get(interaction.commandName);
@@ -118,7 +114,7 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 			// 	});
 			// }
 
-			webhook.send({
+			if (webhook) void webhook.send({
 				embeds: [
 					new EmbedBuilder()
 						.setTimestamp()
@@ -147,7 +143,7 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 							inline: true
 						})
 				]
-			});
+			}).catch(console.error);
 		} catch (e) {
 			console.error(e);
 			new Logger("指令").error(`錯誤訊息：${(e as Error).message}`);

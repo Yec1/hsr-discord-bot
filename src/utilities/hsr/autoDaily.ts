@@ -4,6 +4,7 @@ import { QuickDB } from "quick.db";
 import { EmbedBuilder, WebhookClient, Client, AttachmentBuilder } from "discord.js";
 import { HonkaiStarRail, LanguageEnum } from "@yeci226/hoyoapi";
 import Logger from "@/utilities/core/logger.js";
+import { createWebhookClient } from "@/utilities/core/webhook.js";
 import { createTranslator } from "@/utilities/core/i18n.js";
 import {
 	getUserCookie,
@@ -90,14 +91,14 @@ const LANGUAGE_MAPPING: LanguageMapping = {
 class AutoDailySignSystem {
 	private client: Client;
 	private db: QuickDB;
-	private webhook: WebhookClient;
+	private webhook: WebhookClient | null;
 	private logger: Logger;
 	private stats: Stats;
 
-	constructor(client: Client, webhookUrl: string) {
+	constructor(client: Client, webhookUrl?: string) {
 		this.client = client;
 		this.db = database;
-		this.webhook = new WebhookClient({ url: webhookUrl });
+		this.webhook = createWebhookClient(webhookUrl);
 		this.logger = new Logger("自動簽到");
 		this.stats = { total: 0, success: 0, failed: 0, signed: 0, skipped: 0 };
 	}
@@ -112,9 +113,7 @@ class AutoDailySignSystem {
 	}
 
 	async initialize(): Promise<void> {
-		if (!this.webhook?.url) {
-			throw new Error("無效的 webhook 配置");
-		}
+		if (!this.webhook) this.logger.warn("未設定統計 webhook，略過統計通知");
 	}
 
 	getLanguage(locale: string): LanguageEnum {
@@ -606,7 +605,7 @@ class AutoDailySignSystem {
 			.setTimestamp()
 			.addFields(this.buildStatsFields(duration, averageTime));
 
-		await this.webhook.send({ embeds: [statsEmbed] });
+		if (this.webhook) await this.webhook.send({ embeds: [statsEmbed] });
 	}
 
 	buildStatsFields(duration: number, averageTime: number) {
