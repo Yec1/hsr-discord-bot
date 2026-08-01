@@ -1,7 +1,7 @@
 import type { EnkaAvatarDetail, EnkaFlatProperty, EnkaHsrResponse, EnkaRelic } from "@/types/enkaHsr.js";
 import type { PlayerData, ProfileAttribute, ProfileCharacter, ProfileRelic, ProfileSkill } from "@/types/hsrProfile.js";
 import type { StarRailResBundle } from "./starRailRes.js";
-import { isVisibleProfileSkill } from "./profileSkills.js";
+import { filterVisibleProfileSkills, isVisibleProfileSkill } from "./profileSkills.js";
 
 const PROPERTY_TYPE: Record<string, number> = {
 	PhysicalAddedRatio: 12, FireAddedRatio: 14, IceAddedRatio: 16, ThunderAddedRatio: 18,
@@ -213,23 +213,23 @@ function pointType(skill: any): number {
 }
 
 function mapSkills(raw: EnkaAvatarDetail, charMeta: any, resources: StarRailResBundle): ProfileSkill[] {
-	return (charMeta?.skills ?? [])
+	return filterVisibleProfileSkills((charMeta?.skills ?? [])
 		.filter((skillId: string) => isVisibleProfileSkill(resources.characterSkills[skillId] ?? {}))
 		.map((skillId: string) => {
-		const skill = resources.characterSkills[skillId] ?? {};
-		const sourceTree = (raw.skillTreeList ?? []).find(node =>
-			(resources.characterSkillTrees[String(node.pointId)]?.level_up_skills ?? []).some((entry: any) => String(entry.id) === skillId)
-		);
-		return {
-			id: skillId,
-			point_type: pointType(skill),
-			icon: skill.icon,
-			type: skill.type,
-			type_text: skill.type_text || SKILL_TYPE_LABELS[skill.type] || skill.name,
-			level: sourceTree?.level ?? 1,
-			is_activated: Boolean(sourceTree)
-		};
-	});
+			const skill = resources.characterSkills[skillId] ?? {};
+			const sourceTree = (raw.skillTreeList ?? []).find(node =>
+				(resources.characterSkillTrees[String(node.pointId)]?.level_up_skills ?? []).some((entry: any) => String(entry.id) === skillId)
+			);
+			return {
+				id: skillId,
+				point_type: pointType(skill),
+				icon: skill.icon,
+				type: skill.type,
+				type_text: skill.type_text || SKILL_TYPE_LABELS[skill.type] || skill.name,
+				level: sourceTree?.level ?? 1,
+				is_activated: Boolean(sourceTree)
+			};
+		}));
 }
 
 function mapCharacter(raw: EnkaAvatarDetail, resources: StarRailResBundle): ProfileCharacter {

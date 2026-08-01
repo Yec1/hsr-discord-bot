@@ -1294,11 +1294,11 @@ async function drawProfileTraces(
 	const servantSkills = filterVisibleProfileSkills(
 		character.servant_detail?.servant_skills || []
 	);
-	const mainSkills: Array<Skill | ServantSkill> = [
+	const mainSkills: Array<Skill | ServantSkill> = filterVisibleProfileSkills([
 		...regularSkills,
 		...specialSkills,
 		...servantSkills
-	];
+	]);
 
 	let majorTraces: Skill[] = allSkills.filter(
 		skill => skill.point_type === 3
