@@ -175,16 +175,19 @@ export default {
 	): Promise<void> {
 		const command = interaction.options.getString("options");
 		const userId = interaction.user.id;
-		const accounts = await getLegacyAccounts(database, userId);
-		const hasAccount = accounts.length > 0;
-
-		if (
+		const needsAccountLookup =
 			command == "ViewAccount" ||
 			command == "EditAccount" ||
-			command == "DeleteAccount"
-		) {
-			await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-			if (!hasAccount)
+			command == "DeleteAccount";
+		const accounts = needsAccountLookup
+			? await getLegacyAccounts(database, userId)
+			: [];
+
+		if (needsAccountLookup) {
+			if (!interaction.deferred && !interaction.replied) {
+				await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+			}
+			if (accounts.length === 0)
 				return failedReply(interaction, tr("account_NoAccount"));
 		}
 
@@ -310,7 +313,7 @@ export default {
 			return;
 		}
 			case "EditAccount":
-				interaction.editReply({
+				await interaction.editReply({
 					components: [
 						new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
 							new StringSelectMenuBuilder()
@@ -333,7 +336,7 @@ export default {
 				} as any);
 				return;
 			case "DeleteAccount":
-				interaction.editReply({
+				await interaction.editReply({
 					components: [
 						new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
 							new StringSelectMenuBuilder()

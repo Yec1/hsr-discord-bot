@@ -241,7 +241,7 @@ export async function failedReply(
 
 	if (description) embed.setDescription(description);
 
-	replyOrfollowUp(interaction, {
+	await replyOrfollowUp(interaction, {
 		embeds: [embed],
 		flags: MessageFlags.Ephemeral
 	});

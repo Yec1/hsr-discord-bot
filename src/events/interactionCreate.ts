@@ -19,25 +19,59 @@ import {
 import { loadConfig } from "@/utilities/core/config.js";
 import { createWebhookClient } from "@/utilities/core/webhook.js";
 import { drainPendingLogins } from "@/utilities/webhookLogin.js";
+import { getInteractionPreflight } from "@/utilities/core/interactionPreflight.js";
 const config = loadConfig();
 const webhook = createWebhookClient(config.CMDWEBHOOK);
 
 client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 	if (interaction.channel?.type == ChannelType.DM) return;
 
-	if (!(await getUserLang(interaction.user.id)))
-		await setupDefaultLang(interaction.user.id, interaction.locale);
+	// Slash/context command routing is handled below. Other interaction types
+	// have their own listeners and must not wait on this command preflight.
+	if (!interaction.isCommand()) return;
+
+	const preflight = interaction.isChatInputCommand()
+		? getInteractionPreflight(interaction)
+		: null;
+
+	if (
+		preflight?.deferBeforeLocale &&
+		!interaction.deferred &&
+		!interaction.replied
+	) {
+		try {
+			await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+		} catch (error: any) {
+			new Logger("指令").error(`初始 ACK 失敗：${error?.message ?? error}`);
+			return;
+		}
+	}
+
+	let userLocale: string | undefined;
+	if (!preflight?.skipLocaleLookup) {
+		try {
+			userLocale = (await getUserLang(interaction.user.id)) ?? undefined;
+			if (!userLocale) {
+				await setupDefaultLang(interaction.user.id, interaction.locale);
+				userLocale = (await getUserLang(interaction.user.id)) ?? undefined;
+			}
+		} catch (error: any) {
+			// Locale persistence is optional; never let a DB failure suppress the
+			// command's own response. Fall back to Discord's interaction locale.
+			new Logger("指令").error(
+				`語言設定讀取失敗：${error?.message ?? error}`
+			);
+		}
+	}
 
 	const tr = createTranslator(
-		(await getUserLang(interaction.user.id)) ||
-			toI18nLang(interaction.locale) ||
-			"en"
+		userLocale || toI18nLang(interaction.locale) || "en"
 	);
 
-	if (interaction.isCommand()) {
+	if (interaction.isChatInputCommand()) {
 		const command = commands.slash.get(interaction.commandName);
 		if (!command)
-			return interaction.followUp({
+			return replyOrfollowUp(interaction, {
 				content: "An error has occured",
 				flags: MessageFlags.Ephemeral
 			});
@@ -53,12 +87,14 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 			} else if (option.value) args.push(option.value);
 		}
 
-		try {
-			// Drain any pending web-logins from Supabase before every command.
-			// Fast no-op when Supabase is unconfigured or queue is empty.
-			await drainPendingLogins(interaction.user.id);
-		} catch {
-			// Never block a command on a queue read failure.
+		if (!preflight?.skipPendingLoginDrain) {
+			try {
+				// Drain any pending web-logins from Supabase before every command.
+				// Fast no-op when Supabase is unconfigured or queue is empty.
+				await drainPendingLogins(interaction.user.id);
+			} catch {
+				// Never block a command on a queue read failure.
+			}
 		}
 
 		try {
