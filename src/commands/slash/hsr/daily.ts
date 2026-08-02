@@ -53,18 +53,6 @@ export default {
 				.setRequired(false)
 				.setAutocomplete(true)
 		)
-		.addUserOption(option =>
-			option
-				.setName("user")
-				.setDescription("...")
-				.setNameLocalizations({
-					"zh-TW": "使用者"
-				})
-				.setDescriptionLocalizations({
-					"zh-TW": "..."
-				})
-				.setRequired(false)
-		)
 		.addStringOption(option =>
 			option
 				.setName("autosign")
@@ -166,11 +154,6 @@ export default {
 		}
 
 		const accountIndex = interaction.options.getString("account") || "0";
-		const user = interaction.options.getUser("user") ?? interaction.user;
-
-		if (user && user.id !== interaction.user.id && !interaction.memberPermissions?.has('Administrator')) {
-			return interaction.editReply({ content: 'You can only perform this action for yourself.' });
-		}
 
 		const auto = interaction.options.getString("autosign");
 		const time = interaction.options.getString("time");
@@ -239,7 +222,7 @@ export default {
 			{
 				interaction,
 				tr,
-				userId: user.id,
+				userId: interaction.user.id,
 				accountIndex: parseInt(accountIndex)
 			},
 			hsr => claimDaily(hsr as any)
