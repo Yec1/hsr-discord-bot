@@ -342,11 +342,19 @@ interface Adapter {
 	): Promise<"sent" | "disabled">;
 	log(message: string): void;
 }
+const CONFIG_TTL = 60000;
+const OWNER_CONFIG_TTL = 5000;
+const IDLE_RECHECK = 15000;
 export class RedeemEngine {
 	store: RedeemStore;
 	private busy = new Set<string>();
 	private notifying = new Set<string>();
 	private configs: Record<string, any> = {};
+	private configsAt = -Infinity;
+	private lastSummary = "";
+	// Pump idle skip: while nothing is due, skip the SQL until this time.
+	private quietUntil = 0;
+	private verified = new Map<string, { at: number; config: any }>();
 	private discovering = false;
 	private discoverAgain = false;
 	private nextRequest = 0;
@@ -358,6 +366,26 @@ export class RedeemEngine {
 	) {
 		this.store = redeemStore(adapter.db);
 	}
+	/** Drop the cached config table; the next tick re-reads it. */
+	invalidateConfigs() {
+		this.configsAt = -Infinity;
+		this.verified.clear();
+		this.quietUntil = 0;
+	}
+	/** Fresh-enough config for one owner (shared by all rows of a burst). */
+	private async ownerConfig(owner: string) {
+		const now = this.now();
+		const hit = this.verified.get(owner);
+		if (hit && now - hit.at < OWNER_CONFIG_TTL) return hit.config;
+		const config = await this.adapter.db.get(`autoRedeem.${owner}`);
+		if (config) this.verified.set(owner, { at: now, config });
+		else {
+			this.verified.delete(owner);
+			delete this.configs[owner];
+			this.configsAt = -Infinity;
+		}
+		return config;
+	}
 	async tick(discover = true) {
 		if (this.discovering) {
 			this.discoverAgain ||= discover;
@@ -365,7 +393,13 @@ export class RedeemEngine {
 		}
 		this.discovering = true;
 		try {
-			this.configs = (await this.adapter.db.get("autoRedeem")) || {};
+			const now = this.now();
+			// Discovery seeds the queue, so it always sees fresh configs; the
+			// per-minute non-discovery tick reuses the parsed table for 60s.
+			if (discover || now - this.configsAt >= CONFIG_TTL) {
+				this.configs = (await this.adapter.db.get("autoRedeem")) || {};
+				this.configsAt = now;
+			}
 			for (const { owner } of this.store.sql
 				.prepare(
 					"SELECT DISTINCT owner FROM auto_redeem_v2 WHERE owner<>''"
@@ -423,7 +457,11 @@ export class RedeemEngine {
 					"SELECT status,COUNT(*) count,MIN(updated_at) oldest FROM auto_redeem_v2 GROUP BY status"
 				)
 				.all();
-			this.adapter.log(`兌換佇列: ${JSON.stringify(summary)}`);
+			const text = JSON.stringify(summary);
+			if (text !== this.lastSummary) {
+				this.lastSummary = text;
+				this.adapter.log(`兌換佇列: ${text}`);
+			}
 		} finally {
 			this.discovering = false;
 			this.pump();
@@ -441,9 +479,18 @@ export class RedeemEngine {
 		if (this.timer) clearTimeout(this.timer);
 		this.timer = undefined;
 	}
-	private pump() {
+	private pump(force = true) {
 		this.stop();
 		const now = this.now();
+		if (force) this.quietUntil = 0;
+		if (now < this.quietUntil) {
+			this.timer = setTimeout(
+				() => this.pump(false),
+				REDEEM_POLICY.globalGap
+			);
+			this.timer.unref?.();
+			return;
+		}
 		const due = this.store.due(now);
 		for (const row of due) {
 			if (
@@ -475,6 +522,21 @@ export class RedeemEngine {
 				"SELECT DISTINCT uid,owner FROM auto_redeem_v2 WHERE notify=1 AND notify_at<=?"
 			)
 			.all(now);
+		if (!due.length && !owners.length) {
+			// Nothing to do: sleep until the earliest scheduled row, at most 15s
+			// (externally written rows must still be noticed).
+			const next = this.store.sql
+				.prepare(
+					`SELECT MIN(t) t FROM (
+          SELECT MIN(next_at) t FROM auto_redeem_v2 WHERE owner<>'' AND status NOT IN ('success','already') AND (status NOT IN ('invalid','legacy') OR active=1)
+          UNION ALL SELECT MIN(notify_at) FROM auto_redeem_v2 WHERE notify=1)`
+				)
+				.get();
+			this.quietUntil = Math.min(
+				now + IDLE_RECHECK,
+				Math.max(now, Number(next?.t ?? Infinity))
+			);
+		}
 		for (const { uid, owner } of owners) {
 			if (this.notifying.size >= REDEEM_POLICY.concurrency) break;
 			if (
@@ -505,18 +567,15 @@ export class RedeemEngine {
 					this.notifying.delete(uid);
 				});
 		}
-		this.timer = setTimeout(() => this.pump(), REDEEM_POLICY.globalGap);
+		this.timer = setTimeout(() => this.pump(false), REDEEM_POLICY.globalGap);
 		this.timer.unref?.();
 	}
 	private async attempt(row: any) {
 		const { uid, owner } = row;
 		let reserved = false;
 		try {
-			const config = await this.adapter.db.get(`autoRedeem.${owner}`);
-			if (!config) {
-				delete this.configs[owner];
-				return;
-			}
+			const config = await this.ownerConfig(owner);
+			if (!config) return;
 			const history: string[] =
 				(await this.adapter.db.get(`${uid}.redeemedCodes`)) || [];
 			if (history.some(code => code.trim().toUpperCase() === row.code)) {
@@ -616,7 +675,7 @@ export class RedeemEngine {
 				"UPDATE auto_redeem_v2 SET notify_at=? WHERE uid=? AND notify=1"
 			)
 			.run(this.now() + 60000, uid);
-		const config = await this.adapter.db.get(`autoRedeem.${owner}`);
+		const config = await this.ownerConfig(owner);
 		if (!config) return;
 		const account = (await this.adapter.accounts(owner)).find(
 			a => String(a?.uid) === uid

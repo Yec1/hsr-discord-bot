@@ -33,8 +33,10 @@ export class MimoEngine {
 		if (this.running) return;
 		this.running = true;
 		try {
+			// Only configs that are due or have undelivered results; idle ones
+			// need neither a run nor a notification pass.
 			const configs = this.store
-				.configs()
+				.dueConfigs(this.now())
 				.sort((a, b) => a.nextAt - b.nextAt);
 			let processed = 0;
 			for (const config of configs) {
@@ -56,10 +58,10 @@ export class MimoEngine {
 						this.store.unlock(config.ltuid);
 					}
 				}
+				const pending = this.store.results(config.ltuid, true);
+				if (!pending.length) continue;
 				const current = this.store.get(config.ltuid)!;
-				for (const r of this.store
-					.results(config.ltuid, true)
-					.reverse()) {
+				for (const r of pending.reverse()) {
 					if (current.notifyType === "off") {
 						this.store.delivered(r.id);
 						continue;

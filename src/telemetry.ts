@@ -5,7 +5,10 @@ import { monitorEventLoopDelay } from 'node:perf_hooks';
 const DAY = 86400000;
 export const taipeiDay = (time: number) => Math.floor((time + 8 * 3600000) / DAY) * DAY - 8 * 3600000;
 type GuildRow = { id: string; name: string; members: number };
-type Snapshot = { ready: boolean; shards: number[]; session: string; guilds: GuildRow[] };
+// Light snapshots carry counts and a per-cluster top list; only reconciliation passes carry every guild.
+type Snapshot = { ready: boolean; shards: number[]; session: string; guilds?: GuildRow[]; servers?: number; users?: number; top?: GuildRow[] };
+const byMembers = (a: GuildRow, b: GuildRow) => b.members - a.members || a.id.localeCompare(b.id);
+const RECONCILE_MS = 6 * 3600000;
 type Totals = { time: number; servers: number; users: number; top: GuildRow[]; session: string };
 
 export function combineRuntimeWorkers(rows: any[]) {
@@ -20,14 +23,23 @@ export function combineSnapshots(rows: Snapshot[], clusters: number, shards: num
   if (rows.length !== clusters || rows.some(row => !row?.ready)) return null;
   const ids = rows.flatMap(row => row.shards);
   if (ids.length !== shards || new Set(ids).size !== shards || ids.some(id => !Number.isInteger(id) || id < 0 || id >= shards)) return null;
+  if (rows.every(row => !row.guilds)) {
+    // Counts-only path: clusters own disjoint shards, so servers/users add up and the global top 20 is the merge of per-cluster top 20s.
+    const good = (n: unknown) => Number.isSafeInteger(n) && (n as number) >= 0;
+    if (rows.some(row => !good(row.servers) || !good(row.users) || !Array.isArray(row.top) || row.top.some(g => !good(g.members)))) return null;
+    const top = new Map<string, GuildRow>();
+    for (const row of rows) for (const g of row.top!) top.set(g.id, g);
+    return { servers: rows.reduce((n, r) => n + r.servers!, 0), users: rows.reduce((n, r) => n + r.users!, 0),
+      top: [...top.values()].sort(byMembers).slice(0, 20), session: rows.map(row => row.session).sort().join(',') };
+  }
   const guilds = new Map<string, GuildRow>();
-  for (const row of rows) for (const guild of row.guilds) {
+  for (const row of rows) for (const guild of row.guilds ?? []) {
     if (!Number.isSafeInteger(guild.members) || guild.members < 0) return null;
     guilds.set(guild.id, guild);
   }
   const all = [...guilds.values()];
   return { servers: all.length, users: all.reduce((sum, g) => sum + g.members, 0),
-    top: all.sort((a, b) => b.members - a.members || a.id.localeCompare(b.id)).slice(0, 20),
+    top: all.sort(byMembers).slice(0, 20),
     session: rows.map(row => row.session).sort().join(',') };
 }
 
@@ -77,16 +89,19 @@ export class TelemetryStore {
       this.db.prepare('INSERT INTO guild_events VALUES(?,?)').run(now, Number(joined));
     })();
   }
-  snapshot(value: Totals, ids: string[]) {
+  // ids is passed only on a full reconciliation; light snapshots leave the guilds table to guildEvent().
+  snapshot(value: Totals, ids?: string[]) {
     this.db.transaction(() => {
       const previous = this.db.prepare('SELECT time,session FROM snapshots ORDER BY time DESC LIMIT 1').get() as { time: number; session: string } | undefined;
       if (previous && (value.time - previous.time > 120000 || previous.session !== value.session)) {
         this.db.prepare('INSERT INTO gaps VALUES(?,?)').run(previous.time, value.time);
       }
       this.db.prepare('INSERT OR REPLACE INTO snapshots VALUES(?,?,?,?,?)').run(value.time, value.servers, value.users, JSON.stringify(value.top), value.session);
-      this.db.prepare('UPDATE guilds SET present=0').run();
-      const insert = this.db.prepare('INSERT INTO guilds VALUES(?,1) ON CONFLICT(id) DO UPDATE SET present=1');
-      for (const id of ids) insert.run(id);
+      if (ids) {
+        this.db.prepare('UPDATE guilds SET present=0').run();
+        const insert = this.db.prepare('INSERT INTO guilds VALUES(?,1) ON CONFLICT(id) DO UPDATE SET present=1');
+        for (const id of ids) insert.run(id);
+      }
     })();
   }
   metrics(end = Date.now(), snapshot?: Totals, start = end - DAY) {
@@ -211,20 +226,32 @@ export function startTelemetry(client: any, cluster: any, botId: string, botName
   const restarts=(db.db.prepare('SELECT restarts FROM worker_state WHERE id=?').get(worker) as any).restarts;
   const delay=monitorEventLoopDelay({resolution:20}); delay.enable();
   let cpu=process.cpuUsage(), sampled=process.hrtime.bigint();
-  client.telemetrySnapshot = () => {
+  client.telemetrySnapshot = (full = true) => {
     const currentCpu=process.cpuUsage(), currentTime=process.hrtime.bigint();
     const elapsed=Number(currentTime-sampled)/1000;
     const cpuPercent=elapsed>=1000 ? Math.round(((currentCpu.user-cpu.user)+(currentCpu.system-cpu.system))/elapsed*10000)/100 : null;
     cpu=currentCpu; sampled=currentTime;
     const memory=process.memoryUsage();
+    const counts=guildCounts();
     const eventLoopDelayMs=Number.isFinite(delay.mean)?Math.round(delay.mean/1e6*100)/100:null; delay.reset();
     return { processKey: String(process.pid),
     runtime: {worker,cpuPercent,rssBytes:memory.rss,heapUsedBytes:memory.heapUsed,uptimeSeconds:Math.floor(process.uptime()),eventLoopDelayMs,restarts,
       shards:[...client.ws.shards.values()].map((sh:any)=>({shard:sh.id,status:sh.status===0?'ready':sh.status===1?'connecting':'disconnected',pingMs:Number.isFinite(sh.ping)&&sh.ping>=0?sh.ping:null,disconnects:(db.db.prepare('SELECT count FROM shard_disconnects WHERE id=?').get(sh.id) as any)?.count || 0}))},
-    ready: client.isReady() && [...client.ws.shards.values()].every((s: any) => s.status === 0) && [...client.guilds.cache.values()].every((g: any) => g.available),
+    ready: client.isReady() && [...client.ws.shards.values()].every((s: any) => s.status === 0) && counts.allAvailable,
     session, shards: [...client.ws.shards.keys()],
-    guilds: [...client.guilds.cache.values()].map((g: any) => ({ id: g.id, name: g.name, members: g.memberCount })),
+    ...(full ? { guilds: [...client.guilds.cache.values()].map((g: any) => ({ id: g.id, name: g.name, members: g.memberCount })) } : counts.light),
   }; };
+  // One pass over the cache: no per-guild objects except the 20 kept for the top list.
+  function guildCounts() {
+    let servers = 0, users = 0, allAvailable = true; const top: GuildRow[] = [];
+    for (const g of client.guilds.cache.values()) {
+      servers++; users += g.memberCount; if (!g.available) allAvailable = false;
+      if (top.length < 20 || byMembers({ id: g.id, name: '', members: g.memberCount }, top[top.length - 1]!) < 0) {
+        top.push({ id: g.id, name: g.name, members: g.memberCount }); top.sort(byMembers); if (top.length > 20) top.pop();
+      }
+    }
+    return { allAvailable, light: { servers, users, top } };
+  }
   for (const [event, joined] of [['guildCreate', true], ['guildDelete', false]] as const) {
     client.on(event, (guild: any) => {
       if (!client.isReady() || guild.available === false || (joined && guild.joinedTimestamp < Date.now() - 120000)) return;
@@ -250,6 +277,7 @@ export function startTelemetry(client: any, cluster: any, botId: string, botName
   let busy = false;
   let lastCleanup = 0;
   let synced = false;
+  let lastReconcile = 0; // full guild list: at startup, then at most every 6 hours
   const pipeline = db.meta('pipeline') || {lastSyncSuccess:null,lastSyncFailure:null,consecutiveFailures:0,lastReportSentAt:null};
   const tick = async () => {
     if (busy) return;
@@ -258,7 +286,8 @@ export function startTelemetry(client: any, cluster: any, botId: string, botName
       if (!db.claim(session)) return;
       const collectionStart=Date.now();
       const expectedClusters=cluster?.count ?? 1, expectedShards=cluster?.info?.TOTAL_SHARDS ?? client.options.shardCount ?? 1;
-      const results=cluster ? await Promise.allSettled(Array.from({length:expectedClusters},(_,id)=>cluster.broadcastEval((c:any)=>c.telemetrySnapshot?.() ?? {ready:false},{cluster:id,timeout:10000}))) : [{status:'fulfilled',value:[client.telemetrySnapshot()]}];
+      const full=!lastReconcile || collectionStart-lastReconcile>=RECONCILE_MS;
+      const results=cluster ? await Promise.allSettled(Array.from({length:expectedClusters},(_,id)=>cluster.broadcastEval((c:any,ctx:any)=>c.telemetrySnapshot?.(ctx.full) ?? {ready:false},{cluster:id,timeout:10000,context:{full}}))) : [{status:'fulfilled',value:[client.telemetrySnapshot(full)]}];
       const rows:any[]=results.flatMap((r:any)=>r.status==='fulfilled'?(Array.isArray(r.value)?r.value:[r.value]):[]).filter((r:any)=>r?.runtime);
       const now=Date.now();
       const combined=combineSnapshots(rows,expectedClusters,expectedShards);
@@ -266,7 +295,7 @@ export function startTelemetry(client: any, cluster: any, botId: string, botName
         readyShards:new Set(rows.flatMap(r=>r.runtime.shards.filter((sh:any)=>sh.status==='ready').map((sh:any)=>sh.shard))).size,
         collectionMs:now-collectionStart,workers:combineRuntimeWorkers(rows)};
       const snapshot=combined?{...combined,time:now}:undefined;
-      if(snapshot) db.snapshot(snapshot,rows.flatMap(row=>row.guilds.map((g:any)=>g.id)));
+      if(snapshot) { db.snapshot(snapshot,full?rows.flatMap(row=>(row.guilds??[]).map((g:any)=>g.id)):undefined); if(full) lastReconcile=collectionStart; }
       else console.warn('[Telemetry] incomplete shard snapshot; reporting diagnostics with previous totals');
       const currentStats=db.metrics(now,snapshot);
       currentStats.v2.runtime=runtime;

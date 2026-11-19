@@ -74,6 +74,21 @@ export class MimoStore {
 			.all()
 			.map((r: any) => JSON.parse(r.data));
 	}
+	/**
+	 * Configs that are enabled and due, or that still have undelivered results.
+	 * nextAt/enabled live inside the JSON blob (no column), so the filter uses
+	 * SQLite's json_extract: no schema change and no JS-side parse of idle rows.
+	 */
+	dueConfigs(now: number): MimoConfig[] {
+		return this.sql
+			.prepare(
+				`SELECT data FROM mimo_configs
+         WHERE (json_extract(data,'$.enabled')=1 AND json_extract(data,'$.nextAt')<=?)
+            OR ltuid IN (SELECT DISTINCT ltuid FROM mimo_results WHERE sent=0)`
+			)
+			.all(now)
+			.map((r: any) => JSON.parse(r.data));
+	}
 	save(
 		config: MimoConfig,
 		fields: (keyof MimoConfig)[],

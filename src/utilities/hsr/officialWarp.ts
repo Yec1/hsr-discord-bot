@@ -591,8 +591,42 @@ export function syncOfficialWarpAccount(
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
+/**
+ * IDs of quick.db rows that hold a bound account (same rule as getBoundUserIds),
+ * selected inside SQLite so the whole table is never loaded into the heap.
+ * Uses the live better-sqlite3 handle of the QuickDB instance (read-only SELECT).
+ * Returns null when that handle is unavailable so the caller can fall back.
+ */
+export function listBoundUserIdsLight(db: any): string[] | null {
+	const sql = db?.driver?.database;
+	const table = db?.tableName;
+	if (
+		typeof sql?.prepare !== "function" ||
+		typeof table !== "string" ||
+		!/^[A-Za-z_][A-Za-z0-9_]*$/.test(table)
+	)
+		return null;
+	try {
+		return sql
+			.prepare(
+				`SELECT ID FROM ${table}
+         WHERE (json LIKE '%"characters":[{%' OR json LIKE '%"account":[{%')
+           AND ((json_type(json,'$.account')='array' AND json_array_length(json,'$.account')>0)
+             OR (json_type(json,'$.hoyolabs')='array' AND EXISTS (
+                  SELECT 1 FROM json_each(${table}.json,'$.hoyolabs') h
+                  WHERE json_type(h.value,'$.characters')='array' AND json_array_length(h.value,'$.characters')>0)))`
+			)
+			.all()
+			.map((row: any) => String(row.ID));
+	} catch {
+		return null;
+	}
+}
+
 async function listBackgroundAccounts() {
-	const userIds = getBoundUserIds(await database.all());
+	const userIds =
+		listBoundUserIdsLight(database) ??
+		getBoundUserIds(await database.all());
 	const accounts: Array<{
 		userId: string;
 		account: LegacyAccountEntry;
