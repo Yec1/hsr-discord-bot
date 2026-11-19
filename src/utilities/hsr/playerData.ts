@@ -2,11 +2,13 @@ import axios from "axios";
 import type { EnkaHsrResponse, EnkaPlayerResult } from "@/types/enkaHsr.js";
 import { adaptEnkaProfile } from "./enkaAdapter.js";
 import { loadStarRailRes, type StarRailResLocale } from "./starRailRes.js";
+import { LruCache } from "./lruCache.js";
 
 const ENKA_HSR_URL = "https://enka.network/api/hsr/uid";
 const MIN_TTL_MS = 30_000;
 const MAX_TTL_MS = 10 * 60_000;
-const cache = new Map<string, { expiresAt: number; value: EnkaPlayerResult }>();
+const MAX_CACHE_ENTRIES = 200;
+const cache = new LruCache<string, { expiresAt: number; value: EnkaPlayerResult }>(MAX_CACHE_ENTRIES);
 const inflight = new Map<string, Promise<EnkaPlayerResult>>();
 
 export interface PlayerDataResponse {
@@ -45,7 +47,10 @@ async function fetchEnka(uid: string): Promise<EnkaPlayerResult> {
 export function requestEnkaPlayer(uid: string): Promise<EnkaPlayerResult> {
 	if (!/^\d{9}$/.test(uid)) return Promise.resolve(errorResult(400, "INVALID_UID", "UID 必須為 9 位數字"));
 	const cached = cache.get(uid);
-	if (cached && cached.expiresAt > Date.now()) return Promise.resolve(cached.value);
+	if (cached) {
+		if (cached.expiresAt > Date.now()) return Promise.resolve(cached.value);
+		cache.delete(uid);
+	}
 	const pending = inflight.get(uid);
 	if (pending) return pending;
 	const request = fetchEnka(uid).then(result => {

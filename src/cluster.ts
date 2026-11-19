@@ -32,11 +32,14 @@ clusterManager.extend(
 	new HeartbeatManager({ interval: 2000, maxMissedHeartbeats: 30 })
 );
 
+const memoryTimers = new Map<number, NodeJS.Timeout>();
+
 clusterManager.on("clusterCreate", cluster => {
 	cluster.on("ready", () => {
 		new Logger("分片").info(`已啟動分片 #${cluster.id}`);
 		// 定期輸出記憶體使用量監控
-		setInterval(
+		clearInterval(memoryTimers.get(cluster.id));
+		const timer = setInterval(
 			() => {
 				const memory = process.memoryUsage();
 				new Logger("系統").info(
@@ -45,6 +48,7 @@ clusterManager.on("clusterCreate", cluster => {
 			},
 			1000 * 60 * 10
 		);
+		memoryTimers.set(cluster.id, timer);
 	});
 
 	cluster.on("reconnecting", () => {
@@ -52,6 +56,8 @@ clusterManager.on("clusterCreate", cluster => {
 	});
 
 	cluster.on("death", () => {
+		clearInterval(memoryTimers.get(cluster.id));
+		memoryTimers.delete(cluster.id);
 		new Logger("分片").info(`重新啟動分片 ${cluster.id}`);
 		clusterManager.recluster?.start();
 	});

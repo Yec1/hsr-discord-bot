@@ -19,6 +19,8 @@ export interface BgArticle {
 // In-memory cache
 let bgPool: BgArticle[] = [];
 let lastFetchTime = 0;
+let lastFailureTime = 0;
+const FAILURE_BACKOFF_MS = 5 * 60 * 1000; // after a failed fetch, don't retry for 5 minutes
 
 // Keywords to match (title must contain at least one)
 const KEYWORDS = ["預告", "版本更新", "版本更新說明"];
@@ -82,13 +84,16 @@ export async function refreshBgWallpapers(): Promise<void> {
 		});
 
 		lastFetchTime = Date.now();
+		lastFailureTime = 0;
 		console.log(`[wallpaperManager] Loaded ${bgPool.length} bg images`);
 	} catch (err) {
+		lastFailureTime = Date.now();
 		console.error("[wallpaperManager] Failed to fetch wallpapers:", err);
 	}
 }
 
 async function ensureFresh(): Promise<void> {
+	if (lastFailureTime && Date.now() - lastFailureTime < FAILURE_BACKOFF_MS) return;
 	if (bgPool.length === 0 || Date.now() - lastFetchTime > CACHE_TTL_MS) {
 		await refreshBgWallpapers();
 	}

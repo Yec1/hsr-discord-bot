@@ -1,6 +1,39 @@
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "fs";
+import {
+	existsSync,
+	readFileSync,
+	writeFileSync,
+	mkdirSync,
+	renameSync,
+	unlinkSync
+} from "fs";
 import { join } from "path";
 import axios from "axios";
+import { getInfo } from "discord-hybrid-sharding";
+
+/**
+ * Only cluster 0 downloads the shared config files; other clusters read from disk.
+ * Outside a cluster (scripts, tests) getInfo() throws, so treat that as primary.
+ */
+function isPrimaryCluster(): boolean {
+	try {
+		return getInfo().CLUSTER === 0;
+	} catch {
+		return true;
+	}
+}
+
+const PARSE_RETRY_DELAY_MS = 200;
+
+/** Read + parse a local JSON file; on a SyntaxError (maybe a concurrent write) retry once after a short delay. */
+async function readLocalJSON(path: string): Promise<any> {
+	try {
+		return JSON.parse(readFileSync(path, "utf-8"));
+	} catch (error) {
+		if (!(error instanceof SyntaxError)) throw error;
+		await new Promise(resolve => setTimeout(resolve, PARSE_RETRY_DELAY_MS));
+		return JSON.parse(readFileSync(path, "utf-8"));
+	}
+}
 
 // 日志级别配置
 const LOG_LEVEL = {
@@ -90,8 +123,7 @@ export class JSONManager {
 		try {
 			// 首先尝试从本地加载
 			if (existsSync(config.localPath)) {
-				const localData = readFileSync(config.localPath, "utf-8");
-				const parsedData = JSON.parse(localData);
+				const parsedData = await readLocalJSON(config.localPath);
 				this.cache.set(cacheKey, parsedData);
 				this.lastUpdateTime.set(cacheKey, Date.now());
 				return parsedData;
@@ -194,7 +226,17 @@ export class JSONManager {
 				mkdirSync(dir, { recursive: true });
 			}
 
-			writeFileSync(filePath, JSON.stringify(data, null, 2), "utf-8");
+			// write beside the target then rename, so readers never see a half-written file
+			const tmpPath = `${filePath}.${process.pid}.tmp`;
+			try {
+				writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf-8");
+				renameSync(tmpPath, filePath);
+			} catch (error) {
+				try {
+					unlinkSync(tmpPath);
+				} catch {}
+				throw error;
+			}
 		} catch (error) {
 			console.error(`[JSON] Failed to save file: ${filePath}`, error);
 		}
@@ -228,6 +270,14 @@ export class JSONManager {
 	 * 啟動定時檢查更新
 	 */
 	private startPeriodicUpdate(): void {
+		if (!isPrimaryCluster()) {
+			// 非主叢集不下載，只定時從磁碟重新載入已快取的檔案
+			this.updateTimer = setInterval(() => {
+				this.reloadCachedFromDisk().catch(() => {});
+			}, this.updateInterval);
+			return;
+		}
+
 		// 每24小時檢查一次更新
 		this.updateTimer = setInterval(async () => {
 			await this.checkAllFilesUpdate();
@@ -237,6 +287,24 @@ export class JSONManager {
 		setTimeout(async () => {
 			await this.checkAllFilesUpdate();
 		}, 5000); // 5秒後開始首次檢查
+	}
+
+	/**
+	 * 非主叢集：把已快取的檔案從磁碟重新讀入（主叢集負責下載）
+	 */
+	private async reloadCachedFromDisk(): Promise<void> {
+		const byName = new Map(
+			Object.values(JSON_CONFIGS).map(c => [c.fileName, c] as const)
+		);
+		for (const key of Array.from(this.cache.keys())) {
+			const config = byName.get(key);
+			if (!config || !existsSync(config.localPath)) continue;
+			try {
+				this.cache.set(key, await readLocalJSON(config.localPath));
+			} catch {
+				// keep the existing cached copy
+			}
+		}
 	}
 
 	/**

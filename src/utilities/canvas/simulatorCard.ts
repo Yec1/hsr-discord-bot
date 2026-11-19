@@ -9,6 +9,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { getSimAsset, itemImage, mapLimited } from "../hsr/simulator/assets.js";
 import { RES } from "../hsr/simulator/catalog.js";
+import { LruCache } from "../hsr/lruCache.js";
 import type {
 	SimItem,
 	SimPull,
@@ -58,18 +59,23 @@ const paths: Record<string, string> = {
 };
 const elements: Record<string, string> = { Thunder: "lightning" };
 const colors = { 3: "#729acb", 4: "#a78fcd", 5: "#d3ba75" };
-const originals = new Map<string, Promise<Image | null>>();
+const originals = new LruCache<string, Promise<Image | null>>(40);
 function original(name: string): Promise<Image | null> {
-	if (!originals.has(name)) {
-		const path = join(ROOT, "original", `${name}.webp`);
-		originals.set(
-			name,
-			existsSync(path)
-				? loadImage(path).catch(() => null)
-				: Promise.resolve(null)
-		);
+	const cached = originals.get(name);
+	if (cached) return cached;
+	const path = join(ROOT, "original", `${name}.webp`);
+	if (!existsSync(path)) {
+		const missing = Promise.resolve(null);
+		originals.set(name, missing);
+		return missing;
 	}
-	return originals.get(name)!;
+	const pending: Promise<Image | null> = loadImage(path).catch(() => {
+		// a failed load is not cached; the next call retries
+		if (originals.get(name) === pending) originals.delete(name);
+		return null;
+	});
+	originals.set(name, pending);
+	return pending;
 }
 function setFont(ctx: SKRSContext2D, size: number, locale: SimLocale): void {
 	ctx.font = `${size}px ${locale === "en" ? "SimDIN" : locale === "cn" ? "SimCN" : "SimTW"}, sans-serif`;
