@@ -39,6 +39,9 @@ import {
 	shouldAttemptScheduledDaily,
 	shouldInvalidateGeneralAfterDailyRefresh,
 	shouldMarkScheduledDailyProcessed,
+	readDailyRetryState,
+	shouldRetryScheduledDaily,
+	nextDailyRetryState,
 	type DailyAuthErrorLike
 } from "@/utilities/hsr/autoDailyPolicy.js";
 import { recoverScheduledDailyValidity } from "@/utilities/hsr/scheduledDailyRecovery.js";
@@ -137,12 +140,46 @@ export class AutoDailySignSystem {
 	private db: QuickDB;
 	private logger: Logger;
 	private stats: Stats;
+	// Per-user failure bookkeeping for the user currently being processed.
+	private noticeAlreadySent = false;
+	private warnedBefore = false;
+	private warnedThisRun = false;
+	private noticeSentThisRun = false;
 
 	constructor(client: Client) {
 		this.client = client;
 		this.db = database;
 		this.logger = new Logger("自動簽到");
 		this.stats = { total: 0, success: 0, failed: 0, signed: 0, skipped: 0 };
+	}
+
+	beginUserRun(rawRetryState: unknown, dateKey: string): void {
+		const state = readDailyRetryState(rawRetryState, dateKey);
+		this.noticeAlreadySent = state?.noticeSent === true;
+		this.warnedBefore = state?.warned === true;
+		this.warnedThisRun = false;
+		this.noticeSentThisRun = false;
+	}
+
+	endUserRun(): { noticeSent: boolean; warned: boolean } {
+		return {
+			noticeSent: this.noticeSentThisRun,
+			warned: this.warnedThisRun
+		};
+	}
+
+	/** Skipped/invalid-account warnings: at most once per user per day; repeats dropped. */
+	private warnOnce(message: string): void {
+		if (this.warnedBefore) return;
+		this.warnedThisRun = true;
+		this.logger.warn(message);
+	}
+
+	/** Failure notices: at most once per user per day. */
+	private claimFailureNotice(): boolean {
+		if (this.noticeAlreadySent || this.noticeSentThisRun) return false;
+		this.noticeSentThisRun = true;
+		return true;
 	}
 
 	logStart(label: string, initiatedBy?: string): void {
@@ -263,7 +300,7 @@ export class AutoDailySignSystem {
 					)
 				) {
 					this.stats.skipped++;
-					this.logger.warn(
+					this.warnOnce(
 						account.invalid === true && legacyInvalidProbeCompleted
 							? `[User ${userId}] Account #${accountIndex} confirmed generally invalid; skip daily`
 							: account.invalid === true
@@ -330,6 +367,7 @@ export class AutoDailySignSystem {
 		userId: string,
 		notifyType: AutoDailyNotifyType
 	): Promise<void> {
+		if (!this.claimFailureNotice()) return;
 		try {
 			await this.sendErrorMessage(
 				channelId,
@@ -502,11 +540,11 @@ export class AutoDailySignSystem {
 							true
 						);
 					}
-					this.logger.warn(
+					this.warnOnce(
 						`[User ${userId}] Account #${accountIndex} daily authentication remains invalid after refresh attempt`
 					);
 				} else if (!refreshSucceeded) {
-					this.logger.warn(
+					this.warnOnce(
 						`[User ${userId}] Account #${accountIndex} Cookie refresh failed; general validity unchanged: ${refreshResult.message}`
 					);
 				}
@@ -545,12 +583,13 @@ export class AutoDailySignSystem {
 						notifyType
 					);
 				}
-				this.logger.warn(
+				this.warnOnce(
 					`[用戶 ${userId}] 帳號 #${accountIndex} HoYoLAB 登入已失效，要求重新綁定`
 				);
 				throw new Error(errorMessage);
 			}
 
+			if (this.claimFailureNotice())
 			await this.sendErrorMessage(
 				channelId,
 				{
@@ -792,14 +831,21 @@ export default async function autoDailySign(
 			continue;
 		}
 
+		const retryKey = `autoDailyRetry:${userId}`;
+		const rawRetryState = await (system as any).db.get(retryKey);
 		if (!manualMode) {
 			if (signedToday && !options.force) {
 				continue;
 			}
+			if (!shouldRetryScheduledDaily(rawRetryState, userDateKey, Date.now())) {
+				continue;
+			}
 		}
 
+		system.beginUserRun(rawRetryState, userDateKey);
+		let processed = false;
 		try {
-			const processed = await withTimeout(
+			processed = await withTimeout(
 				system.processDailySign(userId, dailyData, {
 					allowLegacyInvalidRecovery:
 						!manualMode && userHour === scheduledTime
@@ -815,6 +861,28 @@ export default async function autoDailySign(
 		} catch (error) {
 			(system as any).logger.error(
 				`處理用戶 ${userId} 時發生錯誤: ${(error as Error).message}`
+			);
+		}
+
+		try {
+			if (processed) {
+				if (rawRetryState !== undefined && rawRetryState !== null)
+					await (system as any).db.delete(retryKey);
+			} else if (!manualMode) {
+				await (system as any).db.set(
+					retryKey,
+					nextDailyRetryState(
+						rawRetryState,
+						userDateKey,
+						Date.now(),
+						false,
+						system.endUserRun()
+					)
+				);
+			}
+		} catch (stateError) {
+			(system as any).logger.error(
+				`儲存用戶 ${userId} 簽到重試狀態失敗: ${(stateError as Error).message}`
 			);
 		}
 	}

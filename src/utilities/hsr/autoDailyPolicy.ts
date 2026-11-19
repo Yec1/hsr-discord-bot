@@ -79,6 +79,88 @@ export function shouldMarkScheduledDailyProcessed(
 }
 
 /**
+ * Per-user, per-day record of scheduled runs in which no account succeeded.
+ * Stored beside the user's other auto-daily state; absent/legacy records mean
+ * "no failed attempt yet today".
+ */
+export interface DailyRetryState {
+	/** Day key the record belongs to (the user's own date key). */
+	date: string;
+	/** Failed runs so far that day. */
+	attempts: number;
+	/** Epoch ms of the latest failed run. */
+	lastAttemptAt: number;
+	/** A failure notice was already sent to the user today. */
+	noticeSent?: boolean;
+	/** Skipped/invalid-account warnings were already logged today. */
+	warned?: boolean;
+}
+
+const HOUR_MS = 60 * 60 * 1000;
+/** Hourly job jitter allowance so a run a few minutes early is not skipped. */
+const RETRY_JITTER_MS = 5 * 60 * 1000;
+/** Minimum gap before the 2nd attempt (next hourly run, never the same hour). */
+export const DAILY_RETRY_SECOND_GAP_MS = 30 * 60 * 1000;
+/** Minimum gap before the 3rd (last) attempt. */
+export const DAILY_RETRY_THIRD_GAP_MS = 6 * HOUR_MS - RETRY_JITTER_MS;
+export const DAILY_MAX_ATTEMPTS = 3;
+
+/** Today's state, or undefined when nothing failed today / record is unusable. */
+export function readDailyRetryState(
+	raw: unknown,
+	dateKey: string
+): DailyRetryState | undefined {
+	if (!raw || typeof raw !== "object") return undefined;
+	const r = raw as Partial<DailyRetryState>;
+	if (r.date !== dateKey) return undefined;
+	const attempts = Number(r.attempts);
+	const lastAttemptAt = Number(r.lastAttemptAt);
+	if (!Number.isFinite(attempts) || attempts < 1) return undefined;
+	return {
+		date: dateKey,
+		attempts,
+		lastAttemptAt: Number.isFinite(lastAttemptAt) ? lastAttemptAt : 0,
+		noticeSent: r.noticeSent === true,
+		warned: r.warned === true
+	};
+}
+
+/** Attempts: 1st always; 2nd on the next hourly run; 3rd only 6h after; then stop. */
+export function shouldRetryScheduledDaily(
+	raw: unknown,
+	dateKey: string,
+	nowMs: number
+): boolean {
+	const state = readDailyRetryState(raw, dateKey);
+	if (!state) return true;
+	if (state.attempts >= DAILY_MAX_ATTEMPTS) return false;
+	const gap =
+		state.attempts === 1
+			? DAILY_RETRY_SECOND_GAP_MS
+			: DAILY_RETRY_THIRD_GAP_MS;
+	return nowMs - state.lastAttemptAt >= gap;
+}
+
+/** New state after a run; null (clear the record) when the run counted as processed. */
+export function nextDailyRetryState(
+	raw: unknown,
+	dateKey: string,
+	nowMs: number,
+	processed: boolean,
+	flags: { noticeSent?: boolean; warned?: boolean } = {}
+): DailyRetryState | null {
+	if (processed) return null;
+	const prev = readDailyRetryState(raw, dateKey);
+	return {
+		date: dateKey,
+		attempts: (prev?.attempts ?? 0) + 1,
+		lastAttemptAt: nowMs,
+		noticeSent: prev?.noticeSent === true || flags.noticeSent === true,
+		warned: prev?.warned === true || flags.warned === true
+	};
+}
+
+/**
  * Legacy invalid accounts are passively checked on their normal AutoDaily turn.
  * Missing credentials are the only preflight skip.
  */
