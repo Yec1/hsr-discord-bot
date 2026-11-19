@@ -23,6 +23,7 @@ import {
 	type CookieRefreshScope
 } from "@/utilities/core/redeemCookieState.js";
 import { withProxy } from "@/utilities/core/proxy.js";
+import { limitedWarn } from "@/utilities/core/warnLimiter.js";
 import {
 	getLegacyAccounts,
 	getLegacyAccountAtIndex,
@@ -555,6 +556,7 @@ export async function updateCookie(
 
 	const response = await fetch(webAPI, {
 		method: "GET",
+		signal: AbortSignal.timeout(10_000),
 		headers: {
 			Cookie: cookie,
 			"x-rpc-signgame": "hkrpg"
@@ -691,6 +693,7 @@ export async function updateTokensBySToken(
 	const response = await withProxy(config.PROXY_URL, () =>
 		fetch(url, {
 			method: "POST",
+			signal: AbortSignal.timeout(10_000),
 			headers: {
 				"Content-Type": "application/json",
 				ds: generateDynamicSecret(),
@@ -813,6 +816,7 @@ export async function getTokensFromSToken(
 		response = await withProxy(config.PROXY_URL, () =>
 			fetch(url, {
 				method: "POST",
+				signal: AbortSignal.timeout(10_000),
 				headers: {
 					"Content-Type": "application/json",
 					ds: generateDynamicSecret(),
@@ -922,6 +926,7 @@ export async function autoRefreshCookie(
 			"https://passport-api-sg.hoyolab.com/account/ma-passport/token/verifyLToken";
 		const verifyLTokenResponse = await fetch(verifyLTokenUrl, {
 			method: "POST",
+			signal: AbortSignal.timeout(10_000),
 			headers: {
 				accept: "*/*",
 				"accept-language":
@@ -980,7 +985,9 @@ export async function autoRefreshCookie(
 						};
 					}
 
-					console.warn(
+					limitedWarn(
+						userId,
+						"ltoken-ok-stoken-fail",
 						`[autoRefreshCookie] [user=${userId}] verifyLToken 成功但 stoken 刷新 cookie_token_v2 失敗: ${stokenResult.message}`
 					);
 				}
@@ -998,11 +1005,11 @@ export async function autoRefreshCookie(
 
 				// redeem scope 不能在這裡直接成功。
 				// 繼續往下使用 verifyCookieToken 驗證真正負責兌換的 token。
-				console.warn(
-					`[autoRefreshCookie] [user=${userId}] ltoken_v2 有效，但 redeem scope 仍需驗證 cookie_token_v2`
-				);
+				// (警告只在該驗證失敗時才記錄，見下方)
 			} else {
-				console.warn(
+				limitedWarn(
+					userId,
+					"verifyltoken-fail",
 					`[autoRefreshCookie] [user=${userId}] verifyLToken 失敗: code=${verifyResult?.retcode ?? verifyResult?.code}, msg=${verifyResult?.message}`
 				);
 
@@ -1022,11 +1029,15 @@ export async function autoRefreshCookie(
 						return stokenResult;
 					}
 
-					console.warn(
+					limitedWarn(
+						userId,
+						"stoken-refresh-fail",
 						`[autoRefreshCookie] [user=${userId}] stoken_v2 刷新失敗: ${stokenResult.message}`
 					);
 				} else {
-					console.warn(
+					limitedWarn(
+						userId,
+						"no-stoken",
 						`[autoRefreshCookie] [user=${userId}] 無 stoken 可刷新，cookie fields: ${Object.keys(cookieMap).join(", ")}`
 					);
 				}
@@ -1038,6 +1049,7 @@ export async function autoRefreshCookie(
 
 		const response = await fetch(verifyUrl, {
 			method: "POST",
+			signal: AbortSignal.timeout(10_000),
 			headers: {
 				accept: "*/*",
 				"accept-language":
@@ -1062,6 +1074,15 @@ export async function autoRefreshCookie(
 				await applyCookieRefreshState(database, uid, scope, true);
 			}
 			return { success: true, message: "Cookie 驗證成功" };
+		}
+
+		if (ltokenValid) {
+			// ltoken_v2 valid but the redeem-scope cookie_token_v2 check failed.
+			limitedWarn(
+				userId,
+				"ltoken-ok-redeem-fail",
+				`[autoRefreshCookie] [user=${userId}] ltoken_v2 有效，但 redeem scope 仍需驗證 cookie_token_v2`
+			);
 		}
 
 		const refreshResult = await updateCookie(

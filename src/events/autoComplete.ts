@@ -28,7 +28,20 @@ client.on(Events.InteractionCreate, async (interaction: any) => {
 	if (optionName === "account") {
 		// Drain any pending web-logins so newly bound accounts appear immediately.
 		try {
-			await drainPendingLogins(interaction.user.id);
+			// Wait at most 1s (Discord's 3s autocomplete limit); the drain keeps
+			// running in the background and a late rejection is swallowed.
+			const drain = Promise.resolve().then(() =>
+				drainPendingLogins(interaction.user.id)
+			);
+			drain.catch(() => {});
+			let timer: ReturnType<typeof setTimeout> | undefined;
+			await Promise.race([
+				drain,
+				new Promise<void>(resolve => {
+					timer = setTimeout(resolve, 1000);
+				})
+			]);
+			clearTimeout(timer);
 		} catch {}
 
 		const userAccounts = await getLegacyAccounts(database, interaction.user.id);

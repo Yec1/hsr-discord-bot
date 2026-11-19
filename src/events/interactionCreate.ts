@@ -90,7 +90,22 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 				(interaction.isChatInputCommand() &&
 					interaction.commandName === "automimo")
 			)
-				await drainPendingLogins(interaction.user.id);
+			{
+				// Wait at most 1s; the drain keeps running in the background
+				// and a late rejection is swallowed.
+				const drain = Promise.resolve().then(() =>
+					drainPendingLogins(interaction.user.id)
+				);
+				drain.catch(() => {});
+				let timer: ReturnType<typeof setTimeout> | undefined;
+				await Promise.race([
+					drain,
+					new Promise<void>(resolve => {
+						timer = setTimeout(resolve, 1000);
+					})
+				]);
+				clearTimeout(timer);
+			}
 		} catch {
 			// Never block a command on a queue read failure.
 		}
