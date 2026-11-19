@@ -13,6 +13,7 @@ export interface StarRailResBundle {
 	characterSkillTrees: JsonMap;
 	lightCones: JsonMap;
 	lightConePromotions: JsonMap;
+	lightConeRanks: JsonMap;
 	relics: JsonMap;
 	relicSets: JsonMap;
 	relicMainAffixes: JsonMap;
@@ -27,7 +28,8 @@ const FILES: Array<[keyof StarRailResBundle, string]> = [
 	["characters", "characters"], ["characterPromotions", "character_promotions"],
 	["characterRanks", "character_ranks"], ["characterSkills", "character_skills"],
 	["characterSkillTrees", "character_skill_trees"], ["lightCones", "light_cones"],
-	["lightConePromotions", "light_cone_promotions"], ["relics", "relics"],
+	["lightConePromotions", "light_cone_promotions"], ["lightConeRanks", "light_cone_ranks"],
+	["relics", "relics"],
 	["relicSets", "relic_sets"], ["relicMainAffixes", "relic_main_affixes"],
 	["relicSubAffixes", "relic_sub_affixes"], ["properties", "properties"],
 	["paths", "paths"], ["elements", "elements"], ["avatars", "avatars"]

@@ -14,6 +14,7 @@ export interface ProfileSubAffix {
 	name: string;
 	display: string;
 	value: string;
+	valueIsExact?: boolean;
 	weight: number;
 	icon: string;
 	property_type: number;

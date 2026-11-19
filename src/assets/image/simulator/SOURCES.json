@@ -1,0 +1,1090 @@
+{
+  "source": "https://github.com/mikeli0623/star-rail-warp-sim",
+  "revision": "cfb31549be176fabb552b40e1566d581394a9260",
+  "assets": [
+    {
+      "file": "original/warp-result.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-result.webp"
+    },
+    {
+      "file": "original/icon-warp.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/icon-warp.webp"
+    },
+    {
+      "file": "original/reveal-star.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/reveal-star.webp"
+    },
+    {
+      "file": "original/rings.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/rings.webp"
+    },
+    {
+      "file": "original/star.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/star.webp"
+    },
+    {
+      "file": "original/new.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/new.webp"
+    },
+    {
+      "file": "original/glass-back.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/glass-back.webp"
+    },
+    {
+      "file": "original/glass-front.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/glass-front.webp"
+    },
+    {
+      "file": "original/five-back.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/five-back.webp"
+    },
+    {
+      "file": "original/seele.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/seele.webp"
+    },
+    {
+      "file": "original/march-7th.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/march-7th.webp"
+    },
+    {
+      "file": "original/amber.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/amber.webp"
+    },
+    {
+      "file": "original/elem-fire.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/elem-fire.webp"
+    },
+    {
+      "file": "original/elem-ice.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/elem-ice.webp"
+    },
+    {
+      "file": "original/elem-imaginary.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/elem-imaginary.webp"
+    },
+    {
+      "file": "original/elem-lightning.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/elem-lightning.webp"
+    },
+    {
+      "file": "original/elem-physical.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/elem-physical.webp"
+    },
+    {
+      "file": "original/elem-quantum.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/elem-quantum.webp"
+    },
+    {
+      "file": "original/elem-wind.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/elem-wind.webp"
+    },
+    {
+      "file": "original/path-abundance-banner.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-abundance-banner.webp"
+    },
+    {
+      "file": "original/path-abundance-lg.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-abundance-lg.webp"
+    },
+    {
+      "file": "original/path-abundance.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-abundance.webp"
+    },
+    {
+      "file": "original/path-destruction-banner.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-destruction-banner.webp"
+    },
+    {
+      "file": "original/path-destruction-lg.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-destruction-lg.webp"
+    },
+    {
+      "file": "original/path-destruction.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-destruction.webp"
+    },
+    {
+      "file": "original/path-erudition-banner.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-erudition-banner.webp"
+    },
+    {
+      "file": "original/path-erudition-lg.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-erudition-lg.webp"
+    },
+    {
+      "file": "original/path-erudition.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-erudition.webp"
+    },
+    {
+      "file": "original/path-harmony-banner.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-harmony-banner.webp"
+    },
+    {
+      "file": "original/path-harmony-lg.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-harmony-lg.webp"
+    },
+    {
+      "file": "original/path-harmony.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-harmony.webp"
+    },
+    {
+      "file": "original/path-nihility-banner.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-nihility-banner.webp"
+    },
+    {
+      "file": "original/path-nihility-lg.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-nihility-lg.webp"
+    },
+    {
+      "file": "original/path-nihility.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-nihility.webp"
+    },
+    {
+      "file": "original/path-preservation-banner.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-preservation-banner.webp"
+    },
+    {
+      "file": "original/path-preservation-lg.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-preservation-lg.webp"
+    },
+    {
+      "file": "original/path-preservation.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-preservation.webp"
+    },
+    {
+      "file": "original/path-remembrance-banner.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-remembrance-banner.webp"
+    },
+    {
+      "file": "original/path-remembrance-lg.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-remembrance-lg.webp"
+    },
+    {
+      "file": "original/path-remembrance.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-remembrance.webp"
+    },
+    {
+      "file": "original/path-the-hunt-banner.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-the-hunt-banner.webp"
+    },
+    {
+      "file": "original/path-the-hunt-lg.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-the-hunt-lg.webp"
+    },
+    {
+      "file": "original/path-the-hunt.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/path-the-hunt.webp"
+    },
+    {
+      "file": "results/1001.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/march-7th.webp"
+    },
+    {
+      "file": "splash/1001.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/march-7th.webp"
+    },
+    {
+      "file": "results/1002.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/dan-heng.webp"
+    },
+    {
+      "file": "splash/1002.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/dan-heng.webp"
+    },
+    {
+      "file": "results/1003.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/himeko.webp"
+    },
+    {
+      "file": "splash/1003.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/himeko.webp"
+    },
+    {
+      "file": "results/1004.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/welt.webp"
+    },
+    {
+      "file": "splash/1004.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/welt.webp"
+    },
+    {
+      "file": "results/1005.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/kafka.webp"
+    },
+    {
+      "file": "splash/1005.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/kafka.webp"
+    },
+    {
+      "file": "results/1006.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/silver-wolf.webp"
+    },
+    {
+      "file": "splash/1006.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/silver-wolf.webp"
+    },
+    {
+      "file": "results/1008.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/arlan.webp"
+    },
+    {
+      "file": "splash/1008.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/arlan.webp"
+    },
+    {
+      "file": "results/1009.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/asta.webp"
+    },
+    {
+      "file": "splash/1009.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/asta.webp"
+    },
+    {
+      "file": "results/1013.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/herta.webp"
+    },
+    {
+      "file": "splash/1013.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/herta.webp"
+    },
+    {
+      "file": "results/1101.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/bronya.webp"
+    },
+    {
+      "file": "splash/1101.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/bronya.webp"
+    },
+    {
+      "file": "results/1102.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/seele.webp"
+    },
+    {
+      "file": "splash/1102.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/seele.webp"
+    },
+    {
+      "file": "results/1103.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/serval.webp"
+    },
+    {
+      "file": "splash/1103.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/serval.webp"
+    },
+    {
+      "file": "results/1104.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/gepard.webp"
+    },
+    {
+      "file": "splash/1104.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/gepard.webp"
+    },
+    {
+      "file": "results/1105.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/natasha.webp"
+    },
+    {
+      "file": "splash/1105.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/natasha.webp"
+    },
+    {
+      "file": "results/1106.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/pela.webp"
+    },
+    {
+      "file": "splash/1106.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/pela.webp"
+    },
+    {
+      "file": "results/1107.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/clara.webp"
+    },
+    {
+      "file": "splash/1107.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/clara.webp"
+    },
+    {
+      "file": "results/1108.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/sampo.webp"
+    },
+    {
+      "file": "splash/1108.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/sampo.webp"
+    },
+    {
+      "file": "results/1109.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/hook.webp"
+    },
+    {
+      "file": "splash/1109.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/hook.webp"
+    },
+    {
+      "file": "results/1110.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/lynx.webp"
+    },
+    {
+      "file": "splash/1110.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/lynx.webp"
+    },
+    {
+      "file": "results/1111.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/luka.webp"
+    },
+    {
+      "file": "splash/1111.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/luka.webp"
+    },
+    {
+      "file": "results/1201.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/qingque.webp"
+    },
+    {
+      "file": "splash/1201.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/qingque.webp"
+    },
+    {
+      "file": "results/1202.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/tingyun.webp"
+    },
+    {
+      "file": "splash/1202.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/tingyun.webp"
+    },
+    {
+      "file": "results/1203.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/luocha.webp"
+    },
+    {
+      "file": "splash/1203.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/luocha.webp"
+    },
+    {
+      "file": "results/1204.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/jing-yuan.webp"
+    },
+    {
+      "file": "splash/1204.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/jing-yuan.webp"
+    },
+    {
+      "file": "results/1205.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/blade.webp"
+    },
+    {
+      "file": "splash/1205.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/blade.webp"
+    },
+    {
+      "file": "results/1206.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/sushang.webp"
+    },
+    {
+      "file": "splash/1206.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/sushang.webp"
+    },
+    {
+      "file": "results/1207.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/yukong.webp"
+    },
+    {
+      "file": "splash/1207.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/yukong.webp"
+    },
+    {
+      "file": "results/1208.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/fu-xuan.webp"
+    },
+    {
+      "file": "splash/1208.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/fu-xuan.webp"
+    },
+    {
+      "file": "results/1209.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/yanqing.webp"
+    },
+    {
+      "file": "splash/1209.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/yanqing.webp"
+    },
+    {
+      "file": "results/1210.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/guinaifen.webp"
+    },
+    {
+      "file": "splash/1210.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/guinaifen.webp"
+    },
+    {
+      "file": "results/1211.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/bailu.webp"
+    },
+    {
+      "file": "splash/1211.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/bailu.webp"
+    },
+    {
+      "file": "results/1212.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/jingliu.webp"
+    },
+    {
+      "file": "splash/1212.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/jingliu.webp"
+    },
+    {
+      "file": "results/1213.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/imbibitor-lunae.webp"
+    },
+    {
+      "file": "splash/1213.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/imbibitor-lunae.webp"
+    },
+    {
+      "file": "results/1214.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/xueyi.webp"
+    },
+    {
+      "file": "splash/1214.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/xueyi.webp"
+    },
+    {
+      "file": "results/1215.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/hanya.webp"
+    },
+    {
+      "file": "splash/1215.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/hanya.webp"
+    },
+    {
+      "file": "results/1217.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/huohuo.webp"
+    },
+    {
+      "file": "splash/1217.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/huohuo.webp"
+    },
+    {
+      "file": "results/1218.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/jiaoqiu.webp"
+    },
+    {
+      "file": "results/1220.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/feixiao.webp"
+    },
+    {
+      "file": "splash/1220.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/feixiao.webp"
+    },
+    {
+      "file": "results/1221.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/yunli.webp"
+    },
+    {
+      "file": "splash/1221.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/yunli.webp"
+    },
+    {
+      "file": "results/1222.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/lingsha.webp"
+    },
+    {
+      "file": "splash/1222.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/lingsha.webp"
+    },
+    {
+      "file": "results/1223.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/moze.webp"
+    },
+    {
+      "file": "splash/1223.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/moze.webp"
+    },
+    {
+      "file": "results/1225.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/fugue.webp"
+    },
+    {
+      "file": "splash/1225.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/fugue.webp"
+    },
+    {
+      "file": "results/1301.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/gallagher.webp"
+    },
+    {
+      "file": "splash/1301.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/gallagher.webp"
+    },
+    {
+      "file": "results/1302.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/argenti.webp"
+    },
+    {
+      "file": "splash/1302.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/argenti.webp"
+    },
+    {
+      "file": "results/1303.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/ruan-mei.webp"
+    },
+    {
+      "file": "splash/1303.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/ruan-mei.webp"
+    },
+    {
+      "file": "results/1304.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/aventurine.webp"
+    },
+    {
+      "file": "splash/1304.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/aventurine.webp"
+    },
+    {
+      "file": "results/1305.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/dr-ratio.webp"
+    },
+    {
+      "file": "splash/1305.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/dr-ratio.webp"
+    },
+    {
+      "file": "results/1306.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/sparkle.webp"
+    },
+    {
+      "file": "splash/1306.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/sparkle.webp"
+    },
+    {
+      "file": "results/1307.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/black-swan.webp"
+    },
+    {
+      "file": "splash/1307.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/black-swan.webp"
+    },
+    {
+      "file": "results/1308.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/acheron.webp"
+    },
+    {
+      "file": "splash/1308.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/acheron.webp"
+    },
+    {
+      "file": "results/1309.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/robin.webp"
+    },
+    {
+      "file": "splash/1309.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/robin.webp"
+    },
+    {
+      "file": "results/1310.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/firefly.webp"
+    },
+    {
+      "file": "splash/1310.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/firefly.webp"
+    },
+    {
+      "file": "results/1312.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/misha.webp"
+    },
+    {
+      "file": "splash/1312.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/misha.webp"
+    },
+    {
+      "file": "results/1313.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/sunday.webp"
+    },
+    {
+      "file": "splash/1313.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/sunday.webp"
+    },
+    {
+      "file": "results/1314.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/jade.webp"
+    },
+    {
+      "file": "splash/1314.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/jade.webp"
+    },
+    {
+      "file": "results/1315.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/boothill.webp"
+    },
+    {
+      "file": "splash/1315.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/boothill.webp"
+    },
+    {
+      "file": "results/1317.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/rappa.webp"
+    },
+    {
+      "file": "splash/1317.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/rappa.webp"
+    },
+    {
+      "file": "results/1401.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/the-herta.webp"
+    },
+    {
+      "file": "splash/1401.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/the-herta.webp"
+    },
+    {
+      "file": "results/1402.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/aglaea.webp"
+    },
+    {
+      "file": "splash/1402.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/aglaea.webp"
+    },
+    {
+      "file": "results/1403.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/tribbie.webp"
+    },
+    {
+      "file": "splash/1403.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/tribbie.webp"
+    },
+    {
+      "file": "results/1404.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/mydei.webp"
+    },
+    {
+      "file": "splash/1404.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/mydei.webp"
+    },
+    {
+      "file": "results/1405.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/anaxa.webp"
+    },
+    {
+      "file": "splash/1405.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/anaxa.webp"
+    },
+    {
+      "file": "results/1406.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/cipher.webp"
+    },
+    {
+      "file": "splash/1406.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/cipher.webp"
+    },
+    {
+      "file": "results/1407.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/castorice.webp"
+    },
+    {
+      "file": "splash/1407.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/castorice.webp"
+    },
+    {
+      "file": "results/1408.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/phainon.webp"
+    },
+    {
+      "file": "splash/1408.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/phainon.webp"
+    },
+    {
+      "file": "results/1409.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/hyacine.webp"
+    },
+    {
+      "file": "splash/1409.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/splash/hyacine.webp"
+    },
+    {
+      "file": "results/20000.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/arrows.webp"
+    },
+    {
+      "file": "results/20001.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/cornucopia.webp"
+    },
+    {
+      "file": "results/20002.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/collapsing-sky.webp"
+    },
+    {
+      "file": "results/20003.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/amber.webp"
+    },
+    {
+      "file": "results/20004.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/void.webp"
+    },
+    {
+      "file": "results/20005.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/chorus.webp"
+    },
+    {
+      "file": "results/20006.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/data-bank.webp"
+    },
+    {
+      "file": "results/20007.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/darting-arrow.webp"
+    },
+    {
+      "file": "results/20008.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/fine-fruit.webp"
+    },
+    {
+      "file": "results/20009.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/shattered-home.webp"
+    },
+    {
+      "file": "results/20010.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/defense.webp"
+    },
+    {
+      "file": "results/20011.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/loop.webp"
+    },
+    {
+      "file": "results/20012.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/meshing-cogs.webp"
+    },
+    {
+      "file": "results/20013.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/passkey.webp"
+    },
+    {
+      "file": "results/20014.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/adversarial.webp"
+    },
+    {
+      "file": "results/20015.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/multiplication.webp"
+    },
+    {
+      "file": "results/20016.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/mutual-demise.webp"
+    },
+    {
+      "file": "results/20017.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/pioneering.webp"
+    },
+    {
+      "file": "results/20018.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/hidden-shadow.webp"
+    },
+    {
+      "file": "results/20019.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/mediation.webp"
+    },
+    {
+      "file": "results/20020.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/sagacity.webp"
+    },
+    {
+      "file": "results/20021.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/shadowburn.webp"
+    },
+    {
+      "file": "results/20022.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/reminiscence.webp"
+    },
+    {
+      "file": "results/21000.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/post-op-conversation.webp"
+    },
+    {
+      "file": "results/21001.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/good-night-and-sleep-well.webp"
+    },
+    {
+      "file": "results/21002.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/day-one-of-my-new-life.webp"
+    },
+    {
+      "file": "results/21003.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/only-silence-remains.webp"
+    },
+    {
+      "file": "results/21004.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/memories-of-the-past.webp"
+    },
+    {
+      "file": "results/21005.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/the-moles-welcome-you.webp"
+    },
+    {
+      "file": "results/21006.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/the-birth-of-the-self.webp"
+    },
+    {
+      "file": "results/21007.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/shared-feeling.webp"
+    },
+    {
+      "file": "results/21008.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/eyes-of-the-prey.webp"
+    },
+    {
+      "file": "results/21009.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/landaus-choice.webp"
+    },
+    {
+      "file": "results/21010.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/swordplay.webp"
+    },
+    {
+      "file": "results/21011.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/planetary-rendezvous.webp"
+    },
+    {
+      "file": "results/21012.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/a-secret-vow.webp"
+    },
+    {
+      "file": "results/21013.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/make-the-world-clamor.webp"
+    },
+    {
+      "file": "results/21014.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/perfect-timing.webp"
+    },
+    {
+      "file": "results/21015.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/resolution-shines-as-pearls-of-sweat.webp"
+    },
+    {
+      "file": "results/21016.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/trend-of-the-universal-market.webp"
+    },
+    {
+      "file": "results/21017.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/subscribe-for-more.webp"
+    },
+    {
+      "file": "results/21018.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/dance-dance-dance.webp"
+    },
+    {
+      "file": "results/21019.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/under-the-blue-sky.webp"
+    },
+    {
+      "file": "results/21020.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/geniuses-repose.webp"
+    },
+    {
+      "file": "results/21042.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/indelible-promise.webp"
+    },
+    {
+      "file": "results/21043.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/concert-for-two.webp"
+    },
+    {
+      "file": "results/21044.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/boundless-choreo.webp"
+    },
+    {
+      "file": "results/21045.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/after-the-charmony-fall.webp"
+    },
+    {
+      "file": "results/21046.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/poised-to-bloom.webp"
+    },
+    {
+      "file": "results/21047.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/shadowed-by-night.webp"
+    },
+    {
+      "file": "results/21048.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/dreams-montage.webp"
+    },
+    {
+      "file": "results/21051.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/geniuses-greetings.webp"
+    },
+    {
+      "file": "results/21054.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/the-storys-next-page.webp"
+    },
+    {
+      "file": "results/23000.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/night-on-the-milky-way.webp"
+    },
+    {
+      "file": "results/23001.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/in-the-night.webp"
+    },
+    {
+      "file": "results/23002.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/something-irreplaceable.webp"
+    },
+    {
+      "file": "results/23003.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/but-the-battle-isnt-over.webp"
+    },
+    {
+      "file": "results/23004.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/in-the-name-of-the-world.webp"
+    },
+    {
+      "file": "results/23005.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/moment-of-victory.webp"
+    },
+    {
+      "file": "results/23006.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/patience-is-all-you-need.webp"
+    },
+    {
+      "file": "results/23007.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/incessant-rain.webp"
+    },
+    {
+      "file": "results/23008.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/echoes-of-the-coffin.webp"
+    },
+    {
+      "file": "results/23009.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/the-unreachable-side.webp"
+    },
+    {
+      "file": "results/23010.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/before-dawn.webp"
+    },
+    {
+      "file": "results/23011.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/she-already-shut-her-eyes.webp"
+    },
+    {
+      "file": "results/23012.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/sleep-like-the-dead.webp"
+    },
+    {
+      "file": "results/23013.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/time-waits-for-no-one.webp"
+    },
+    {
+      "file": "results/23014.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/i-shall-be-my-own-sword.webp"
+    },
+    {
+      "file": "results/23015.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/brighter-than-the-sun.webp"
+    },
+    {
+      "file": "results/23016.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/worrisome-blissful.webp"
+    },
+    {
+      "file": "results/23017.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/night-of-fright.webp"
+    },
+    {
+      "file": "results/23018.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/an-instance-before-a-gaze.webp"
+    },
+    {
+      "file": "results/23019.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/past-self-in-mirror.webp"
+    },
+    {
+      "file": "results/23020.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/baptism-of-pure-thought.webp"
+    },
+    {
+      "file": "results/23021.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/earthly-escapade.webp"
+    },
+    {
+      "file": "results/23022.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/reforged-remembrance.webp"
+    },
+    {
+      "file": "results/23023.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/inherently-unjust-destiny.webp"
+    },
+    {
+      "file": "results/23024.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/along-the-passing-shore.webp"
+    },
+    {
+      "file": "results/23025.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/whereabouts-should-dreams-rest.webp"
+    },
+    {
+      "file": "results/23026.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/flowing-nightglow.webp"
+    },
+    {
+      "file": "results/23027.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/sailing-towards-a-second-life.webp"
+    },
+    {
+      "file": "results/23028.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/yet-hope-is-priceless.webp"
+    },
+    {
+      "file": "results/23029.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/those-many-springs.webp"
+    },
+    {
+      "file": "results/23030.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/dance-at-sunset.webp"
+    },
+    {
+      "file": "results/23031.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/i-venture-forth-to-hunt.webp"
+    },
+    {
+      "file": "results/23032.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/scent-alone-stays-true.webp"
+    },
+    {
+      "file": "results/23034.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/a-grounded-ascent.webp"
+    },
+    {
+      "file": "results/23035.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/long-road-leads-home.webp"
+    },
+    {
+      "file": "results/23036.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/time-woven-into-gold.webp"
+    },
+    {
+      "file": "results/23037.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/into-the-unreachable-veil.webp"
+    },
+    {
+      "file": "results/23038.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/if-time-were-a-flower.webp"
+    },
+    {
+      "file": "results/23039.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/flame-of-blood-blaze-my-path.webp"
+    },
+    {
+      "file": "results/23040.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/make-farewells-more-beautiful.webp"
+    },
+    {
+      "file": "results/23041.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/life-should-be-cast-to-flames.webp"
+    },
+    {
+      "file": "results/23042.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/long-may-rainbows-adorn-the-sky.webp"
+    },
+    {
+      "file": "results/23043.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/lies-dance-on-the-breeze.webp"
+    },
+    {
+      "file": "results/23044.webp",
+      "url": "https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/main/public/assets/warp-results/thus-burns-the-dawn.webp"
+    }
+  ]
+}

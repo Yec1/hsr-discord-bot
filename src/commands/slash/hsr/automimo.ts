@@ -1,42 +1,46 @@
 import {
-	ChatInputCommandInteraction,
+	MessageFlags,
 	SlashCommandBuilder,
-	EmbedBuilder,
-	MessageFlags
+	type ChatInputCommandInteraction
 } from "discord.js";
-import { getRandomColor, getUserHSRData } from "@/utilities/index.js";
-import { database } from "@/index.js";
+import { client, database } from "@/index.js";
+import { openMimoSettings } from "@/utilities/mimo/panel.js";
+import { getMimoStore } from "@/utilities/mimo/runtime.js";
+import { migrateLegacyMimo } from "@/utilities/mimo/migration.js";
 
 export default {
 	data: new SlashCommandBuilder()
 		.setName("automimo")
-		.setDescription("Automatically complete Mimo tasks and claim points")
-		.setNameLocalizations({
-			"zh-TW": "自動mimo",
-			"en-US": "automimo"
-		})
+		.setDescription(
+			"Configure automatic Mimo tasks, rewards and notifications"
+		)
+		.setNameLocalizations({ "zh-TW": "自動mimo", "zh-CN": "自动mimo" })
 		.setDescriptionLocalizations({
-			"zh-TW": "自動完成 Mimo 任務、領取積分並兌換星瓊",
-			"en-US": "Automatically complete Mimo tasks and claim points"
+			"zh-TW": "設定自動 Mimo 任務、星瓊兌換、獎勵順位與圖片通知",
+			"zh-CN": "设置自动 Mimo 任务、星琼兑换、奖励顺序与图片通知"
 		})
 		.addStringOption(option =>
 			option
 				.setName("enable")
-				.setDescription("Enable or disable automatic Mimo tasks")
-				.setNameLocalizations({
-					"zh-TW": "開啟",
-					"en-US": "enable"
-				})
-				.setRequired(true)
+				.setDescription(
+					"Open settings, or disable all your Mimo accounts"
+				)
+				.setNameLocalizations({ "zh-TW": "開啟", "zh-CN": "开启" })
 				.addChoices(
 					{
-						name: "On",
-						name_localizations: { "zh-TW": "開啟", "en-US": "On" },
+						name: "Open settings",
+						name_localizations: {
+							"zh-TW": "開啟設定",
+							"zh-CN": "打开设置"
+						},
 						value: "on"
 					},
 					{
-						name: "Off",
-						name_localizations: { "zh-TW": "關閉", "en-US": "Off" },
+						name: "Disable all",
+						name_localizations: {
+							"zh-TW": "全部停用",
+							"zh-CN": "全部停用"
+						},
 						value: "off"
 					}
 				)
@@ -44,69 +48,31 @@ export default {
 		.addStringOption(option =>
 			option
 				.setName("tag")
-				.setDescription("Whether to mention you in the notification")
-				.setNameLocalizations({
-					"zh-TW": "標註",
-					"en-US": "tag"
-				})
-				.setRequired(false)
+				.setDescription("Mention you in notifications")
+				.setNameLocalizations({ "zh-TW": "標註", "zh-CN": "标注" })
 				.addChoices(
-					{
-						name: "On",
-						name_localizations: { "zh-TW": "開啟", "en-US": "On" },
-						value: "true"
-					},
-					{
-						name: "Off",
-						name_localizations: { "zh-TW": "關閉", "en-US": "Off" },
-						value: "false"
-					}
+					{ name: "On", value: "true" },
+					{ name: "Off", value: "false" }
 				)
 		),
-
-	async execute(interaction: ChatInputCommandInteraction, tr: any) {
-		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-
-		const enable = interaction.options.getString("enable");
-		const tag = interaction.options.getString("tag") || "false";
-
-		if (enable === "on") {
-			// 檢查是否有有效的 Cookie
-			const hsr = await getUserHSRData(interaction, tr, interaction.user.id, 0);
-			if (!hsr) return;
-
-			await database.set(`autoMimo.${interaction.user.id}`, {
-				channelId: interaction.channelId,
-				tag: tag
-			});
-
-			return interaction.editReply({
-				embeds: [
-					new EmbedBuilder()
-						.setColor("#A2CDB0")
-						.setTitle(`✅ ${tr("automimo_On")}`)
-						.setDescription(
-							tr("automimo_Desc", {
-								z: tag === "true" ? tr("True") : tr("False")
-							})
-						)
-						.setThumbnail(
-							"https://img-os-static.hoyolab.com/communityWeb/upload/79893d56b06e901a1829e0066b6c0388.png"
-						)
-				]
-			});
-		} else {
-			await database.delete(`autoMimo.${interaction.user.id}`);
-			return interaction.editReply({
-				embeds: [
-					new EmbedBuilder()
-						.setColor("#E76161")
-						.setTitle(`❌ ${tr("automimo_Off")}`)
-						.setThumbnail(
-							"https://img-os-static.hoyolab.com/communityWeb/upload/79893d56b06e901a1829e0066b6c0388.png"
-						)
-				]
-			});
+	async execute(interaction: ChatInputCommandInteraction): Promise<void> {
+		if (!interaction.deferred && !interaction.replied)
+			await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+		const store = getMimoStore(database);
+		await migrateLegacyMimo(database, store, interaction.user.id);
+		const disable = interaction.options.getString("enable") === "off";
+		const tag = interaction.options.getString("tag");
+		for (const current of store
+			.configs()
+			.filter(c => c.owner === interaction.user.id)) {
+			if (disable)
+				store.state(current.ltuid, { enabled: false, reason: "off" });
+			if (tag !== null) {
+				const latest = store.get(current.ltuid)!;
+				store.save({ ...latest, tag: tag === "true" }, ["tag"], latest);
+			}
 		}
+		if (disable) await database.delete(`autoMimo.${interaction.user.id}`);
+		await openMimoSettings(client, interaction, database);
 	}
 };

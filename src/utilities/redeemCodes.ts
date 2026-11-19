@@ -1,3 +1,4 @@
+import { normalizeCodes } from "./core/redeemEngine.js";
 import axios from "axios";
 import { database } from "@/index.js";
 
@@ -16,7 +17,7 @@ export interface CacheStatus {
 }
 
 const CACHE_KEY = "redeemCodesCache";
-const CACHE_TTL_MS = 2 * 60 * 60 * 1000;
+const CACHE_TTL_MS = 10 * 60 * 1000;
 
 export async function getRedeemCodes(): Promise<any[]> {
 	const cachedData: CacheData | null = await database.get(CACHE_KEY);
@@ -28,25 +29,26 @@ export async function getRedeemCodes(): Promise<any[]> {
 				(1000 * 60 * 60)
 		);
 		console.log(`[快取] 使用快取的兌換碼數據，剩餘 ${remainingTime} 小時`);
-		return cachedData.codes;
+		return normalizeCodes(cachedData.codes);
 	}
 
 	console.log("[快取] 快取已過期或不存在，重新獲取兌換碼數據...");
 	try {
 		const { data } = await axios.get(
-			"https://hoyo-codes.seria.moe/codes?game=hkrpg"
+			"https://hoyo-codes.seria.moe/codes?game=hkrpg", { timeout: 10000 }
 		);
+		const codes = normalizeCodes(data.codes);
 		await database.set(CACHE_KEY, {
-			codes: data.codes,
+			codes,
 			timestamp: currentTime
 		});
 		console.log(`[快取] 成功獲取並快取 ${data.codes.length} 個兌換碼`);
-		return data.codes;
+		return codes;
 	} catch (error: any) {
 		console.error("[快取] API請求失敗:", error.message);
 		if (cachedData) {
 			console.log("[快取] 使用過期的快取數據作為備用");
-			return cachedData.codes;
+			return normalizeCodes(cachedData.codes);
 		}
 		throw error;
 	}

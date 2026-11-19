@@ -20,6 +20,10 @@ import {
 import { failedReply, getRandomColor } from "@/utilities/index.js";
 import { TranslationFunction } from "@/types/index.js";
 import emoji from "@/assets/emoji.js";
+import {
+	resolveBotLocale,
+	type BotLocale
+} from "@/utilities/core/i18n.js";
 import { database } from "@/index.js";
 import { getConfig } from "@/utilities/core/config.js";
 import { getAllCharacters, getHoyolabs, getLegacyAccounts, type Character, type Hoyolab } from "@/utilities/accountStore.js";
@@ -171,8 +175,10 @@ export default {
 	 */
 	async execute(
 		interaction: ChatInputCommandInteraction,
-		tr: TranslationFunction
+		tr: TranslationFunction,
+		preferredLocale?: BotLocale
 	): Promise<void> {
+		const locale = resolveBotLocale(preferredLocale, interaction.locale);
 		const command = interaction.options.getString("options");
 		const userId = interaction.user.id;
 		const accounts = await getLegacyAccounts(database, userId);
@@ -251,15 +257,11 @@ export default {
 				if (!webLoginUrl) {
 					return failedReply(
 						interaction,
-						"Web login is not configured on this bot."
+						tr("account_WebLoginUnavailable")
 					);
 				}
-				// Map Discord interaction locale → web app locale (en | zh-TW)
-				const rawLocale = String(interaction.locale ?? "").toLowerCase();
 				const webLang =
-					rawLocale === "zh-tw" || rawLocale === "zh-cn" || rawLocale === "zh"
-						? "zh-TW"
-						: "en";
+					locale === "tw" ? "zh-TW" : locale === "cn" ? "zh-CN" : "en";
 				const langQs = webLang === "en" ? "" : `&lang=${webLang}`;
 				const url = `${webLoginUrl.replace(/\/$/, "")}/login?botId=hsr${langQs}`;
 				const button = new ButtonBuilder()

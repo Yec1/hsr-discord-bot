@@ -1,3 +1,4 @@
+import { requestGuildCount } from "../utilities/core/guildCount.js";
 import { client, cluster } from "@/index.js";
 import { Events, EmbedBuilder, Guild } from "discord.js";
 import moment from "moment";
@@ -7,18 +8,7 @@ const config = loadConfig();
 const webhook = createWebhookClient(config.JLWEBHOOK);
 
 client.on(Events.GuildDelete, async (guild: Guild) => {
-	let totalGuilds = client.guilds.cache.size;
-	if (cluster) {
-		const results = await cluster.broadcastEval(
-			(c: any) => c.guilds.cache.size
-		);
-		totalGuilds = results.reduce(
-			(prev: number, val: number) => prev + val,
-			0
-		);
-	} else {
-		totalGuilds = client.guilds.cache.size;
-	}
+	const totalGuilds = await requestGuildCount(client, cluster);
 
 	if (!webhook) return;
 	void webhook.send({
@@ -54,7 +44,7 @@ client.on(Events.GuildDelete, async (guild: Guild) => {
 				})
 				.addFields({
 					name: `${client.user?.username || "Bot"} 的伺服器數量`,
-					value: `\`${totalGuilds}\` 個伺服器`,
+					value: totalGuilds === null ? "正在同步伺服器數量" : `\`${totalGuilds}\` 個伺服器`,
 					inline: false
 				})
 				.setTimestamp()

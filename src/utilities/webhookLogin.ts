@@ -1,19 +1,8 @@
-/**
- * Web-login finalizer (HSR).
- *
- * `drainPendingLogins` pulls unconsumed rows from Supabase (queued by the
- * web-login Next.js app) and routes each row to one of two paths:
- *
- *   1. `bindFromEnriched` — row has `enriched` payload AND a card for HSR
- *      (game_id = 6). Fast path: no Hoyolab API call. Writes a rich
- *      Character row with level/cover/stats from the card.
- *
- *   2. `bindCookieToUser` — fallback for rows without an HSR card
- *      (enriched missing or no HSR game on this Hoyolab account).
- *      Internally exchanges stoken → ltoken_v2 before calling getUserGameInfo.
- */
+import { processLoginQueue, startLoginQueue, type LoginRole, type LoginResult, type BindOptions } from './loginQueue.js';
+import { getAccountGameRoles } from "./gameRoles.js";
+/** Resolve every server role on login; record cards only supply display metadata. */
 import { database, client } from "@/index.js";
-import { getUserGameInfo, updateAccountInfo } from "@/utilities/index.js";
+import { updateAccountInfo } from "@/utilities/index.js";
 import {
 	getLegacyAccounts,
 	upsertHoyolab,
@@ -23,9 +12,6 @@ import {
 import { getConfig } from "@/utilities/core/config.js";
 import Logger from "@/utilities/core/logger.js";
 import {
-	fetchPendingLogins,
-	markConsumed,
-	decryptString,
 	type EnrichedGameCard
 } from "@/utilities/core/supabase.js";
 
@@ -33,6 +19,10 @@ export interface BindResult {
 	uid: string;
 	nickname?: string;
 	updated: boolean;
+	bound?: BindResult[];
+	region?:string | undefined;
+	skipped?:LoginRole[];
+	code?:string | undefined;
 }
 
 const log = new Logger("WebLogin");
@@ -140,7 +130,8 @@ async function notifyBound(_discordUserId: string, _uid: string, _nickname?: str
 export async function bindCookieToUser(
 	discordUserId: string,
 	cookieStr: string,
-	hoyolabIcon?: string
+	hoyolabIcon?: string,
+  options:BindOptions = {}
 ): Promise<BindResult> {
 	log.info(`[bind] start user=${discordUserId} cookieLen=${cookieStr.length}`);
 
@@ -166,37 +157,36 @@ export async function bindCookieToUser(
 		log.warn(`[bind] stoken exchange failed, falling back to raw cookie: ${e?.message ?? e}`);
 	}
 
-	let gameInfo: Awaited<ReturnType<typeof getUserGameInfo>>;
-	try {
-		gameInfo = await getUserGameInfo(apiCookie);
-	} catch (e: any) {
-		log.error(`[bind] getUserGameInfo failed user=${discordUserId}: ${e?.message ?? e}`);
-		throw e;
-	}
-	const uid = gameInfo.uid;
-	log.info(`[bind] gameInfo uid=${uid} nickname=${gameInfo.nickname ?? "-"}`);
-
-	const accounts = await getLegacyAccounts(database, discordUserId);
-	const existingIndex = accounts.findIndex(acc => acc.uid === uid);
-	let updated = false;
-	if (existingIndex !== -1) {
-		updated = true;
-	} else {
-		await checkAccountLimit(discordUserId);
-	}
-
-	await updateAccountInfo(discordUserId, {
-		uid,
-		cookie: apiCookie,
-		nickname: gameInfo.nickname
-	});
-	log.info(`[bind] updateAccountInfo OK key=${discordUserId}.account uid=${uid}`);
+	const roles = await getAccountGameRoles(apiCookie, HSR_GAME_ID);
+  if (!roles.length) throw new Error("找不到崩鐵角色資料");
+  const bound:BindResult[]=(options.alreadyBound??[]).map(r=>({...r,updated:true}));
+  const skipped:LoginRole[]=[];
+  const accounts=await getLegacyAccounts(database,discordUserId);
+  const existing=new Set(accounts.map(a=>String(a.uid)));
+  let count=accounts.length;
+  for(const role of roles) {
+    if(bound.some(r=>r.uid===role.uid))continue;
+    const updated=existing.has(role.uid);
+    if(!updated&&!getConfig().DEVIDS.includes(discordUserId)&&count>=5) {
+      skipped.push({...role,error:'account_limit'}); continue;
+    }
+    try {
+      options.assertLease?.();
+      await updateAccountInfo(discordUserId,{uid:role.uid,cookie:apiCookie,nickname:role.nickname,region:role.region});
+      bound.push({...role,updated});if(!updated){existing.add(role.uid);count++;}
+    } catch {skipped.push({...role,error:'save_failed'});}
+  }
+  if(!bound.length) {
+    if(!options.assertLease)throw new Error('Account save failed or limit exceeded');
+    return {uid:'',updated:false,bound,skipped,code:skipped.every(r=>r.error==='account_limit')?'account_limit':'sync_error'};
+  }
 
 	// Patch stoken/ltmid_v2 onto the Hoyolab record for silent cookie refresh.
 	const ltuid_v2 = parseCookieMap(apiCookie)["ltuid_v2"] ?? parseCookieMap(apiCookie)["account_id_v2"];
 	const stokenPatch = extractStokenFields(cookieStr); // use original cookie for stoken
-	if (ltuid_v2 && stokenPatch) {
+	if (ltuid_v2 && (stokenPatch || hoyolabIcon !== undefined)) {
 		try {
+      options.assertLease?.();
 			await upsertHoyolab(database as any, discordUserId, {
 				ltuid_v2,
 				cookie: apiCookie,
@@ -205,13 +195,12 @@ export async function bindCookieToUser(
 			});
 			log.info(`[bind] stoken stored for ltuid=${ltuid_v2}`);
 		} catch (e: any) {
-			log.warn(`[bind] stoken patch failed: ${e?.message ?? e}`);
+      if(!options.assertLease)throw e;
+      return {...bound[0]!,bound,skipped,code:"sync_error"};
 		}
 	}
 
-	await notifyBound(discordUserId, uid, gameInfo.nickname);
-
-	return { uid, nickname: gameInfo.nickname, updated };
+	return { ...bound[0]!, bound, skipped, code:skipped.length?(skipped.every(r=>r.error==="account_limit")?"account_limit":"sync_error"):undefined };
 }
 
 export async function bindFromEnriched(
@@ -281,74 +270,32 @@ export async function bindHoyolabOnly(
 	// No character row, no DM, no slot consumed.
 }
 
-export async function drainPendingLogins(
-	discordUserId: string
-): Promise<BindResult[]> {
-	log.info(`[drain] start user=${discordUserId}`);
-	let rows: Awaited<ReturnType<typeof fetchPendingLogins>>;
-	try {
-		rows = await fetchPendingLogins(discordUserId);
-	} catch (e: any) {
-		log.warn(`[drain] fetchPendingLogins failed user=${discordUserId}: ${e?.message ?? e}`);
-		return [];
-	}
-	log.info(`[drain] fetched rows=${rows.length} user=${discordUserId}`);
-	if (rows.length === 0) return [];
 
-	const out: BindResult[] = [];
-	for (const row of rows) {
-		log.info(`[drain] processing row id=${row.id} ltuid=${row.ltuid_v2}`);
-		let cookieStr: string;
-		try {
-			cookieStr = decryptString(row.encrypted_cookies);
-			log.info(`[drain] decrypt OK row=${row.id} cookieLen=${cookieStr.length}`);
-		} catch (e: any) {
-			log.error(`[drain] decrypt FAILED row=${row.id}: ${e?.message ?? e}`);
-			await markConsumed(row.id);
-			continue;
-		}
-
-		const enriched = row.enriched;
-		const card = enriched?.cards.find(c => c.game_id === HSR_GAME_ID) ?? null;
-		const hoyolabIcon =
-			typeof (row.hoyo_account as any)?.avatar_url === "string"
-				? (row.hoyo_account as any).avatar_url
-				: undefined;
-
-		try {
-			if (card && enriched) {
-				log.info(`[drain] route=enriched row=${row.id}`);
-				const res = await bindFromEnriched(
-					discordUserId,
-					row.ltuid_v2,
-					cookieStr,
-					card,
-					enriched.fetched_at,
-					hoyolabIcon
-				);
-				out.push(res);
-			} else {
-				// No HSR card in enriched payload (or no enriched at all) — fall back to
-				// legacy bindCookieToUser which calls getUserGameInfo to resolve the UID.
-				// Previously this branch walked bindHoyolabOnly when enriched existed but
-				// had no HSR card, which stored no UID and left the account unreachable.
-				if (enriched) {
-					log.info(`[drain] route=legacy-fallback row=${row.id} (enriched present but no HSR card)`);
-				} else {
-					log.info(`[drain] route=legacy row=${row.id} (no enriched payload)`);
-				}
-				// bindCookieToUser now handles stoken → ltoken_v2 exchange internally.
-				const res = await bindCookieToUser(discordUserId, cookieStr, hoyolabIcon);
-				out.push(res);
-			}
-		} catch (e: any) {
-			log.error(`[drain] bind FAILED row=${row.id}: ${e?.message ?? e}`);
-			// Do NOT markConsumed on bind failure — keep row available for retry.
-			continue;
-		}
-		await markConsumed(row.id);
-		log.info(`[drain] markConsumed row=${row.id}`);
-	}
-	log.info(`[drain] done user=${discordUserId} bound=${out.length}`);
-	return out;
+async function processRow(row: Parameters<Parameters<typeof processLoginQueue>[0]>[0], cookie:string, options:BindOptions):Promise<LoginResult> {
+  const icon=typeof row.hoyo_account?.avatar_url==='string'?row.hoyo_account.avatar_url:undefined;
+  let res:BindResult;
+  try {res=await bindCookieToUser(row.discord_id,cookie,icon,options);}
+  catch(e){
+    if(e instanceof Error && e.message==='找不到崩鐵角色資料') {
+      options.assertLease?.(); await bindHoyolabOnly(row.discord_id,row.ltuid_v2,cookie);
+      return {status:'no_roles',roles:[]};
+    }
+    throw e;
+  }
+  const roles=(res.bound??[res]).filter(r=>r.uid).map(r=>({uid:r.uid,nickname:r.nickname??'',region:r.region}));
+  for(const card of row.enriched?.cards??[]) {
+    if(card.game_id!==6||!roles.some(r=>r.uid===String(card.game_role_id)))continue;
+    options.assertLease?.();
+    try { await upsertCharacter(database,row.discord_id,row.ltuid_v2,{
+      uid:String(card.game_role_id),nickname:card.nickname,region:card.region,lastUpdate:new Date().toISOString(),invalid:false,
+      level:card.level,region_name:card.region_name,stats:(card.data??[]).slice(0,4),enrichedAt:row.enriched!.fetched_at,
+      ...(card.logo?{logo:card.logo}:{}),...(card.game_name?{game_name:card.game_name}:{}),
+      ...(card.background_image_v2||card.background_image?{cover:card.background_image_v2||card.background_image}:{})
+    }); } catch {log.warn('[WebLogin] optional display metadata unavailable');}
+  }
+  return {status:!res.code&&!res.skipped?.length?'success':roles.length?'partial':'failed',roles,skipped:res.skipped,code:res.code};
 }
+export async function drainPendingLogins(discordUserId:string):Promise<BindResult[]> {
+  try{return (await processLoginQueue(processRow,discordUserId)).map(r=>({...r,updated:true}));}catch{return [];}
+}
+export function startWebLoginSync(){startLoginQueue(processRow);}

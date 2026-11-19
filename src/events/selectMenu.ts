@@ -1,3 +1,4 @@
+import { isNewsInteraction } from "../utilities/news/wizard.js";
 import { client } from "../index.js";
 import {
 	Events,
@@ -28,11 +29,16 @@ import {
 	requestPlayerData,
 	withUserHSRRequest,
 	getUserLang,
+	getResolvedUserLocale,
 	getUserCookie,
 	getUserGameInfo,
 	getFriendlyErrorMessage
 } from "../utilities/index.js";
-import { createTranslator, toI18nLang } from "../utilities/core/i18n.js";
+import {
+	createTranslator,
+	resolveBotLocale,
+	toI18nLang
+} from "../utilities/core/i18n.js";
 import {
 	loadPathsData,
 	loadElementsData,
@@ -41,16 +47,9 @@ import {
 import { handleAccountAction } from "../handlers/selectMenu/account.js";
 import { handleGuide } from "../handlers/selectMenu/guide.js";
 import { handleNews as handleNewsAction } from "../handlers/selectMenu/news.js";
-import {
-	handleLeaderboard as handleLeaderboardAction
-} from "../handlers/selectMenu/leaderboard.js";
-import {
-	handleForgottenHall as handleForgottenHallAction
-} from "../handlers/selectMenu/forgottenHall.js";
-import {
-	getBgPool,
-	setUserBgPref
-} from "@/utilities/hsr/wallpaperManager.js";
+import { handleLeaderboard as handleLeaderboardAction } from "../handlers/selectMenu/leaderboard.js";
+import { handleForgottenHall as handleForgottenHallAction } from "../handlers/selectMenu/forgottenHall.js";
+import { getBgPool, setUserBgPref } from "@/utilities/hsr/wallpaperManager.js";
 import Queue from "queue";
 
 const DRAW_QUEUE_MAX = 50;
@@ -59,24 +58,39 @@ const image_Header =
 	"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/";
 
 client.on(Events.InteractionCreate, async (interaction: Interaction) => {
+	if (
+		interaction.isMessageComponent?.() &&
+		interaction.customId.startsWith("mimoui:")
+	)
+		return;
+	if (
+		"customId" in interaction &&
+		typeof interaction.customId === "string" &&
+		isNewsInteraction(interaction.customId)
+	)
+		return;
 	if (!interaction.isStringSelectMenu()) return;
 
-	const { locale, customId, values } = interaction;
+	const { locale: discordLocale, customId, values } = interaction;
 	const userLocale = await getUserLang(interaction.user.id);
-	const tr = createTranslator(userLocale || toI18nLang(locale) || "en");
+	const locale = resolveBotLocale(userLocale, discordLocale);
+	const tr = createTranslator(locale);
+	if (customId.startsWith("official_warp_")) return;
 	const runHandler = async (task: Promise<void>): Promise<void> => {
 		try {
 			await task;
 		} catch (error) {
 			console.error("Select menu handler failed:", error);
-			await interaction.editReply({
-				embeds: [
-					new EmbedBuilder()
-						.setColor("#E76161")
-						.setTitle(tr("DrawError"))
-				],
-				components: []
-			}).catch(() => {});
+			await interaction
+				.editReply({
+					embeds: [
+						new EmbedBuilder()
+							.setColor("#E76161")
+							.setTitle(tr("DrawError"))
+					],
+					components: []
+				})
+				.catch(() => {});
 		}
 	};
 
@@ -84,7 +98,7 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 		const ownerId = customId.slice("profilebg_select:".length);
 		if (ownerId !== interaction.user.id) {
 			await interaction.reply({
-				content: "這個選單不屬於你。",
+				content: tr("error_MenuNotYours"),
 				flags: MessageFlags.Ephemeral
 			});
 			return;
@@ -99,7 +113,10 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 			} else if (selection?.startsWith("fixed:")) {
 				const index = Number(selection.slice("fixed:".length));
 				const pool = await getBgPool();
-				bgUrl = Number.isInteger(index) && index >= 0 ? pool[index]?.url ?? null : null;
+				bgUrl =
+					Number.isInteger(index) && index >= 0
+						? (pool[index]?.url ?? null)
+						: null;
 				if (!bgUrl) throw new Error("找不到所選背景圖片");
 			} else {
 				throw new Error("無效的背景圖片選項");
@@ -110,20 +127,26 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 				embeds: [
 					new EmbedBuilder()
 						.setColor("#7B8CDE")
-						.setTitle("已更新個人簡介背景")
-						.setDescription(bgUrl ? "已固定選擇的背景圖片。" : "已切換為每日隨機背景。")
+						.setTitle(tr("profile_BackgroundUpdated"))
+						.setDescription(
+							bgUrl
+								? tr("profile_BackgroundFixed")
+								: tr("profile_BackgroundRandomSet")
+						)
 				],
 				components: []
 			});
 		} catch (error) {
-			await interaction.editReply({
-				embeds: [
-					new EmbedBuilder()
-						.setColor("#E76161")
-						.setTitle("背景圖片設定失敗")
-				],
-				components: []
-			}).catch(() => {});
+			await interaction
+				.editReply({
+					embeds: [
+						new EmbedBuilder()
+							.setColor("#E76161")
+							.setTitle(tr("profile_BackgroundFailed"))
+					],
+					components: []
+				})
+				.catch(() => {});
 		}
 		return;
 	}
@@ -148,7 +171,9 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 	if (customId.startsWith("leaderboard") && values[0])
 		await runHandler(handleLeaderboardAction(interaction, tr, values[0]));
 	if (customId.startsWith("account") && values[0])
-		await runHandler(handleAccountAction(interaction, tr, customId, values[0]));
+		await runHandler(
+			handleAccountAction(interaction, tr, customId, values[0])
+		);
 	if (customId === "account_AddAccount") {
 		await interaction.showModal(
 			new ModalBuilder()
@@ -170,13 +195,15 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 		return;
 	}
 	if (customId === "forgottenHall_Floor" && values[0])
-		await runHandler(handleForgottenHallAction(
-			interaction,
-			tr,
-			values[0],
-			drawQueue,
-			DRAW_QUEUE_MAX
-		));
+		await runHandler(
+			handleForgottenHallAction(
+				interaction,
+				tr,
+				values[0],
+				drawQueue,
+				DRAW_QUEUE_MAX
+			)
+		);
 	if (customId.startsWith("profile_SelectCharacter") && values[0]) {
 		const v = values[0];
 		if (v.startsWith("__prev__:") || v.startsWith("__next__:")) {
@@ -188,15 +215,17 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 			const accountIndex = parseInt(parts[3] ?? "0");
 			const useAllCharacters = parts[4] === "true";
 			const currentPage = parseInt(parts[5] ?? "0");
-			await runHandler(handlePageTurn(
-				interaction,
-				tr,
-				uid,
-				userId,
-				accountIndex,
-				useAllCharacters,
-				currentPage + direction
-			));
+			await runHandler(
+				handlePageTurn(
+					interaction,
+					tr,
+					uid,
+					userId,
+					accountIndex,
+					useAllCharacters,
+					currentPage + direction
+				)
+			);
 		} else {
 			await runHandler(handleSelectCharacter(interaction, tr, v));
 		}
@@ -204,13 +233,15 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 	if (customId.startsWith("profile_Filter")) {
 		const [_, userId, accountIndex] = customId.split("-");
 		if (userId && accountIndex) {
-			await runHandler(handleProfileFilter(
-				interaction,
-				tr,
-				userId,
-				parseInt(accountIndex),
-				values
-			));
+			await runHandler(
+				handleProfileFilter(
+					interaction,
+					tr,
+					userId,
+					parseInt(accountIndex),
+					values
+				)
+			);
 		}
 	}
 });
@@ -458,8 +489,10 @@ async function handleProfileFilter(
 
 	try {
 		const requestStartTime = Date.now();
-		const locale = interaction.locale;
-		const userLocale = await getUserLang(interaction.user.id);
+		const locale = await getResolvedUserLocale(
+			interaction.user.id,
+			interaction.locale
+		);
 		// 取得原始角色資料
 		const recordResult = await withUserHSRRequest(
 			{ interaction, tr, userId: userId || "", accountIndex },
@@ -471,7 +504,7 @@ async function handleProfileFilter(
 					new EmbedBuilder()
 						.setColor("#E76161")
 						.setTitle(tr("DrawError"))
-						.setDescription("無法取得角色資料")
+						.setDescription(tr("error_CharacterDataUnavailable"))
 						.setThumbnail(
 							"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
 						)
@@ -488,7 +521,7 @@ async function handleProfileFilter(
 					new EmbedBuilder()
 						.setColor("#E76161")
 						.setTitle(tr("DrawError"))
-						.setDescription("無法取得Cookie資料")
+						.setDescription(tr("error_CookieDataUnavailable"))
 						.setThumbnail(
 							"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
 						)
@@ -498,7 +531,7 @@ async function handleProfileFilter(
 		}
 		let gameInfo: { uid: string; nickname: string; level: number };
 		try {
-			gameInfo = await getUserGameInfo(userCookie);
+			gameInfo = await getUserGameInfo(userCookie, 6, String(hsrUid));
 		} catch (e) {
 			console.warn(
 				"[SelectMenu] getUserGameInfo failed, using fallback:",
@@ -506,8 +539,7 @@ async function handleProfileFilter(
 			);
 			gameInfo = {
 				uid: String(hsrUid || ""),
-				nickname:
-					(data as any)?.role?.nickname || String(hsrUid || ""),
+				nickname: (data as any)?.role?.nickname || String(hsrUid || ""),
 				level: (data as any)?.role?.level || 0
 			};
 		}
@@ -599,7 +631,7 @@ async function handleProfileFilter(
 					new EmbedBuilder()
 						.setColor("#E76161")
 						.setTitle(tr("DrawError"))
-						.setDescription("無法生成圖片")
+						.setDescription(tr("draw_ImageGenerationFailed"))
 						.setThumbnail(
 							"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
 						)
@@ -637,12 +669,8 @@ async function handleProfileFilter(
 		);
 
 		// 獲取動態命途與屬性數據
-		const pathsData = await loadPathsData(
-			userLocale || toI18nLang(locale) || "en"
-		);
-		const elementsData = await loadElementsData(
-			userLocale || toI18nLang(locale) || "en"
-		);
+		const pathsData = await loadPathsData(locale);
+		const elementsData = await loadElementsData(locale);
 
 		// 篩選選單
 		const filterOptions = [
@@ -668,7 +696,11 @@ async function handleProfileFilter(
 			Object.values(elementsData).forEach((el: any) => {
 				const elId = el.id.toLowerCase();
 				filterOptions.push({
-					label: tr(`element_${elId}`) || el.name,
+					label: (() => {
+						const key = `element_${elId}`;
+						const translated = tr(key);
+						return translated === key ? el.name : translated;
+					})(),
 					value: elId,
 					emoji: (emoji as any)[elId] || emoji.physical
 				});
@@ -697,7 +729,11 @@ async function handleProfileFilter(
 			Object.values(pathsData).forEach((path: any) => {
 				const pathId = path.id.toLowerCase();
 				filterOptions.push({
-					label: tr(`path_${pathId}`) || path.name,
+					label: (() => {
+						const key = `path_${pathId}`;
+						const translated = tr(key);
+						return translated === key ? path.name : translated;
+					})(),
 					value: pathId,
 					emoji: (emoji as any)[pathId] || (emoji as any).destruction
 				});
@@ -772,13 +808,15 @@ async function handlePageTurn(
 	newPage: number
 ): Promise<void> {
 	try {
+		const locale = await getResolvedUserLocale(userId, interaction.locale);
 		// 綁定帳號使用 HoYoLAB；公開 UID 使用 Enka canonical cache。
 		const allCharacters = useAllCharacters
 			? await withUserHSRRequest(
 					{ interaction, tr, userId, accountIndex },
-					async hsr => ((await hsr.record.records()) as any).avatar_list
+					async hsr =>
+						((await hsr.record.records()) as any).avatar_list
 				)
-			: (await requestPlayerData(uid, interaction)).playerData?.characters;
+			: (await requestPlayerData(uid, locale)).playerData?.characters;
 		if (!allCharacters) return;
 
 		const charOptions = allCharacters.map((character: any) => {
@@ -1089,7 +1127,7 @@ async function handleForgottenHall(
 						new EmbedBuilder()
 							.setColor("#E76161")
 							.setTitle(tr("DrawError"))
-							.setDescription("無法取得遊戲資料")
+							.setDescription(tr("error_GameDataUnavailable"))
 							.setThumbnail(
 								"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
 							)
@@ -1217,7 +1255,7 @@ async function handleForgottenHall(
 
 	if (drawQueue.length >= DRAW_QUEUE_MAX) {
 		await interaction
-			.editReply({ content: "⚠️ 繪製佇列已滿，請稍後再試。" })
+			.editReply({ content: tr("error_DrawQueueFull") })
 			.catch(() => {});
 		return;
 	}
@@ -1258,10 +1296,10 @@ async function handleSelectCharacter(
 			const allCharactersBool = allCharacters == "true" ? true : false;
 
 			// 獲取用戶語言
-			const userLang =
-				(await getUserLang(userId || "")) ||
-				toI18nLang(interaction.locale) ||
-				"tw";
+			const userLang = await getResolvedUserLocale(
+				userId || "",
+				interaction.locale
+			);
 
 			let playerData: PlayerData | null = null;
 			let character: Character | null = null;
@@ -1288,9 +1326,7 @@ async function handleSelectCharacter(
 							new EmbedBuilder()
 								.setColor("#E76161")
 								.setTitle(tr("DrawError"))
-								.setDescription(
-									"無法取得遊戲資料，請檢查帳號設定"
-								)
+								.setDescription(tr("profile_FetchDataFailed"))
 								.setThumbnail(
 									"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
 								)
@@ -1323,7 +1359,11 @@ async function handleSelectCharacter(
 							userId || "",
 							parseInt(accountIndex || "0")
 						)) ?? "";
-					gameInfo = await getUserGameInfo(cookieStr);
+					gameInfo = await getUserGameInfo(
+						cookieStr,
+						6,
+						String(accountData.uid || uid)
+					);
 				} catch (e) {
 					console.warn(
 						"[SelectMenu] getUserGameInfo failed, using fallback:",
@@ -1354,7 +1394,9 @@ async function handleSelectCharacter(
 							new EmbedBuilder()
 								.setColor("#E76161")
 								.setTitle(tr("DrawError"))
-								.setDescription("無法取得角色資料")
+								.setDescription(
+									tr("error_CharacterDataUnavailable")
+								)
 								.setThumbnail(
 									"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
 								)
@@ -1370,7 +1412,7 @@ async function handleSelectCharacter(
 				const {
 					status: reqPlayerDataStatus,
 					playerData: reqPlayerData
-				} = await requestPlayerData(uid || "", interaction);
+				} = await requestPlayerData(uid || "", userLang);
 				if (reqPlayerDataStatus !== 200) {
 					const friendlyDetail = getFriendlyErrorMessage(
 						reqPlayerData.detail,
@@ -1430,7 +1472,7 @@ async function handleSelectCharacter(
 						new EmbedBuilder()
 							.setColor("#E76161")
 							.setTitle(tr("DrawError"))
-							.setDescription("無法取得玩家資料")
+							.setDescription(tr("error_PlayerDataUnavailable"))
 							.setThumbnail(
 								"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
 							)
@@ -1446,7 +1488,7 @@ async function handleSelectCharacter(
 						new EmbedBuilder()
 							.setColor("#E76161")
 							.setTitle(tr("DrawError"))
-							.setDescription("無法找到指定角色")
+							.setDescription(tr("error_CharacterNotFound"))
 							.setThumbnail(
 								"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
 							)
@@ -1563,7 +1605,7 @@ async function handleSelectCharacter(
 
 	if (drawQueue.length >= DRAW_QUEUE_MAX) {
 		await interaction
-			.editReply({ content: "⚠️ 繪製佇列已滿，請稍後再試。" })
+			.editReply({ content: tr("error_DrawQueueFull") })
 			.catch(() => {});
 		return;
 	}

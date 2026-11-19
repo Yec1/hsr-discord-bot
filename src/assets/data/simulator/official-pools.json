@@ -1,0 +1,1389 @@
+{
+  "zh-tw": {
+    "fetchedAt": 1788372658619,
+    "data": {
+      "cur_game_version": "4.5",
+      "avatar_card_pool_list": [
+        {
+          "name": "",
+          "type": "CardPoolRole",
+          "avatar_list": [
+            {
+              "item_id": "1512",
+              "item_name": "知更鳥•晴歌",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/d889e50b509c85f140bc0dc5a0ac5acd.png",
+              "damage_type": "16",
+              "rarity": "5",
+              "avatar_base_type": "8",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/6565",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/585b50cc1c67c6fa842d32750d1235be.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1409",
+              "item_name": "風堇",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/832f411a3b627f53aaa7d0a9a3f95588.png",
+              "damage_type": "16",
+              "rarity": "5",
+              "avatar_base_type": "8",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3688",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a58ebce3283a2265ec4f685af71211fc.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1002",
+              "item_name": "丹恆",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/745bf067048b858b37578f88a24f8161.png",
+              "damage_type": "16",
+              "rarity": "4",
+              "avatar_base_type": "2",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/8",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/5ee071ae3c0fc77499e14ed690a678f1.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1201",
+              "item_name": "青雀",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/8c2efdc5df86247fb984d669dc76b641.png",
+              "damage_type": "32",
+              "rarity": "4",
+              "avatar_base_type": "3",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/24",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/2b76f1d9d3e2c36ebaa60d4be7334154.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1301",
+              "item_name": "加拉赫",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/6c47549cd3ca796844e18f409923630e.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "7",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1924",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/6e914a41d3e33f6aec68bf26fcd14dfd.png",
+              "damage_type_name": "fire"
+            }
+          ],
+          "equip_list": [],
+          "is_after_version": true,
+          "time_info": {
+            "start_ts": "1787709600",
+            "end_ts": "1789185540",
+            "start_time": "2026-08-26 10:00:00",
+            "end_time": "2026-09-12 11:59:00",
+            "now": "1788372659"
+          },
+          "version": "4.5",
+          "id": "91",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolRole",
+          "avatar_list": [
+            {
+              "item_id": "1513",
+              "item_name": "砂金•戲浪",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u93doc/b6ce82732a1bfcf41bec19c467f8cef6.png",
+              "damage_type": "32",
+              "rarity": "5",
+              "avatar_base_type": "9",
+              "is_forward": true,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/6566",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u93doc/170978b39bfb5262ce1df32e776a9258.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1504",
+              "item_name": "不死途",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/15c81579701a1178ea8356859942d3d8.png",
+              "damage_type": "8",
+              "rarity": "5",
+              "avatar_base_type": "2",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/4781",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a401d10306c901b171196f3e1013b6a0.png",
+              "damage_type_name": "lightning"
+            },
+            {
+              "item_id": "1108",
+              "item_name": "桑博",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/83407327708ee147c39f2bbd5edd27e0.png",
+              "damage_type": "16",
+              "rarity": "4",
+              "avatar_base_type": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/21",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/5d13b2c66502f11be25de1d620eb3af3.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1109",
+              "item_name": "虎克",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/4ab7d4828f01bcdd5cf0e91152abe16e.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "1",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/22",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/15894e4386686cf90556d107bbed85cc.png",
+              "damage_type_name": "fire"
+            },
+            {
+              "item_id": "1210",
+              "item_name": "桂乃芬",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a1a079311fcc42921647c70c7bf2d0b6.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1392",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/8250082a86a0b4c9b61f3755f5688542.png",
+              "damage_type_name": "fire"
+            }
+          ],
+          "equip_list": [],
+          "is_after_version": false,
+          "time_info": {
+            "start_ts": "1789185600",
+            "end_ts": "1790539140",
+            "start_time": "2026-09-12 12:00:00",
+            "end_time": "2026-09-28 03:59:00",
+            "now": "1788372659"
+          },
+          "version": "4.5",
+          "id": "93",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        }
+      ],
+      "equip_card_pool_list": [
+        {
+          "name": "",
+          "type": "CardPoolEquipment",
+          "avatar_list": [],
+          "equip_list": [
+            {
+              "item_id": "23063",
+              "item_name": "你將起身歌唱",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/0e4b5274464f5bcaf1ce84ad04d9a92d.png",
+              "avatar_base_type": "8",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10193"
+            },
+            {
+              "item_id": "23042",
+              "item_name": "願虹光永駐天空",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/3306551e81dfac7060fb13f7793d87d1.png",
+              "avatar_base_type": "8",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3775"
+            },
+            {
+              "item_id": "21048",
+              "item_name": "夢的蒙太奇",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/c538d67c23c11dc4575d1dfc078a1689.png",
+              "avatar_base_type": "7",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3168"
+            },
+            {
+              "item_id": "21051",
+              "item_name": "天才們的問候",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/d6fd4f133fe7f246c7bbfae6f4c737ba.png",
+              "avatar_base_type": "8",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3328"
+            },
+            {
+              "item_id": "21066",
+              "item_name": "放個小假",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/562e300240d43b26f2cee5c57d40a15c.png",
+              "avatar_base_type": "9",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10196"
+            }
+          ],
+          "is_after_version": true,
+          "time_info": {
+            "start_ts": "1787709600",
+            "end_ts": "1789185540",
+            "start_time": "2026-08-26 10:00:00",
+            "end_time": "2026-09-12 11:59:00",
+            "now": "1788372659"
+          },
+          "version": "4.5",
+          "id": "92",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolEquipment",
+          "avatar_list": [],
+          "equip_list": [
+            {
+              "item_id": "23064",
+              "item_name": "向浪花擲下盛夏",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u93doc/a42b853d75234296718394a4cb2c3dcd.png",
+              "avatar_base_type": "9",
+              "rarity": "5",
+              "is_forward": true,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10194"
+            },
+            {
+              "item_id": "23056",
+              "item_name": "一場謊言的終幕",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/5551969842c837cae77e913435d2a72e.png",
+              "avatar_base_type": "2",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/5007"
+            },
+            {
+              "item_id": "21003",
+              "item_name": "唯有沉默",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/8ac30ca56074a35faaf4a01147f1054b.png",
+              "avatar_base_type": "2",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/47"
+            },
+            {
+              "item_id": "21014",
+              "item_name": "此時恰好",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/dbd51b0df9f00af8825abc9646a8a386.png",
+              "avatar_base_type": "7",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/589"
+            },
+            {
+              "item_id": "21054",
+              "item_name": "故事的下一頁",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a65ba0c819ee22185f9ac214bed711b7.png",
+              "avatar_base_type": "8",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3888"
+            }
+          ],
+          "is_after_version": false,
+          "time_info": {
+            "start_ts": "1789185600",
+            "end_ts": "1790539140",
+            "start_time": "2026-09-12 12:00:00",
+            "end_time": "2026-09-28 03:59:00",
+            "now": "1788372659"
+          },
+          "version": "4.5",
+          "id": "94",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        }
+      ]
+    }
+  },
+  "zh-cn": {
+    "fetchedAt": 1788443846571,
+    "data": {
+      "cur_game_version": "4.5",
+      "avatar_card_pool_list": [
+        {
+          "name": "",
+          "type": "CardPoolRole",
+          "avatar_list": [
+            {
+              "item_id": "1512",
+              "item_name": "知更鸟•晴歌",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/d889e50b509c85f140bc0dc5a0ac5acd.png",
+              "damage_type": "16",
+              "rarity": "5",
+              "avatar_base_type": "8",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/6565",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/585b50cc1c67c6fa842d32750d1235be.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1409",
+              "item_name": "风堇",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/832f411a3b627f53aaa7d0a9a3f95588.png",
+              "damage_type": "16",
+              "rarity": "5",
+              "avatar_base_type": "8",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3688",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a58ebce3283a2265ec4f685af71211fc.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1002",
+              "item_name": "丹恒",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/745bf067048b858b37578f88a24f8161.png",
+              "damage_type": "16",
+              "rarity": "4",
+              "avatar_base_type": "2",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/8",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/5ee071ae3c0fc77499e14ed690a678f1.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1201",
+              "item_name": "青雀",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/8c2efdc5df86247fb984d669dc76b641.png",
+              "damage_type": "32",
+              "rarity": "4",
+              "avatar_base_type": "3",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/24",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/2b76f1d9d3e2c36ebaa60d4be7334154.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1301",
+              "item_name": "加拉赫",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/6c47549cd3ca796844e18f409923630e.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "7",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1924",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/6e914a41d3e33f6aec68bf26fcd14dfd.png",
+              "damage_type_name": "fire"
+            }
+          ],
+          "equip_list": [],
+          "is_after_version": true,
+          "time_info": {
+            "start_ts": "1787709600",
+            "end_ts": "1789185540",
+            "start_time": "2026-08-26 10:00:00",
+            "end_time": "2026-09-12 11:59:00",
+            "now": "1788443847"
+          },
+          "version": "4.5",
+          "id": "91",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolRole",
+          "avatar_list": [
+            {
+              "item_id": "1513",
+              "item_name": "砂金•戏浪",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u93doc/b6ce82732a1bfcf41bec19c467f8cef6.png",
+              "damage_type": "32",
+              "rarity": "5",
+              "avatar_base_type": "9",
+              "is_forward": true,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/6566",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u93doc/170978b39bfb5262ce1df32e776a9258.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1504",
+              "item_name": "不死途",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/15c81579701a1178ea8356859942d3d8.png",
+              "damage_type": "8",
+              "rarity": "5",
+              "avatar_base_type": "2",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/4781",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a401d10306c901b171196f3e1013b6a0.png",
+              "damage_type_name": "lightning"
+            },
+            {
+              "item_id": "1108",
+              "item_name": "桑博",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/83407327708ee147c39f2bbd5edd27e0.png",
+              "damage_type": "16",
+              "rarity": "4",
+              "avatar_base_type": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/21",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/5d13b2c66502f11be25de1d620eb3af3.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1109",
+              "item_name": "虎克",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/4ab7d4828f01bcdd5cf0e91152abe16e.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "1",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/22",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/15894e4386686cf90556d107bbed85cc.png",
+              "damage_type_name": "fire"
+            },
+            {
+              "item_id": "1210",
+              "item_name": "桂乃芬",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a1a079311fcc42921647c70c7bf2d0b6.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1392",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/8250082a86a0b4c9b61f3755f5688542.png",
+              "damage_type_name": "fire"
+            }
+          ],
+          "equip_list": [],
+          "is_after_version": false,
+          "time_info": {
+            "start_ts": "1789185600",
+            "end_ts": "1790539140",
+            "start_time": "2026-09-12 12:00:00",
+            "end_time": "2026-09-28 03:59:00",
+            "now": "1788443847"
+          },
+          "version": "4.5",
+          "id": "93",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        }
+      ],
+      "equip_card_pool_list": [
+        {
+          "name": "",
+          "type": "CardPoolEquipment",
+          "avatar_list": [],
+          "equip_list": [
+            {
+              "item_id": "23063",
+              "item_name": "你将起身歌唱",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/0e4b5274464f5bcaf1ce84ad04d9a92d.png",
+              "avatar_base_type": "8",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10193"
+            },
+            {
+              "item_id": "23042",
+              "item_name": "愿虹光永驻天空",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/3306551e81dfac7060fb13f7793d87d1.png",
+              "avatar_base_type": "8",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3775"
+            },
+            {
+              "item_id": "21048",
+              "item_name": "梦的蒙太奇",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/c538d67c23c11dc4575d1dfc078a1689.png",
+              "avatar_base_type": "7",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3168"
+            },
+            {
+              "item_id": "21051",
+              "item_name": "天才们的问候",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/d6fd4f133fe7f246c7bbfae6f4c737ba.png",
+              "avatar_base_type": "8",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3328"
+            },
+            {
+              "item_id": "21066",
+              "item_name": "放个短假",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/562e300240d43b26f2cee5c57d40a15c.png",
+              "avatar_base_type": "9",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10196"
+            }
+          ],
+          "is_after_version": true,
+          "time_info": {
+            "start_ts": "1787709600",
+            "end_ts": "1789185540",
+            "start_time": "2026-08-26 10:00:00",
+            "end_time": "2026-09-12 11:59:00",
+            "now": "1788443847"
+          },
+          "version": "4.5",
+          "id": "92",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolEquipment",
+          "avatar_list": [],
+          "equip_list": [
+            {
+              "item_id": "23064",
+              "item_name": "向浪花掷下盛夏",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u93doc/a42b853d75234296718394a4cb2c3dcd.png",
+              "avatar_base_type": "9",
+              "rarity": "5",
+              "is_forward": true,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10194"
+            },
+            {
+              "item_id": "23056",
+              "item_name": "一场谎言的终幕",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/5551969842c837cae77e913435d2a72e.png",
+              "avatar_base_type": "2",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/5007"
+            },
+            {
+              "item_id": "21003",
+              "item_name": "唯有沉默",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/8ac30ca56074a35faaf4a01147f1054b.png",
+              "avatar_base_type": "2",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/47"
+            },
+            {
+              "item_id": "21014",
+              "item_name": "此时恰好",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/dbd51b0df9f00af8825abc9646a8a386.png",
+              "avatar_base_type": "7",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/589"
+            },
+            {
+              "item_id": "21054",
+              "item_name": "故事的下一页",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a65ba0c819ee22185f9ac214bed711b7.png",
+              "avatar_base_type": "8",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3888"
+            }
+          ],
+          "is_after_version": false,
+          "time_info": {
+            "start_ts": "1789185600",
+            "end_ts": "1790539140",
+            "start_time": "2026-09-12 12:00:00",
+            "end_time": "2026-09-28 03:59:00",
+            "now": "1788443847"
+          },
+          "version": "4.5",
+          "id": "94",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        }
+      ]
+    }
+  },
+  "tw": {
+    "fetchedAt": 1790315807778,
+    "data": {
+      "cur_game_version": "4.5",
+      "avatar_card_pool_list": [
+        {
+          "name": "",
+          "type": "CardPoolRole",
+          "avatar_list": [
+            {
+              "item_id": "1513",
+              "item_name": "砂金•戲浪",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/487b1d3552b6b6a778252d396223d7b9.png",
+              "damage_type": "32",
+              "rarity": "5",
+              "avatar_base_type": "9",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/6566",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/6b2ae3877cdd2653cb47f7cd256ddfcc.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1504",
+              "item_name": "不死途",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/602575925559ffdfc9b144c950db9f45.png",
+              "damage_type": "8",
+              "rarity": "5",
+              "avatar_base_type": "2",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/4781",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/eefebccb282d2e1ea87a158e7d21a464.png",
+              "damage_type_name": "lightning"
+            },
+            {
+              "item_id": "1108",
+              "item_name": "桑博",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/55a46d5d68660ae260c1b1a24ffd37cf.png",
+              "damage_type": "16",
+              "rarity": "4",
+              "avatar_base_type": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/21",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/afde8c8756c90969c978f338f4e50852.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1109",
+              "item_name": "虎克",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/d132d51f2e102f27f3a7227bb26c7c0e.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "1",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/22",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/1f7c48eb700b8996c4a024e36b73521b.png",
+              "damage_type_name": "fire"
+            },
+            {
+              "item_id": "1210",
+              "item_name": "桂乃芬",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/b0a927429d76e449c4edab220bd599e5.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1392",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/7a9d5d96eae0d85256adc1ed943e312d.png",
+              "damage_type_name": "fire"
+            }
+          ],
+          "equip_list": [],
+          "is_after_version": false,
+          "time_info": {
+            "start_ts": "1789185600",
+            "end_ts": "1790539140",
+            "start_time": "2026-09-12 12:00:00",
+            "end_time": "2026-09-28 03:59:00",
+            "now": "1790315808"
+          },
+          "version": "4.5",
+          "id": "93",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolRole",
+          "avatar_list": [
+            {
+              "item_id": "1505",
+              "item_name": "緋英",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/e4197797f1f12c6431aa43c2599ca56e.png",
+              "damage_type": "1",
+              "rarity": "5",
+              "avatar_base_type": "9",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/5005",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/02230ba5e5913e0c1f56d32f4e2146ff.png",
+              "damage_type_name": "physical"
+            },
+            {
+              "item_id": "1201",
+              "item_name": "青雀",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/44ee9838b1095cd5efec92f177610232.png",
+              "damage_type": "32",
+              "rarity": "4",
+              "avatar_base_type": "3",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/24",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/269d296ca9fd67cb6890ba8d696d9b27.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1214",
+              "item_name": "雪衣",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/e33ef1cac77a23a29fdada25c4971494.png",
+              "damage_type": "32",
+              "rarity": "4",
+              "avatar_base_type": "1",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1640",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/9c7f1ade18dd95127d41dc6276cbfd02.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1312",
+              "item_name": "米沙",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/8719f1b8cfb06680bbe102774d3c85a2.png",
+              "damage_type": "4",
+              "rarity": "4",
+              "avatar_base_type": "1",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1808",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/d5ac4bfd1631edacaf2c9b551a547149.png",
+              "damage_type_name": "ice"
+            }
+          ],
+          "equip_list": [],
+          "is_after_version": true,
+          "time_info": {
+            "start_ts": "1790560800",
+            "end_ts": "1792555140",
+            "start_time": "2026-09-28 10:00:00",
+            "end_time": "2026-10-21 11:59:00",
+            "now": "1790315808"
+          },
+          "version": "4.6",
+          "id": "96",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolRole",
+          "avatar_list": [
+            {
+              "item_id": "1503",
+              "item_name": "真珠",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u2a3qc/47cce7f3421159a2bcac36c2764419cc.png",
+              "damage_type": "4",
+              "rarity": "5",
+              "avatar_base_type": "9",
+              "is_forward": true,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10192",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u2a3qc/1461f19961da76b3bc2cc70e24de92e5.png",
+              "damage_type_name": ""
+            },
+            {
+              "item_id": "1201",
+              "item_name": "青雀",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/44ee9838b1095cd5efec92f177610232.png",
+              "damage_type": "32",
+              "rarity": "4",
+              "avatar_base_type": "3",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/24",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/269d296ca9fd67cb6890ba8d696d9b27.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1214",
+              "item_name": "雪衣",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/e33ef1cac77a23a29fdada25c4971494.png",
+              "damage_type": "32",
+              "rarity": "4",
+              "avatar_base_type": "1",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1640",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/9c7f1ade18dd95127d41dc6276cbfd02.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1312",
+              "item_name": "米沙",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/8719f1b8cfb06680bbe102774d3c85a2.png",
+              "damage_type": "4",
+              "rarity": "4",
+              "avatar_base_type": "1",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1808",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/d5ac4bfd1631edacaf2c9b551a547149.png",
+              "damage_type_name": "ice"
+            }
+          ],
+          "equip_list": [],
+          "is_after_version": true,
+          "time_info": {
+            "start_ts": "1790560800",
+            "end_ts": "1794294000",
+            "start_time": "2026-09-28 10:00:00",
+            "end_time": "2026-11-10 15:00:00",
+            "now": "1790315808"
+          },
+          "version": "4.6",
+          "id": "95",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolRole",
+          "avatar_list": [
+            {
+              "item_id": "1507",
+              "item_name": "千冶•刃",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/7ab1511bbe7e1c5214f6521856a7670e.png",
+              "damage_type": "2",
+              "rarity": "5",
+              "avatar_base_type": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/5217",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/e138d33bfa579ae050b832acb13827e3.png",
+              "damage_type_name": "fire"
+            },
+            {
+              "item_id": "1201",
+              "item_name": "青雀",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/44ee9838b1095cd5efec92f177610232.png",
+              "damage_type": "32",
+              "rarity": "4",
+              "avatar_base_type": "3",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/24",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/269d296ca9fd67cb6890ba8d696d9b27.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1214",
+              "item_name": "雪衣",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/e33ef1cac77a23a29fdada25c4971494.png",
+              "damage_type": "32",
+              "rarity": "4",
+              "avatar_base_type": "1",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1640",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/9c7f1ade18dd95127d41dc6276cbfd02.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1312",
+              "item_name": "米沙",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/8719f1b8cfb06680bbe102774d3c85a2.png",
+              "damage_type": "4",
+              "rarity": "4",
+              "avatar_base_type": "1",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1808",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/d5ac4bfd1631edacaf2c9b551a547149.png",
+              "damage_type_name": "ice"
+            }
+          ],
+          "equip_list": [],
+          "is_after_version": false,
+          "time_info": {
+            "start_ts": "1792555200",
+            "end_ts": "1794294000",
+            "start_time": "2026-10-21 12:00:00",
+            "end_time": "2026-11-10 15:00:00",
+            "now": "1790315808"
+          },
+          "version": "4.6",
+          "id": "97",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        }
+      ],
+      "equip_card_pool_list": [
+        {
+          "name": "",
+          "type": "CardPoolEquipment",
+          "avatar_list": [],
+          "equip_list": [
+            {
+              "item_id": "23064",
+              "item_name": "向浪花擲下盛夏",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/5e83739780e940f13591db9325d1a194.png",
+              "avatar_base_type": "9",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10194"
+            },
+            {
+              "item_id": "23056",
+              "item_name": "一場謊言的終幕",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/ced3a1fcf18db5d7d629971a486fac0e.png",
+              "avatar_base_type": "2",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/5007"
+            },
+            {
+              "item_id": "21003",
+              "item_name": "唯有沉默",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/b87d70fadebb6cc9625a1411e9592c91.png",
+              "avatar_base_type": "2",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/47"
+            },
+            {
+              "item_id": "21014",
+              "item_name": "此時恰好",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/f38d02e2962152c1987e161bdbdf375d.png",
+              "avatar_base_type": "7",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/589"
+            },
+            {
+              "item_id": "21054",
+              "item_name": "故事的下一頁",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/35c18811b60abff47a25caba003a63d5.png",
+              "avatar_base_type": "8",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3888"
+            }
+          ],
+          "is_after_version": false,
+          "time_info": {
+            "start_ts": "1789185600",
+            "end_ts": "1790539140",
+            "start_time": "2026-09-12 12:00:00",
+            "end_time": "2026-09-28 03:59:00",
+            "now": "1790315808"
+          },
+          "version": "4.5",
+          "id": "94",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolEquipment",
+          "avatar_list": [],
+          "equip_list": [
+            {
+              "item_id": "23058",
+              "item_name": "邂逅於下一個花季",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/5c2f815459ffb0ebe939c88cc97e1794.png",
+              "avatar_base_type": "9",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/5219"
+            },
+            {
+              "item_id": "21000",
+              "item_name": "一場術後對話",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/5fbdd9b258a134ef605fed11c45254b9.png",
+              "avatar_base_type": "7",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/44"
+            },
+            {
+              "item_id": "21011",
+              "item_name": "與行星相會",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/0e34a9caa2528a915a1004e9412ab727.png",
+              "avatar_base_type": "4",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/55"
+            },
+            {
+              "item_id": "21044",
+              "item_name": "無邊曼舞",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/6c9e1851758c818d404c19b46eb3e096.png",
+              "avatar_base_type": "5",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/2503"
+            }
+          ],
+          "is_after_version": true,
+          "time_info": {
+            "start_ts": "1790560800",
+            "end_ts": "1792555140",
+            "start_time": "2026-09-28 10:00:00",
+            "end_time": "2026-10-21 11:59:00",
+            "now": "1790315808"
+          },
+          "version": "4.6",
+          "id": "99",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolEquipment",
+          "avatar_list": [],
+          "equip_list": [
+            {
+              "item_id": "23055",
+              "item_name": "獻給明日的色彩",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u2a3qc/c5b33be11c5f81d130ba628680107d66.png",
+              "avatar_base_type": "9",
+              "rarity": "5",
+              "is_forward": true,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10394"
+            },
+            {
+              "item_id": "21000",
+              "item_name": "一場術後對話",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/5fbdd9b258a134ef605fed11c45254b9.png",
+              "avatar_base_type": "7",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/44"
+            },
+            {
+              "item_id": "21011",
+              "item_name": "與行星相會",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/0e34a9caa2528a915a1004e9412ab727.png",
+              "avatar_base_type": "4",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/55"
+            },
+            {
+              "item_id": "21044",
+              "item_name": "無邊曼舞",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/6c9e1851758c818d404c19b46eb3e096.png",
+              "avatar_base_type": "5",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/2503"
+            }
+          ],
+          "is_after_version": true,
+          "time_info": {
+            "start_ts": "1790560800",
+            "end_ts": "1794294000",
+            "start_time": "2026-09-28 10:00:00",
+            "end_time": "2026-11-10 15:00:00",
+            "now": "1790315808"
+          },
+          "version": "4.6",
+          "id": "98",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolEquipment",
+          "avatar_list": [],
+          "equip_list": [
+            {
+              "item_id": "23059",
+              "item_name": "灼盡煉獄的新骸",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/2290eddde1eef3f03ae8101adf62a360.png",
+              "avatar_base_type": "5",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/5340"
+            },
+            {
+              "item_id": "21000",
+              "item_name": "一場術後對話",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/5fbdd9b258a134ef605fed11c45254b9.png",
+              "avatar_base_type": "7",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/44"
+            },
+            {
+              "item_id": "21011",
+              "item_name": "與行星相會",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/0e34a9caa2528a915a1004e9412ab727.png",
+              "avatar_base_type": "4",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/55"
+            },
+            {
+              "item_id": "21044",
+              "item_name": "無邊曼舞",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u1c9me/6c9e1851758c818d404c19b46eb3e096.png",
+              "avatar_base_type": "5",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/2503"
+            }
+          ],
+          "is_after_version": false,
+          "time_info": {
+            "start_ts": "1792555200",
+            "end_ts": "1794294000",
+            "start_time": "2026-10-21 12:00:00",
+            "end_time": "2026-11-10 15:00:00",
+            "now": "1790315808"
+          },
+          "version": "4.6",
+          "id": "100",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        }
+      ]
+    }
+  },
+  "en": {
+    "fetchedAt": 1788595511038,
+    "data": {
+      "cur_game_version": "4.5",
+      "avatar_card_pool_list": [
+        {
+          "name": "",
+          "type": "CardPoolRole",
+          "avatar_list": [
+            {
+              "item_id": "1512",
+              "item_name": "Robin • Summeretto",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/d889e50b509c85f140bc0dc5a0ac5acd.png",
+              "damage_type": "16",
+              "rarity": "5",
+              "avatar_base_type": "8",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/6565",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/585b50cc1c67c6fa842d32750d1235be.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1409",
+              "item_name": "Hyacine",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/832f411a3b627f53aaa7d0a9a3f95588.png",
+              "damage_type": "16",
+              "rarity": "5",
+              "avatar_base_type": "8",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3688",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a58ebce3283a2265ec4f685af71211fc.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1002",
+              "item_name": "Dan Heng",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/745bf067048b858b37578f88a24f8161.png",
+              "damage_type": "16",
+              "rarity": "4",
+              "avatar_base_type": "2",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/8",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/5ee071ae3c0fc77499e14ed690a678f1.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1201",
+              "item_name": "Qingque",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/8c2efdc5df86247fb984d669dc76b641.png",
+              "damage_type": "32",
+              "rarity": "4",
+              "avatar_base_type": "3",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/24",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/2b76f1d9d3e2c36ebaa60d4be7334154.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1301",
+              "item_name": "Gallagher",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/6c47549cd3ca796844e18f409923630e.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "7",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1924",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/6e914a41d3e33f6aec68bf26fcd14dfd.png",
+              "damage_type_name": "fire"
+            }
+          ],
+          "equip_list": [],
+          "is_after_version": true,
+          "time_info": {
+            "start_ts": "1787709600",
+            "end_ts": "1789185540",
+            "start_time": "2026-08-26 10:00:00",
+            "end_time": "2026-09-12 11:59:00",
+            "now": "1788595511"
+          },
+          "version": "4.5",
+          "id": "91",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolRole",
+          "avatar_list": [
+            {
+              "item_id": "1513",
+              "item_name": "Aventurine • Waveflair",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u93doc/b6ce82732a1bfcf41bec19c467f8cef6.png",
+              "damage_type": "32",
+              "rarity": "5",
+              "avatar_base_type": "9",
+              "is_forward": true,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/6566",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u93doc/170978b39bfb5262ce1df32e776a9258.png",
+              "damage_type_name": "quantum"
+            },
+            {
+              "item_id": "1504",
+              "item_name": "Ashveil",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/15c81579701a1178ea8356859942d3d8.png",
+              "damage_type": "8",
+              "rarity": "5",
+              "avatar_base_type": "2",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/4781",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a401d10306c901b171196f3e1013b6a0.png",
+              "damage_type_name": "lightning"
+            },
+            {
+              "item_id": "1108",
+              "item_name": "Sampo",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/83407327708ee147c39f2bbd5edd27e0.png",
+              "damage_type": "16",
+              "rarity": "4",
+              "avatar_base_type": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/21",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/5d13b2c66502f11be25de1d620eb3af3.png",
+              "damage_type_name": "wind"
+            },
+            {
+              "item_id": "1109",
+              "item_name": "Hook",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/4ab7d4828f01bcdd5cf0e91152abe16e.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "1",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/22",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/15894e4386686cf90556d107bbed85cc.png",
+              "damage_type_name": "fire"
+            },
+            {
+              "item_id": "1210",
+              "item_name": "Guinaifen",
+              "icon_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a1a079311fcc42921647c70c7bf2d0b6.png",
+              "damage_type": "2",
+              "rarity": "4",
+              "avatar_base_type": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/1392",
+              "item_avatar_icon_path": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/8250082a86a0b4c9b61f3755f5688542.png",
+              "damage_type_name": "fire"
+            }
+          ],
+          "equip_list": [],
+          "is_after_version": false,
+          "time_info": {
+            "start_ts": "1789185600",
+            "end_ts": "1790539140",
+            "start_time": "2026-09-12 12:00:00",
+            "end_time": "2026-09-28 03:59:00",
+            "now": "1788595511"
+          },
+          "version": "4.5",
+          "id": "93",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        }
+      ],
+      "equip_card_pool_list": [
+        {
+          "name": "",
+          "type": "CardPoolEquipment",
+          "avatar_list": [],
+          "equip_list": [
+            {
+              "item_id": "23063",
+              "item_name": "Rise and Sing",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/0e4b5274464f5bcaf1ce84ad04d9a92d.png",
+              "avatar_base_type": "8",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10193"
+            },
+            {
+              "item_id": "23042",
+              "item_name": "Long May Rainbows Adorn the Sky",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/3306551e81dfac7060fb13f7793d87d1.png",
+              "avatar_base_type": "8",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3775"
+            },
+            {
+              "item_id": "21048",
+              "item_name": "Dream's Montage",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/c538d67c23c11dc4575d1dfc078a1689.png",
+              "avatar_base_type": "7",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3168"
+            },
+            {
+              "item_id": "21051",
+              "item_name": "Geniuses' Greetings",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/d6fd4f133fe7f246c7bbfae6f4c737ba.png",
+              "avatar_base_type": "8",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3328"
+            },
+            {
+              "item_id": "21066",
+              "item_name": "A Little Getaway",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/562e300240d43b26f2cee5c57d40a15c.png",
+              "avatar_base_type": "9",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10196"
+            }
+          ],
+          "is_after_version": true,
+          "time_info": {
+            "start_ts": "1787709600",
+            "end_ts": "1789185540",
+            "start_time": "2026-08-26 10:00:00",
+            "end_time": "2026-09-12 11:59:00",
+            "now": "1788595511"
+          },
+          "version": "4.5",
+          "id": "92",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        },
+        {
+          "name": "",
+          "type": "CardPoolEquipment",
+          "avatar_list": [],
+          "equip_list": [
+            {
+              "item_id": "23064",
+              "item_name": "Summer Rides the Surf",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/pre_webtool_cn/item_icon_u93doc/a42b853d75234296718394a4cb2c3dcd.png",
+              "avatar_base_type": "9",
+              "rarity": "5",
+              "is_forward": true,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/10194"
+            },
+            {
+              "item_id": "23056",
+              "item_name": "The Finale of a Lie",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/5551969842c837cae77e913435d2a72e.png",
+              "avatar_base_type": "2",
+              "rarity": "5",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/5007"
+            },
+            {
+              "item_id": "21003",
+              "item_name": "Only Silence Remains",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/8ac30ca56074a35faaf4a01147f1054b.png",
+              "avatar_base_type": "2",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/47"
+            },
+            {
+              "item_id": "21014",
+              "item_name": "Perfect Timing",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/dbd51b0df9f00af8825abc9646a8a386.png",
+              "avatar_base_type": "7",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/589"
+            },
+            {
+              "item_id": "21054",
+              "item_name": "The Story's Next Page",
+              "item_url": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ub3eje/a65ba0c819ee22185f9ac214bed711b7.png",
+              "avatar_base_type": "8",
+              "rarity": "4",
+              "is_forward": false,
+              "wiki_url": "https://wiki.hoyolab.com/pc/hsr/entry/3888"
+            }
+          ],
+          "is_after_version": false,
+          "time_info": {
+            "start_ts": "1789185600",
+            "end_ts": "1790539140",
+            "start_time": "2026-09-12 12:00:00",
+            "end_time": "2026-09-28 03:59:00",
+            "now": "1788595511"
+          },
+          "version": "4.5",
+          "id": "94",
+          "gacha_time_type": "GachaTimeTypeDefault"
+        }
+      ]
+    }
+  }
+}

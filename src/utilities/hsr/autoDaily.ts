@@ -1,20 +1,52 @@
-
+import { claimDaily } from "./dailyClaim.js";
+import { dailyAwardAt } from "../core/dailyRewards.js";
 import { client, cluster, database } from "@/index.js";
 import { QuickDB } from "quick.db";
-import { EmbedBuilder, WebhookClient, Client, AttachmentBuilder } from "discord.js";
+import {
+	EmbedBuilder,
+	Client,
+	AttachmentBuilder
+} from "discord.js";
 import { HonkaiStarRail, LanguageEnum } from "@yeci226/hoyoapi";
 import Logger from "@/utilities/core/logger.js";
-import { createWebhookClient } from "@/utilities/core/webhook.js";
-import { createTranslator } from "@/utilities/core/i18n.js";
+import {
+	createTranslator,
+	resolveBotLocale
+} from "@/utilities/core/i18n.js";
 import {
 	getUserCookie,
 	getUserLang,
-	getUserUid,
 	autoRefreshCookie
 } from "@/utilities/index.js";
-import { loadConfig } from "@/utilities/core/config.js";
-import { sendRestMessage, sendRestDm } from "@/utilities/core/sendRestMessage.js";
-import { getLegacyAccounts } from "@/utilities/accountStore.js";
+import {
+	sendRestMessage,
+	sendRestDm
+} from "@/utilities/core/sendRestMessage.js";
+import {
+	deliverAutoDailyPayload,
+	normalizeAutoDailyNotifyType,
+	resolveAndPersistAutoDailyGuildId,
+	type AutoDailyNotifyType
+} from "@/utilities/core/autoDailyNotification.js";
+import {
+	getCharacter,
+	getLegacyAccounts,
+	markHoyolabInvalid
+} from "@/utilities/accountStore.js";
+import {
+	isDailyAccountExpiredError,
+	isDailyAuthenticationError,
+	shouldAttemptScheduledDaily,
+	shouldInvalidateGeneralAfterDailyRefresh,
+	shouldMarkScheduledDailyProcessed,
+	type DailyAuthErrorLike
+} from "@/utilities/hsr/autoDailyPolicy.js";
+import { recoverScheduledDailyValidity } from "@/utilities/hsr/scheduledDailyRecovery.js";
+import {
+	getDailyAuthAccountKey,
+	hasLegacyInvalidProbeCompleted,
+	markLegacyInvalidProbeCompleted
+} from "@/utilities/core/dailyAuthState.js";
 import {
 	buildHSRDailyCard,
 	HSRDailyCardPayload
@@ -22,7 +54,7 @@ import {
 
 interface Config {
 	API_TIMEOUT: number;
-	WEBHOOK_RETRIES: number;
+	USER_TIMEOUT: number;
 	DEFAULT_LANGUAGE: string;
 }
 
@@ -49,8 +81,10 @@ interface AutoDailyOptions {
 interface DailyData {
 	[key: string]: {
 		channelId: string;
+		guildId?: string;
 		tag: string;
 		time?: string;
+		notifyType?: "dm" | "channel";
 	};
 }
 
@@ -59,24 +93,34 @@ interface Account {
 	uid: string;
 }
 
-interface SignResult {
-	code: number;
-	info: {
-		is_sign: boolean;
-	};
-}
 
 interface MessageData {
 	content: string;
 	embeds: EmbedBuilder[];
 }
 
-const config = loadConfig();
 const CONFIG: Config = {
 	API_TIMEOUT: 10000,
-	WEBHOOK_RETRIES: 3,
+	USER_TIMEOUT: 60000,
 	DEFAULT_LANGUAGE: "en"
 };
+
+async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+	let timeout: ReturnType<typeof setTimeout> | undefined;
+	try {
+		return await Promise.race([
+			promise,
+			new Promise<T>((_, reject) => {
+				timeout = setTimeout(
+					() => reject(new Error(`Request timed out after ${ms}ms`)),
+					ms
+				);
+			})
+		]);
+	} finally {
+		if (timeout) clearTimeout(timeout);
+	}
+}
 
 const LANGUAGE_MAPPING: LanguageMapping = {
 	tw: LanguageEnum.TRADIIONAL_CHINESE,
@@ -88,17 +132,15 @@ const LANGUAGE_MAPPING: LanguageMapping = {
 	default: LanguageEnum.ENGLISH
 };
 
-class AutoDailySignSystem {
+export class AutoDailySignSystem {
 	private client: Client;
 	private db: QuickDB;
-	private webhook: WebhookClient | null;
 	private logger: Logger;
 	private stats: Stats;
 
-	constructor(client: Client, webhookUrl?: string) {
+	constructor(client: Client) {
 		this.client = client;
 		this.db = database;
-		this.webhook = createWebhookClient(webhookUrl);
 		this.logger = new Logger("自動簽到");
 		this.stats = { total: 0, success: 0, failed: 0, signed: 0, skipped: 0 };
 	}
@@ -110,10 +152,6 @@ class AutoDailySignSystem {
 		} else {
 			this.logger.success(`開始 ${message}`);
 		}
-	}
-
-	async initialize(): Promise<void> {
-		if (!this.webhook) this.logger.warn("未設定統計 webhook，略過統計通知");
 	}
 
 	getLanguage(locale: string): LanguageEnum {
@@ -158,47 +196,107 @@ class AutoDailySignSystem {
 
 	async processDailySign(
 		userId: string,
-		dailyData: DailyData
+		dailyData: DailyData,
+		options: { allowLegacyInvalidRecovery?: boolean } = {
+			allowLegacyInvalidRecovery: false
+		}
 	): Promise<boolean> {
 		const accounts = await getLegacyAccounts(this.db, userId);
 		if (accounts.length === 0) {
 			return false;
 		}
 
-		const userLang = (await getUserLang(userId)) || CONFIG.DEFAULT_LANGUAGE;
+		const userLang = resolveBotLocale(
+			await getUserLang(userId),
+			CONFIG.DEFAULT_LANGUAGE
+		);
 		const tr = createTranslator(userLang);
-		const channelId = dailyData[userId]?.channelId || "";
-		const tag = dailyData[userId]?.tag === "true" ? `<@${userId}>` : "";
+		const notificationConfig =
+			dailyData[userId] || ({} as DailyData[string]);
+		const notifyType = normalizeAutoDailyNotifyType(
+			notificationConfig.notifyType
+		);
+		if (notifyType === "channel") {
+			await resolveAndPersistAutoDailyGuildId(
+				this.client,
+				this.db,
+				userId,
+				notificationConfig as any
+			);
+		}
+		const channelId = notificationConfig.channelId || "";
+		const tag = notificationConfig.tag === "true" ? `<@${userId}>` : "";
 
-		const successBefore = this.stats.success + this.stats.signed;
-		let notificationDelivered = true;
+		const successBefore = this.stats.success;
+		const signedBefore = this.stats.signed;
+		let legacyProbeCompleted = false;
 
 		for (
 			let accountIndex = 0;
 			accountIndex < accounts.length;
 			accountIndex++
 		) {
+			let legacyProbe = false;
 			try {
-				const cookie = await getUserCookie(userId, accountIndex);
-				const uid = await getUserUid(userId, accountIndex);
-
-				if (!cookie || !uid) {
+				const account = accounts[accountIndex]!;
+				const accountKey = getDailyAuthAccountKey(
+					account.cookie,
+					account.uid
+				);
+				const legacyInvalidProbeCompleted =
+					account.invalid === true
+						? await hasLegacyInvalidProbeCompleted(
+								this.db,
+								userId,
+								accountKey
+							)
+						: false;
+				legacyProbe =
+					account.invalid === true &&
+					!legacyInvalidProbeCompleted &&
+					options.allowLegacyInvalidRecovery === true;
+				const notifyAuthFailure = account.invalid !== true || legacyProbe;
+				if (
+					!shouldAttemptScheduledDaily(
+						{ ...account, legacyInvalidProbeCompleted },
+						options
+					)
+				) {
 					this.stats.skipped++;
+					this.logger.warn(
+						account.invalid === true && legacyInvalidProbeCompleted
+							? `[User ${userId}] Account #${accountIndex} confirmed generally invalid; skip daily`
+							: account.invalid === true
+								? `[User ${userId}] Account #${accountIndex} legacy invalid is waiting for its original scheduled hour`
+								: `[User ${userId}] Account #${accountIndex} skipped from scheduled daily: missing UID or Cookie`
+					);
 					continue;
 				}
 
-				const delivered = await this.performSignIn(
+				const cookie = account.cookie;
+				const uid = account.uid;
+
+				await this.performSignIn(
 					{ cookie, uid },
 					userLang,
 					userId,
 					channelId,
 					tag,
 					tr,
-					accountIndex
+					accountIndex,
+					legacyProbe,
+					notifyAuthFailure,
+					notifyType
 				);
-				notificationDelivered = notificationDelivered && delivered;
 			} catch (error) {
 				const errorMessage = (error as Error).message;
+
+				if (
+					legacyProbe &&
+					isDailyAuthenticationError(error as DailyAuthErrorLike)
+				) {
+					legacyProbeCompleted = true;
+				}
 
 				if (this.isSkippableError(errorMessage)) {
 					this.stats.skipped++;
@@ -208,15 +306,51 @@ class AutoDailySignSystem {
 			}
 		}
 
-		return this.stats.success + this.stats.signed > successBefore && notificationDelivered;
+		return shouldMarkScheduledDailyProcessed({
+			success: this.stats.success - successBefore,
+			alreadySigned: this.stats.signed - signedBefore,
+			legacyProbeCompleted
+		});
 	}
 
-	async getDiscordNickname(userId: string): Promise<string> {
+	async getDiscordNickname(userId: string, tr: any): Promise<string> {
 		try {
 			const user = await this.client.users.fetch(userId);
-			return user.displayName || user.username || "開拓者";
+			return user.displayName || user.username || tr("common_Trailblazer");
 		} catch {
-			return "開拓者";
+			return tr("common_Trailblazer");
+		}
+	}
+
+	private async sendDailyAuthExpiredMessage(
+		channelId: string,
+		tag: string,
+		tr: any,
+		uid: string,
+		userId: string,
+		notifyType: AutoDailyNotifyType
+	): Promise<void> {
+		try {
+			await this.sendErrorMessage(
+				channelId,
+				{
+					content: tag,
+					embeds: [
+						new EmbedBuilder()
+							.setColor("#E76161")
+							.setTitle(tr("daily_AuthExpiredTitle"))
+							.setDescription(
+								`- \`${uid}\`: ${tr("daily_AuthExpiredDesc")}`
+							)
+					]
+				},
+				userId,
+				notifyType
+			);
+		} catch (notificationError) {
+			this.logger.error(
+				`簽到帳號失效通知發送失敗 (User: ${userId}): ${notificationError}`
+			);
 		}
 	}
 
@@ -227,7 +361,10 @@ class AutoDailySignSystem {
 		channelId: string,
 		tag: string,
 		tr: any,
-		accountIndex: number
+		accountIndex: number,
+		legacyProbe: boolean,
+		notifyAuthFailure: boolean,
+		notifyType: AutoDailyNotifyType
 	): Promise<boolean> {
 		this.stats.total++;
 
@@ -237,120 +374,93 @@ class AutoDailySignSystem {
 			lang: this.getLanguage(userLang)
 		});
 
-		const nickname = await this.getDiscordNickname(userId);
+		const nickname = await this.getDiscordNickname(userId, tr);
 
+		const signAndNotify = async (dailyClient: HonkaiStarRail): Promise<boolean> => {
+			const { info, reward, rewards, status } = await claimDaily(dailyClient);
+            if (!rewards.awards.length) this.logger.warn(`Daily rewards unavailable: date=${info.today} month=${reward.month}; sign-in=${status}`);
+			const mkReward = (offset: number) => {
+				const item = dailyAwardAt(info, rewards, offset);
+				return item ? { name: item.name, count: item.cnt, icon: item.icon } : undefined;
+			};
+			if (status === "success") this.stats.success++;
+			else this.stats.signed++;
+			await recoverScheduledDailyValidity(this.db, userId, account.uid, { markLegacyProbeDone: legacyProbe });
+			return this.sendSuccessMessage(channelId, {
+				locale: resolveBotLocale(userLang), uid: account.uid, nickname, status,
+				totalDays: info.total_sign_day, month: reward.month, signDate: info.today, signCntMissed: info.sign_cnt_missed,
+				...(mkReward(-1) ? { yesterdayReward: { ...mkReward(-1)!, claimed: true } } : {}),
+				todayReward: mkReward(0), nextRewards: [mkReward(1), mkReward(2), mkReward(3)],
+			}, tag, userId, notifyType);
+		};
 		try {
-			const [info, reward, rewards] = (await Promise.all([
-				hsr.daily.info(),
-				hsr.daily.reward(),
-				hsr.daily.rewards()
-			])) as any;
-
-			const result = (await hsr.daily.claim()) as SignResult;
-
-			if (result.code === -5003 || result.info.is_sign === true) {
-				this.stats.signed++;
-				const signedDays = info.total_sign_day;
-				const idx = Math.max(0, info.total_sign_day - 1);
-				const todaySign = rewards.awards[idx] || rewards.awards[0];
-				const mkReward = (r: any) => ({
-					name: r?.name || "",
-					count: r?.cnt ?? 1,
-					...(r?.icon ? { icon: r.icon as string } : {})
-				});
-				return await this.sendSuccessMessage(
-					channelId,
-					{
-						uid: account.uid,
-						nickname,
-						status: "already_signed",
-						totalDays: signedDays,
-						month: reward.month,
-						signCntMissed: info.sign_cnt_missed,
-						todayReward: mkReward(todaySign),
-						nextRewards: [
-							rewards.awards[idx + 1] || rewards.awards[0],
-							rewards.awards[idx + 2] || rewards.awards[0],
-							rewards.awards[idx + 3] || rewards.awards[0],
-						].map(mkReward) as [any, any, any],
-					},
-					tag,
-					userId
-				);
-			}
-
-			// total_sign_day is the count BEFORE claiming; after claim it's +1
-			const signedDays = info.total_sign_day + 1;
-			const idx = info.total_sign_day; // 0-based index of today (pre-claim)
-			const ystSign = rewards.awards[idx - 1];
-			const todaySign = rewards.awards[idx] || rewards.awards[0];
-			const nextSigns = [
-				rewards.awards[idx + 1] || rewards.awards[0],
-				rewards.awards[idx + 2] || rewards.awards[0],
-				rewards.awards[idx + 3] || rewards.awards[0]
-			];
-			const mkReward = (r: any) => ({
-				name: r?.name || "",
-				count: r?.cnt ?? 1,
-				...(r?.icon ? { icon: r.icon as string } : {})
-			});
-
-			this.stats.success++;
-
-			return await this.sendSuccessMessage(
-				channelId,
-				{
-					uid: account.uid,
-					nickname,
-					status: "success",
-					totalDays: signedDays,
-					month: reward.month,
-					signCntMissed: info.sign_cnt_missed,
-					...(ystSign
-						? {
-								yesterdayReward: {
-									...mkReward(ystSign),
-									claimed: idx > 0
-								}
-							}
-						: {}),
-					todayReward: mkReward(todaySign),
-					nextRewards: [
-						mkReward(nextSigns[0]),
-						mkReward(nextSigns[1]),
-						mkReward(nextSigns[2])
-					],
-					labelMonthCumulativeDays: tr(
-						"card_MonthCumulativeDays"
-					).replace("<month>", String(reward.month)),
-					labelMissedDays: tr("card_MissedDays"),
-					labelDays: [
-						tr("card_Yesterday"),
-						tr("card_Today"),
-						tr("card_Tomorrow"),
-						tr("card_DayAfterTomorrow"),
-						tr("card_TwoDaysAfterTomorrow")
-					],
-					labelClaimed: tr("card_Claimed"),
-					labelMissed: tr("card_Missed"),
-					labelCheckedIn: tr("card_CheckedIn")
-				},
-				tag,
-				userId
-			);
+			return await signAndNotify(hsr);
 		} catch (error: any) {
 			let errorMessage = error.message || "";
-			const code = error.code ?? error.retcode;
 
-			// 如果是 Cookie 相關錯誤，嘗試刷新一次
-			if (code === 10001 || this.isSkippableError(errorMessage)) {
-				const refreshResult = await autoRefreshCookie(
+			const authenticationError = isDailyAuthenticationError(error);
+			if (isDailyAccountExpiredError(error)) {
+				const binding = await getCharacter(
+					this.db,
 					userId,
-					accountIndex,
-					account.cookie
+					account.uid
 				);
+				if (binding) {
+					await markHoyolabInvalid(
+						this.db,
+						userId,
+						binding.hoyolab.ltuid_v2,
+						true
+					);
+				}
+				await markLegacyInvalidProbeCompleted(
+					this.db,
+					userId,
+					getDailyAuthAccountKey(account.cookie, account.uid)
+				);
+				if (notifyAuthFailure) {
+					await this.sendDailyAuthExpiredMessage(
+						channelId,
+						tag,
+						tr,
+						account.uid,
+						userId,
+						notifyType
+					);
+				}
+				throw new Error(errorMessage);
+			}
+
+			let refreshSucceeded = false;
+			let refreshError: DailyAuthErrorLike | undefined;
+			let retryError: DailyAuthErrorLike | undefined;
+
+			// 只有簽到端點本身明確認證失效時才嘗試刷新
+			if (authenticationError) {
+				let refreshResult: Awaited<
+					ReturnType<typeof autoRefreshCookie>
+				>;
+				try {
+					refreshResult = await withTimeout(
+						autoRefreshCookie(userId, accountIndex, account.cookie),
+						CONFIG.API_TIMEOUT
+					);
+				} catch (refreshFailureError) {
+					const refreshFailure = refreshFailureError as DailyAuthErrorLike;
+					refreshError = refreshFailure;
+					refreshResult = {
+						success: false,
+						message: String(
+							(refreshFailure as Error).message || refreshFailure
+						)
+					};
+				}
+				if (!refreshResult.success && !refreshError) {
+					refreshError = { message: refreshResult.message };
+				}
 
 				if (refreshResult.success) {
+					refreshSucceeded = true;
 					const newCookie =
 						refreshResult.newCookie ||
 						(await getUserCookie(userId, accountIndex)) ||
@@ -364,132 +474,99 @@ class AutoDailySignSystem {
 					});
 
 					try {
-						const [info, reward, rewards] = (await Promise.all([
-							retryHsr.daily.info(),
-							retryHsr.daily.reward(),
-							retryHsr.daily.rewards()
-						])) as any;
-
-						const result =
-							(await retryHsr.daily.claim()) as SignResult;
-
-						if (
-							result.code === -5003 ||
-							result.info.is_sign === true
-						) {
-							this.stats.signed++;
-							const signedDays = info.total_sign_day;
-							const idx = Math.max(0, info.total_sign_day - 1);
-							const mkReward = (r: any) => ({
-								name: r?.name || "",
-								count: r?.cnt ?? 1,
-								...(r?.icon ? { icon: r.icon as string } : {})
-							});
-							return await this.sendSuccessMessage(
-								channelId,
-								{
-									uid: account.uid,
-									nickname,
-									status: "already_signed",
-									totalDays: signedDays,
-									month: reward.month,
-									signCntMissed: info.sign_cnt_missed,
-									todayReward: mkReward(rewards.awards[idx] || rewards.awards[0]),
-									nextRewards: [
-										rewards.awards[idx + 1] || rewards.awards[0],
-										rewards.awards[idx + 2] || rewards.awards[0],
-										rewards.awards[idx + 3] || rewards.awards[0]
-								].map(mkReward) as [any, any, any]
-								},
-								tag,
-								userId
-							);
-						}
-
-						// total_sign_day is the count BEFORE claiming; after claim it's +1
-						const signedDays = info.total_sign_day + 1;
-						const idx = info.total_sign_day; // 0-based index of today (pre-claim)
-						const ystSign = rewards.awards[idx - 1];
-						const todaySign =
-							rewards.awards[idx] || rewards.awards[0];
-						const nextSigns = [
-							rewards.awards[idx + 1] || rewards.awards[0],
-							rewards.awards[idx + 2] || rewards.awards[0],
-							rewards.awards[idx + 3] || rewards.awards[0]
-						];
-						const mkReward = (r: any) => ({
-							name: r?.name || "",
-							count: r?.cnt ?? 1,
-							...(r?.icon ? { icon: r.icon as string } : {})
-						});
-
-						this.stats.success++;
-
-						return await this.sendSuccessMessage(
-							channelId,
-							{
-								uid: account.uid,
-								nickname,
-								status: "success",
-								totalDays: signedDays,
-								month: reward.month,
-								signCntMissed: info.sign_cnt_missed,
-								...(ystSign
-									? {
-											yesterdayReward: {
-												...mkReward(ystSign),
-												claimed: idx > 0
-											}
-										}
-									: {}),
-								todayReward: mkReward(todaySign),
-								nextRewards: [
-									mkReward(nextSigns[0]),
-									mkReward(nextSigns[1]),
-									mkReward(nextSigns[2])
-								],
-								labelMonthCumulativeDays: tr(
-									"card_MonthCumulativeDays"
-								).replace("<month>", String(reward.month)),
-								labelMissedDays: tr("card_MissedDays"),
-								labelDays: [
-									tr("card_Yesterday"),
-									tr("card_Today"),
-									tr("card_Tomorrow"),
-									tr("card_DayAfterTomorrow"),
-									tr("card_TwoDaysAfterTomorrow")
-								],
-					labelClaimed: tr("card_Claimed"),
-						labelMissed: tr("card_Missed"),
-						labelCheckedIn: tr("card_CheckedIn")
-					},
-					tag,
-					userId
-				);
-					} catch (retryError: any) {
-						errorMessage = retryError.message;
+						return await signAndNotify(retryHsr);
+					} catch (caughtRetryError: any) {
+						retryError = caughtRetryError;
+						errorMessage = caughtRetryError.message;
 					}
+				}
+
+				if (
+					shouldInvalidateGeneralAfterDailyRefresh({
+						initialError: error,
+						refreshSucceeded,
+						...(refreshError ? { refreshError } : {}),
+						...(retryError ? { retryError } : {})
+					})
+				) {
+					const binding = await getCharacter(
+						this.db,
+						userId,
+						account.uid
+					);
+					if (binding) {
+						await markHoyolabInvalid(
+							this.db,
+							userId,
+							binding.hoyolab.ltuid_v2,
+							true
+						);
+					}
+					this.logger.warn(
+						`[User ${userId}] Account #${accountIndex} daily authentication remains invalid after refresh attempt`
+					);
+				} else if (!refreshSucceeded) {
+					this.logger.warn(
+						`[User ${userId}] Account #${accountIndex} Cookie refresh failed; general validity unchanged: ${refreshResult.message}`
+					);
 				}
 			}
 
-			const isTokenError = this.isSkippableError(errorMessage);
+			const isTokenError = isDailyAuthenticationError(
+				retryError ?? error
+			);
 
 			if (isTokenError) {
+				const binding = await getCharacter(
+					this.db,
+					userId,
+					account.uid
+				);
+				if (binding) {
+					await markHoyolabInvalid(
+						this.db,
+						userId,
+						binding.hoyolab.ltuid_v2,
+						true
+					);
+				}
+				await markLegacyInvalidProbeCompleted(
+					this.db,
+					userId,
+					getDailyAuthAccountKey(account.cookie, account.uid)
+				);
+				if (notifyAuthFailure) {
+					await this.sendDailyAuthExpiredMessage(
+						channelId,
+						tag,
+						tr,
+						account.uid,
+						userId,
+						notifyType
+					);
+				}
 				this.logger.warn(
-					`[用戶 ${userId}] 帳號 #${accountIndex} Token 已過期，靜默跳過`
+					`[用戶 ${userId}] 帳號 #${accountIndex} HoYoLAB 登入已失效，要求重新綁定`
 				);
 				throw new Error(errorMessage);
 			}
 
-			await this.sendErrorMessage(channelId, {
-				content: tag,
-				embeds: [
-					new EmbedBuilder()
-						.setColor("#E76161")
-						.setTitle(`${tr("Auto")}${tr("daily_Failed")}`)
-						.setDescription(`- \`${account.uid}\`: ${errorMessage}`)
-				]
-			}, userId);
+			await this.sendErrorMessage(
+				channelId,
+				{
+					content: tag,
+					embeds: [
+						new EmbedBuilder()
+							.setColor("#E76161")
+							.setTitle(`${tr("Auto")}${tr("daily_Failed")}`)
+							.setDescription(
+								`- \`${account.uid}\`: ${errorMessage}`
+							)
+					]
+				},
+				userId,
+				notifyType
+			);
 
 			throw new Error(`API 錯誤: ${errorMessage}`);
 		}
@@ -499,7 +576,8 @@ class AutoDailySignSystem {
 		channelId: string,
 		cardData: HSRDailyCardPayload,
 		content: string,
-		userId?: string
+		userId?: string,
+		notifyType: unknown = "channel"
 	): Promise<boolean> {
 		let cardFile: { buffer: string; name: string } | null = null;
 		try {
@@ -515,39 +593,56 @@ class AutoDailySignSystem {
 		const payload = cardFile
 			? { ...(content && { content }) }
 			: (() => {
-					const statusText = cardData.status === "already_signed" ? "（今日已簽到）" : "（簽到成功）";
+					const tr = createTranslator(cardData.locale);
+					const statusText =
+						cardData.status === "already_signed"
+							? tr("daily_Signed")
+							: tr("daily_SignSuccess");
 					return {
-						content: [content, `${cardData.nickname} ${statusText} 第 ${cardData.totalDays} 天`]
+						content: [
+							content,
+							tr("daily_FallbackSummary", {
+								nickname: cardData.nickname,
+								status: statusText,
+								days: cardData.totalDays
+							}),
+                            cardData.todayReward ? `${tr("card_Today")}: ${cardData.todayReward.name}${cardData.todayReward.count === undefined ? "" : ` ×${cardData.todayReward.count}`}` : undefined
+						]
 							.filter(Boolean)
 							.join("\n")
 					};
 				})();
 		const fileArg = cardFile
-			? { buffer: Buffer.from(cardFile.buffer, "base64"), name: cardFile.name }
+			? {
+					buffer: Buffer.from(cardFile.buffer, "base64"),
+					name: cardFile.name
+				}
 			: undefined;
 		const restPayloadSuccess: { content?: string; embeds?: object[] } = {};
 		let delivered = false;
-		if ((payload as any).content) restPayloadSuccess.content = (payload as any).content;
+		if ((payload as any).content)
+			restPayloadSuccess.content = (payload as any).content;
 
 		try {
-			await sendRestMessage(channelId, restPayloadSuccess, fileArg);
-			delivered = true;
-			this.logger.info(`[通知] 發送成功 (User: ${userId ?? "?"}) method=channel channelId=${channelId}`);
-		} catch (channelError) {
-			this.logger.error(
-				`發送訊息至頻道 ${channelId} 時發生錯誤，嘗試 DM: ${(channelError as any)?.stack ?? channelError}`
-			);
-			if (userId) {
-				try {
+			const method = await deliverAutoDailyPayload(
+				notifyType,
+				async () => {
+					if (!channelId) throw new Error("Missing notification channelId");
+					await sendRestMessage(channelId, restPayloadSuccess, fileArg);
+				},
+				async () => {
+					if (!userId) throw new Error("Missing notification userId");
 					await sendRestDm(userId, restPayloadSuccess, fileArg);
-					delivered = true;
-					this.logger.info(`[通知] 發送成功 (User: ${userId}) method=dm`);
-				} catch (dmError) {
-					this.logger.error(
-						`DM fallback 發送失敗 (userId: ${userId}): ${(dmError as any)?.stack ?? dmError}`
-					);
 				}
-			}
+			);
+			delivered = true;
+			this.logger.info(
+				`[通知] 發送成功 (User: ${userId ?? "?"}) method=${method}${method === "channel" ? ` channelId=${channelId}` : ""}`
+			);
+		} catch (deliveryError) {
+			this.logger.error(
+				`自動簽到通知發送失敗，不切換通知方式 (User: ${userId ?? "?"}, method=${normalizeAutoDailyNotifyType(notifyType)}): ${(deliveryError as any)?.stack ?? deliveryError}`
+			);
 		}
 		return delivered;
 	}
@@ -555,35 +650,34 @@ class AutoDailySignSystem {
 	async sendErrorMessage(
 		channelId: string,
 		messageData: MessageData,
-		userId?: string
+		userId?: string,
+		notifyType: unknown = "channel"
 	): Promise<void> {
 		const restPayload: { content?: string; embeds?: object[] } = {};
-		const msgContent = typeof messageData.content === "string" ? messageData.content : undefined;
+		const msgContent =
+			typeof messageData.content === "string"
+				? messageData.content
+				: undefined;
 		if (msgContent) restPayload.content = msgContent;
-		if (Array.isArray((messageData as any).embeds)) restPayload.embeds = (messageData as any).embeds;
-
-		const sendToChannel = async (cid: string, msgPayload: any) => {
-			await sendRestMessage(cid, msgPayload);
-		};
-		const sendToDm = async (uid: string, msgPayload: any) => {
-			await sendRestDm(uid, msgPayload);
-		};
+		if (Array.isArray((messageData as any).embeds))
+			restPayload.embeds = (messageData as any).embeds;
 
 		try {
-			await sendToChannel(channelId, restPayload);
-		} catch (channelError) {
-			this.logger.error(
-				`發送錯誤訊息至頻道 ${channelId} 時發生錯誤，嘗試 DM: ${(channelError as any)?.stack ?? channelError}`
-			);
-			if (userId) {
-				try {
-					await sendToDm(userId, restPayload);
-				} catch (dmError) {
-					this.logger.error(
-						`DM fallback 發送失敗 (userId: ${userId}): ${(dmError as any)?.stack ?? dmError}`
-					);
+			await deliverAutoDailyPayload(
+				notifyType,
+				async () => {
+					if (!channelId) throw new Error("Missing notification channelId");
+					await sendRestMessage(channelId, restPayload);
+				},
+				async () => {
+					if (!userId) throw new Error("Missing notification userId");
+					await sendRestDm(userId, restPayload);
 				}
-			}
+			);
+		} catch (deliveryError) {
+			this.logger.error(
+				`自動簽到錯誤通知發送失敗，不切換通知方式 (User: ${userId ?? "?"}, method=${normalizeAutoDailyNotifyType(notifyType)}): ${(deliveryError as any)?.stack ?? deliveryError}`
+			);
 		}
 	}
 
@@ -596,56 +690,9 @@ class AutoDailySignSystem {
 		this.logger.success(
 			`已完成 ${label} 自動簽到: ${this.stats.total} 總數, ` +
 				`${this.stats.success} 成功, ${this.stats.signed} 已簽到, ` +
-				`${this.stats.skipped} 跳過, ${this.stats.failed} 失敗`
+				`${this.stats.skipped} 跳過, ${this.stats.failed} 失敗, ${duration.toFixed(3)} 秒, 平均 ${averageTime.toFixed(3)} 秒`
 		);
 
-		const statsEmbed = new EmbedBuilder()
-			.setColor("#F2BE22")
-			.setTitle(`${label} 自動簽到統計`)
-			.setTimestamp()
-			.addFields(this.buildStatsFields(duration, averageTime));
-
-		if (this.webhook) await this.webhook.send({ embeds: [statsEmbed] });
-	}
-
-	buildStatsFields(duration: number, averageTime: number) {
-		return [
-			{
-				name: `總數: \`${this.stats.total}\``,
-				value: "\u200b",
-				inline: false
-			},
-			{
-				name: `成功: \`${this.stats.success}\``,
-				value: "\u200b",
-				inline: true
-			},
-			{
-				name: `已簽到: \`${this.stats.signed}\``,
-				value: "\u200b",
-				inline: true
-			},
-			{
-				name: `跳過: \`${this.stats.skipped}\``,
-				value: "\u200b",
-				inline: true
-			},
-			{
-				name: `失敗: \`${this.stats.failed}\``,
-				value: "\u200b",
-				inline: true
-			},
-			{
-				name: `總時間: \`${duration.toFixed(3)}\` 秒`,
-				value: "\u200b",
-				inline: true
-			},
-			{
-				name: `平均時間: \`${averageTime.toFixed(3)}\` 秒`,
-				value: "\u200b",
-				inline: true
-			}
-		];
 	}
 
 	getStats(): Stats {
@@ -656,8 +703,7 @@ class AutoDailySignSystem {
 export default async function autoDailySign(
 	options: AutoDailyOptions = {}
 ): Promise<Stats> {
-	const system = new AutoDailySignSystem(client, config.LOGWEBHOOK);
-	await system.initialize();
+	const system = new AutoDailySignSystem(client);
 
 	const normalizedManualHours =
 		options.manualHours
@@ -718,7 +764,8 @@ export default async function autoDailySign(
 		const userCfg = dailyData[userId] || ({} as any);
 		const scheduledTimeStr = userCfg.time || "13";
 		const parsedTime = parseInt(scheduledTimeStr, 10);
-		const scheduledTime = parsedTime === 24 ? 0 : Number.isNaN(parsedTime) ? 13 : parsedTime;
+		const scheduledTime =
+			parsedTime === 24 ? 0 : Number.isNaN(parsedTime) ? 13 : parsedTime;
 		const timeZone = normalizeTimeZone((userCfg as any).timeZone);
 
 		const userHour = getHourInTimezone(timeZone);
@@ -752,7 +799,13 @@ export default async function autoDailySign(
 		}
 
 		try {
-			const processed = await system.processDailySign(userId, dailyData);
+			const processed = await withTimeout(
+				system.processDailySign(userId, dailyData, {
+					allowLegacyInvalidRecovery:
+						!manualMode && userHour === scheduledTime
+				}),
+				CONFIG.USER_TIMEOUT
+			);
 			if (processed) {
 				await (system as any).db.set(
 					`lastSignedDate:${userId}`,

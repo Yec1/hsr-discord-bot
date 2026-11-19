@@ -7,8 +7,10 @@ import {
 	getUserUid,
 	getUserGameInfo,
 	getUserCookie,
-	getFriendlyErrorMessage
+	getFriendlyErrorMessage,
+	getResolvedUserLocale
 } from "../index.js";
+import { resolveEidolonUnlockedStates, type EidolonRankEntry } from "./eidolonState.js";
 
 // 異常仲裁輪次記錄接口
 interface AnomalyRoundRecord {
@@ -224,7 +226,9 @@ import {
 	StringSelectMenuBuilder
 } from "discord.js";
 import { getRelicsScore } from "./relics.js";
-import { getRelicSubAffixEnhancementCount } from "./relicEnhancement.js";
+import { analyzeRelicRolls } from "./relicRolls.js";
+import { analyzeEffectiveStats, isEffectiveSubAffix } from "./effectiveStats.js";
+import { getProfileLeftLayout, getPropertyIconBox, drawEnhancementBars, fitCanvasText, readableStatName, readableMainStatName } from "./profileLayout.js";
 import { filterVisibleProfileSkills } from "./profileSkills.js";
 import { getProfileCharacterNameColor } from "./profileCharacters.js";
 import { fitProfileSignature } from "./profileSignature.js";
@@ -275,6 +279,7 @@ interface Character {
 	level: number;
 	rank: number;
 	rank_icons?: string[];
+	ranks?: EidolonRankEntry[];
 	rarity: number;
 	icon: string;
 	preview?: string;
@@ -771,19 +776,19 @@ export const EIDOLON_BLOCK_WIDTH = 6 * EIDOLON_ICON_SIZE + 5 * EIDOLON_ICON_GAP;
 
 /**
  * Draws 6 eidolon icons horizontally.
- * Unlocked icons (index < unlockedCount) get a white circular border.
+ * Unlocked icons get a white circular border.
  * Locked icons get a semi-transparent black overlay.
  *
  * @param ctx        Canvas 2D context
  * @param rankIcons  character.rank_icons (6-element array of relative paths)
- * @param unlockedCount  character.rank (0–6)
+ * @param unlockedStates  Per-slot unlocked state, ordered by Eidolon position
  * @param x          Left edge of first icon
  * @param baselineY  Text baseline used by surrounding code (icons are vertically centred here)
  */
 async function drawEidolonIcons(
 	ctx: any,
 	rankIcons: string[],
-	unlockedCount: number,
+	unlockedStates: readonly boolean[],
 	centerX: number,
 	centerY: number
 ): Promise<void> {
@@ -794,6 +799,7 @@ async function drawEidolonIcons(
 	const top = centerY - size / 2;
 
 	for (let i = 0; i < 6; i++) {
+		const isUnlocked = unlockedStates[i] === true;
 		const iconX = x + i * (size + gap);
 		const iconY = top;
 		const cx = iconX + size / 2;
@@ -823,7 +829,7 @@ async function drawEidolonIcons(
 		}
 
 		// Locked overlay + lock icon
-		if (i >= unlockedCount) {
+		if (!isUnlocked) {
 			ctx.fillStyle = "rgba(0,0,0,0.55)";
 			ctx.fillRect(iconX, iconY, size, size);
 		}
@@ -831,7 +837,7 @@ async function drawEidolonIcons(
 		ctx.restore();
 
 		// White border for unlocked icons (drawn outside clip so border isn't cut)
-		if (i < unlockedCount) {
+		if (isUnlocked) {
 			ctx.save();
 			ctx.strokeStyle = "rgba(255,255,255,0.9)";
 			ctx.lineWidth = 2;
@@ -842,7 +848,7 @@ async function drawEidolonIcons(
 		}
 
 		// Lock icon drawn on top for locked icons
-		if (i >= unlockedCount) {
+		if (!isUnlocked) {
 			ctx.save();
 			const lw = size * 0.28; // lock body width
 			const lh = size * 0.22; // lock body height
@@ -1040,74 +1046,37 @@ async function renderAttributesList(
 	startX: number,
 	startY: number,
 	spacing: number,
-	effectiveSet?: Set<string>
+	effectiveSet?: ReadonlySet<string>
 ): Promise<void> {
-	// 過濾掉 0/0%/0.0%/0.00%/0.0/0 的屬性
-	const filtered = attributes.filter(attribute => {
-		const v = attribute.display ?? attribute.value ?? attribute.final;
-		if (typeof v === "string") {
-			return !/^0(\.0+)?%?$/.test(v.trim());
-		} else if (typeof v === "number") {
-			return v !== 0;
-		}
-		return true;
-	});
-	for (let i = 0; i < filtered.length; i++) {
-		const attribute = filtered[i];
-		if (!attribute) continue;
-
+	const scale = Math.min(1, spacing / 45);
+	for (const [i, attribute] of attributes.entries()) {
 		const y = startY + i * spacing;
-
-		// 判斷是否為有效詞條屬性 (用金色標示)
-		const isEffective =
-			effectiveSet &&
-			attribute.icon &&
-			[...effectiveSet].some(key =>
-				attribute.icon!.toLowerCase().includes(key.toLowerCase())
-			);
-
-		// 載入並繪製屬性圖標
-		const attributeImageResult = await loadImageAsync(
-			`./src/assets/image/${attribute.icon?.replace("Icon", "icon")}`
-		);
-		if (attributeImageResult && attributeImageResult.image) {
-			ctx.drawImage(attributeImageResult.image, startX, y, 48, 48);
+		const iconKey = attribute.icon?.split("/").pop()?.replace(/^icon/i, "").replace(/\.png$/i, "");
+		const isEffective = iconKey && [...(effectiveSet ?? [])].some(key => key.toLowerCase() === iconKey.toLowerCase());
+		const color = isEffective ? "#F3C96B" : "white";
+		const iconResult = await loadImageAsync(`./src/assets/image/${attribute.icon?.replace("Icon", "icon")}`);
+		if (iconResult?.image) {
+			const size = 48 * scale;
+			const box = getPropertyIconBox(attribute.icon, startX + (48 - size) / 2, y, size);
+			ctx.drawImage(iconResult.image, box.x, box.y, box.size, box.size);
 		}
-
-		// 繪製屬性名稱
-		setupFont(ctx, 24, true);
+		const hasBreakdown = attribute.base !== undefined && attribute.add !== undefined &&
+			attribute.add !== 0 && !/^0(?:\.0+)?%?$/.test(String(attribute.add));
+		setupFont(ctx, 24 * scale, true);
 		ctx.textAlign = "left";
-		ctx.fillStyle = isEffective ? "#F3C96B" : "white";
-		ctx.fillText(attribute.name || "", startX + 55, y + 34);
-
-		// base/add 顯示
-		if (
-			attribute.base !== undefined &&
-			attribute.add !== undefined &&
-			attribute.add !== 0 &&
-			attribute.add !== "0.0%"
-		) {
-			setupFont(ctx, 16, true);
+		ctx.fillStyle = color;
+		ctx.fillText(fitCanvasText(ctx, attribute.name || "", hasBreakdown ? 230 : 285), startX + 55, y + 34 * scale);
+		if (hasBreakdown) {
+			setupFont(ctx, 16 * scale, true);
 			ctx.textAlign = "right";
-			ctx.fillStyle = isEffective ? "#F3C96B" : "white";
-			ctx.fillText(`${attribute.base}`, startX + 350, y + 22);
-			ctx.fillStyle = "#B0CFFF"; // 藍色
-			ctx.fillText(
-				`${attribute.add && Number(attribute.add) > 0 ? "+" : ""}${attribute.add || 0}`,
-				startX + 350,
-				y + 42
-			);
+			ctx.fillText(`${attribute.base}`, startX + 350, y + 22 * scale);
+			ctx.fillStyle = "#B0CFFF";
+			ctx.fillText(`${Number(attribute.add) > 0 ? "+" : ""}${attribute.add}`, startX + 350, y + 42 * scale);
 		}
-
-		// final 顯示在右側
-		setupFont(ctx, 24, true);
+		setupFont(ctx, 24 * scale, true);
 		ctx.textAlign = "right";
-		ctx.fillStyle = isEffective ? "#F3C96B" : "white";
-		ctx.fillText(
-			`${attribute.display || attribute.value || attribute.final}`,
-			startX + 450,
-			y + 33
-		);
+		ctx.fillStyle = color;
+		ctx.fillText(`${attribute.display ?? attribute.value ?? attribute.final}`, startX + 450, y + 33 * scale);
 	}
 }
 
@@ -1574,7 +1543,7 @@ async function saveLeaderboard(
 
 		try {
 			const relicScore = await getRelicsScore(character);
-			if (!relicScore) return null; // 跳過沒有評分的角色
+			if (!relicScore?.isComplete) return null; // 不記錄無法完整解析的評分
 
 			return { character, relicScore };
 		} catch (error) {
@@ -1876,6 +1845,7 @@ async function handleProfileDraw(
 ): Promise<void> {
 	// 预加载常用图片以提高性能
 	await preloadCommonImages();
+	const userLang = await getResolvedUserLocale(user.id, interaction.locale);
 
 	const drawTask = async () => {
 		try {
@@ -1935,7 +1905,7 @@ async function handleProfileDraw(
 					try {
 						const cookieStr =
 							(await getUserCookie(user.id, accountIndex)) ?? "";
-						gameInfo = await getUserGameInfo(cookieStr);
+						gameInfo = await getUserGameInfo(cookieStr, 6, String(accountData.uid || uid));
 					} catch (e) {
 						console.warn(
 							"[Profile] getUserGameInfo failed, using fallback:",
@@ -2035,7 +2005,7 @@ async function handleProfileDraw(
 				const {
 					status: reqPlayerDataStatus,
 					playerData: reqPlayerData
-				} = await requestPlayerData(uid, interaction);
+				} = await requestPlayerData(uid, userLang);
 				if (reqPlayerDataStatus !== 200) {
 					const friendlyDetail = getFriendlyErrorMessage(
 						reqPlayerData.detail,
@@ -2360,7 +2330,7 @@ async function handleProfileDraw(
 
 	if (drawQueue.length >= DRAW_QUEUE_MAX) {
 		await interaction
-			.editReply({ content: "⚠️ 繪製佇列已滿，請稍後再試。" })
+			.editReply({ content: tr("error_DrawQueueFull") })
 			.catch(() => {});
 		return;
 	}
@@ -2939,11 +2909,15 @@ async function drawCharacterImage(
 		// 绘制命座图标（置中於左側面板 centerX=210）
 		const PANEL_CENTER_X = 270;
 		const EIDOLON_CENTER_Y = 260;
+		const eidolonStates = resolveEidolonUnlockedStates(
+			character.rank,
+			character.ranks
+		);
 		if (character.rank_icons && character.rank_icons.length >= 6) {
 			await drawEidolonIcons(
 				ctx,
 				character.rank_icons,
-				character.rank,
+				eidolonStates,
 				PANEL_CENTER_X,
 				EIDOLON_CENTER_Y
 			);
@@ -2953,7 +2927,7 @@ async function drawCharacterImage(
 			ctx.fillStyle = "#DCC491";
 			ctx.textAlign = "center";
 			ctx.fillText(
-				`${tr("Eidolon", { rank: character.rank })}`,
+				`${tr("Eidolon", { rank: eidolonStates.filter(Boolean).length })}`,
 				PANEL_CENTER_X,
 				EIDOLON_CENTER_Y
 			);
@@ -3056,139 +3030,65 @@ async function drawCharacterImage(
 			}
 			return true;
 		});
-		// 上分隔線
-		const attrTopY = 315;
-		drawSeparatorLine(ctx, 50, 500, attrTopY);
-		// 屬性列表 (relicsScore 在此提前取得，以便傳遞有效詞條集合)
-		const relicsScore = await getRelicsScore(character);
-		await renderAttributesList(
-			ctx,
-			filteredAttributes,
-			50,
-			340,
-			45,
-			relicsScore?.effectivePropertyNames
-		);
-		// 下分隔線動態位置
-		const attrBottomY = 373 + filteredAttributes.length * 45;
-		drawSeparatorLine(ctx, 50, 500, attrBottomY);
+		// Resolve once so score, bars and effective totals use the same candidate.
+		const relicsScore = await getRelicsScore(structuredClone(character)).catch(error => {
+			console.warn("[Profile] Rating unavailable; rendering cached effective stats.", error);
+			return null;
+		});
+		const rollAnalysis = relicsScore?.rollAnalysis ?? allRelics.map(relic => relic ? analyzeRelicRolls(relic) : null);
+		const effective = relicsScore?.effectiveAnalysis ?? analyzeEffectiveStats(character.id, allRelics, rollAnalysis);
+		const leftLayout = getProfileLeftLayout(filteredAttributes.length, effective.effectiveStats.size);
+		drawSeparatorLine(ctx, 50, 500, 315);
+		await renderAttributesList(ctx, filteredAttributes, 50, leftLayout.attributeTop,
+			leftLayout.spacing, effective.effectivePropertyNames);
+		drawSeparatorLine(ctx, 50, 500, leftLayout.attributeBottom);
 
-		// 有效副屬性命中統計面板
-		let effectivePanelBottomY = attrBottomY; // 預設：沒有面板時底部就是分隔線
-		if (relicsScore && relicsScore.effectiveStats.size > 0) {
-			const panelX = 50;
-			const panelY = attrBottomY + 12;
-			const panelW = 450;
-			const chipIconSize = 26;
-
-			// 圓形總計徽章 (右側)
-			const badgeR = 30;
-			const badgeCX = panelX + panelW - badgeR - 2;
-			const badgeCY = panelY + 36;
-			// chip 列表可用右邊界：徽章左側留 10px 間距
-			const chipRightLimit = badgeCX - badgeR - 10;
-
-			// 標題
-			setupFont(ctx, 18, true);
-			ctx.textAlign = "left";
-			ctx.fillStyle = "rgba(255,255,255,0.55)";
-			ctx.fillText(
-				tr("profile_EffectiveStatsTitle"),
-				panelX,
-				panelY + 16
-			);
-
+		const panelY = leftLayout.panelTop;
+		setupFont(ctx, 18, true);
+		ctx.textAlign = "left";
+		ctx.fillStyle = "rgba(255,255,255,0.65)";
+		const approximate = effective.hasEstimatedRolls || effective.hasUnknownRolls;
+		ctx.fillText(fitCanvasText(ctx, tr(approximate ? "profile_EffectiveStatsEstimated" : "profile_EffectiveStatsTitle"), 370), 50, panelY + 16);
+		if (effective.status === "pending") {
+			setupFont(ctx, 18, false);
+			ctx.fillText(fitCanvasText(ctx, tr("profile_EffectiveStatsPending"), 450), 50, panelY + 48);
+		} else {
+			const badgeX = 468, badgeY = panelY + 43;
 			ctx.save();
-			ctx.beginPath();
-			ctx.arc(badgeCX, badgeCY, badgeR, 0, Math.PI * 2);
 			ctx.strokeStyle = "#F3C96B";
 			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.arc(badgeX, badgeY, 29, 0, Math.PI * 2);
 			ctx.stroke();
-			ctx.restore();
 			setupFont(ctx, 22, true);
-			ctx.textAlign = "center";
 			ctx.fillStyle = "#F3C96B";
-			ctx.textBaseline = "middle";
-			const statsTotalRolls = [
-				...relicsScore.effectiveStats.values()
-			].reduce((s, v) => s + v.rolls, 0);
-			ctx.fillText(`${statsTotalRolls}`, badgeCX, badgeCY - 4);
+			ctx.textAlign = "center";
+			ctx.fillText(effective.hasUnknownRolls ? "?" : `${approximate ? "≈" : ""}${effective.effectiveLines}`, badgeX, badgeY + 2);
 			setupFont(ctx, 12, false);
-			ctx.fillStyle = "rgba(255,255,255,0.6)";
-			ctx.fillText(
-				tr("profile_EffectiveStatsTotal"),
-				badgeCX,
-				badgeCY + 14
-			);
-			ctx.textBaseline = "alphabetic";
-
-			// 屬性 chip 多行排列
-			const chipStartX = panelX;
-			const chipLineHeight = chipIconSize + 6;
-			const chipSpacing = 8;
-			let chipX = chipStartX;
-			let chipRow = 0;
-			const stats = [...relicsScore.effectiveStats.entries()];
-			for (const [iconKey, stat] of stats) {
-				// 預先計算此 chip 的寬度
-				let localName = (tr as any)(`property_${iconKey}`) || stat.name;
-				if (typeof localName === "string") {
-					localName = localName
-						.replace(/Critical Damage/gi, "Crit DMG")
-						.replace(/Critical Rate/gi, "Crit Rate")
-						.replace(/Break Effect/gi, "Break")
-						.replace(/Effect Hit Rate/gi, "EHR")
-						.replace(/Effect RES/gi, "RES")
-						.replace(/Outgoing Healing/gi, "Healing")
-						.replace(/Energy Regen Rate/gi, "Energy")
-						.replace(/ DMG Boost$/gi, " DMG");
-				}
+			ctx.fillStyle = "rgba(255,255,255,0.7)";
+			ctx.fillText(tr("profile_EffectiveStatsTotal"), badgeX, badgeY + 19);
+			ctx.restore();
+			if (effective.effectiveStats.size === 0) {
+				setupFont(ctx, 17, false);
+				ctx.fillText(fitCanvasText(ctx, tr("profile_EffectiveStatsEmpty"), 365), 50, panelY + 48);
+			}
+			let index = 0;
+			for (const [key, stat] of effective.effectiveStats) {
+				const chipX = 50 + (index % 2) * 188;
+				const chipY = panelY + 27 + Math.floor(index / 2) * 30;
+				const icon = await loadImageAsync(`./src/assets/image/${stat.icon}`);
+				if (icon?.image) ctx.drawImage(icon.image, chipX, chipY, 24, 24);
+				const translation = tr(`property_${key}`);
+				const name = translation === `property_${key}` ? stat.name : translation;
 				setupFont(ctx, 17, true);
-				const rollsStr = `${stat.rolls}`;
-				const chipW =
-					chipIconSize +
-					2 +
-					ctx.measureText(localName).width +
-					2 +
-					ctx.measureText(rollsStr).width +
-					chipSpacing;
-
-				// 若超出右邊界則換行（只在第一行，不超過2行）
-				if (chipRow === 0 && chipX + chipW > chipRightLimit) {
-					chipRow = 1;
-					chipX = chipStartX;
-				}
-
-				const chipY = panelY + 28 + chipRow * chipLineHeight;
-
-				// icon
-				const iconResult = await loadImageAsync(
-					`./src/assets/image/${stat.icon}`
-				);
-				if (iconResult?.image) {
-					ctx.drawImage(
-						iconResult.image,
-						chipX,
-						chipY,
-						chipIconSize,
-						chipIconSize
-					);
-				}
-				chipX += chipIconSize + 2;
-
 				ctx.textAlign = "left";
 				ctx.fillStyle = "#F3C96B";
-				ctx.fillText(localName, chipX, chipY + chipIconSize - 4);
-				chipX += ctx.measureText(localName).width + 2;
-
+				ctx.fillText(fitCanvasText(ctx, name, 124), chipX + 26, chipY + 20);
+				ctx.textAlign = "right";
 				ctx.fillStyle = "white";
-				ctx.fillText(rollsStr, chipX, chipY + chipIconSize - 4);
-				chipX += ctx.measureText(rollsStr).width + chipSpacing;
+				ctx.fillText(stat.unknownRolls ? "?" : String(stat.rolls), chipX + 174, chipY + 20);
+				index++;
 			}
-
-			// 面板實際底部
-			const lastChipY = panelY + 28 + chipRow * chipLineHeight;
-			effectivePanelBottomY = lastChipY + chipIconSize;
 		}
 
 		// relics 區塊對齊
@@ -3622,15 +3522,18 @@ async function drawCharacterImage(
 		ctx.fillStyle = "white";
 
 		if (relicsScore) {
-			const scoreOffsetY = 56;
-			const tipOffsetY = 86;
 
-			const scoreText = tr("RelicGrade", {
-				grade: `${relicsScore.totalScore}`
+			let scoreText = tr("RelicGrade", {
+				grade: `${relicsScore.isEstimated ? "≈" : ""}${relicsScore.totalScore}`
 			});
 			const gradeText = relicsScore.totalGrade.grade;
 
-			ctx.font = "bold 32px 'YaHei', 'URW DIN Arabic', Arial, sans-serif";
+			let scoreFont = 32;
+			setupFont(ctx, scoreFont, true);
+			while (scoreFont > 20 && ctx.measureText(scoreText).width + ctx.measureText(gradeText).width + 8 > 450) {
+				setupFont(ctx, --scoreFont, true);
+			}
+			scoreText = fitCanvasText(ctx, scoreText, 450 - ctx.measureText(gradeText).width - 8);
 			const scoreWidth = ctx.measureText(scoreText).width;
 			const gradeWidth = ctx.measureText(gradeText).width;
 			const gap = 8;
@@ -3642,30 +3545,20 @@ async function drawCharacterImage(
 			ctx.fillText(
 				scoreText,
 				blockStartX,
-				effectivePanelBottomY + scoreOffsetY
+				leftLayout.scoreY
 			);
 
 			ctx.fillStyle = `${relicsScore.totalGrade.color}`;
 			ctx.fillText(
 				gradeText,
 				blockStartX + scoreWidth + gap,
-				effectivePanelBottomY + scoreOffsetY
+				leftLayout.scoreY
 			);
 
-			if (isAllCharacter) {
-				ctx.textAlign = "center";
-				ctx.fillStyle = "lightgray";
-				ctx.font =
-					"bold 20px 'YaHei', 'URW DIN Arabic', Arial, sans-serif";
-				ctx.fillText(
-					tr("profile_Tip"),
-					centerX,
-					effectivePanelBottomY + tipOffsetY
-				);
-			}
 		} else {
 			ctx.textAlign = "center";
-			ctx.fillText(tr("RelicNoScore"), centerX - 200, 830);
+			setupFont(ctx, 22, true);
+			ctx.fillText(fitCanvasText(ctx, tr("RelicNoScore"), 450), centerX, leftLayout.scoreY);
 		}
 
 		const relicRenderData = await Promise.all(
@@ -3752,160 +3645,36 @@ async function drawCharacterImage(
 			ctx.globalAlpha = 1;
 
 			if (relic) {
-				if (icons.main) {
-					ctx.drawImage(icons.main, x + 10, y + 20, 96, 96);
-				}
-				if (icons.rarity) {
-					ctx.drawImage(icons.rarity, x + 15, y + 115, 83.78, 16.75);
-				}
-
-				setupFont(ctx, 20, true);
+				if (icons.main) ctx.drawImage(icons.main, x + 8, y + 2, 80, 80);
+				if (icons.rarity) ctx.drawImage(icons.rarity, x + 12, y + 68, 72, 14.4);
+				setupFont(ctx, 18, true);
 				ctx.fillStyle = "white";
-				ctx.textAlign = "center";
-				ctx.fillText(`+${relic.level}`, x + 55, y + 150);
-
-				const mainAff = relic.main_affix?.weight || 0;
-				if (icons.mainAffix) {
-					ctx.drawImage(icons.mainAffix, x + 100, y + 15, 40, 40);
-				}
-				ctx.fillStyle =
-					mainAff >= 0.75
-						? "#F3B664"
-						: mainAff > 0
-							? "#FFFFFF"
-							: "#B6BBC4";
 				ctx.textAlign = "left";
+				ctx.fillText(`+${relic.level}`, x + 104, y + 74);
 
-				let text =
-					relic.main_affix?.name ||
-					tr(
-						`property_${relic.main_affix?.propertyName || propertyMap[relic.main_property?.property_type || 0]}`
-					);
-				// 英文環境縮寫關鍵詞，避免過長
-				if (userLang === "en" && typeof text === "string") {
-					text = text
-						.replace(/Critical Damage/g, "Crit DMG")
-						.replace(/Critical Rate/g, "Crit Rate");
-				}
-				if (typeof text !== "string") text = "";
-
-				// 動態調整字體大小以適應寬度
-				const relicTextMaxWidth = 115; // 可用寬度
-				let fontSize = 22;
-				let minFontSize = 12;
-
-				// 找到合適的字體大小
-				while (fontSize > minFontSize) {
-					setupFont(ctx, fontSize, true);
-					const textWidth = ctx.measureText(text).width;
-					if (textWidth <= relicTextMaxWidth) {
-						break;
-					}
-					fontSize--;
-				}
-
-				// 使用最終確定的字體大小繪製文字
-				setupFont(ctx, fontSize, true);
-				ctx.fillText(text, x + 140, y + 43);
-
+				const mainAff = score?.main_affix?.weight ?? relic.main_affix?.weight ?? 0;
+				if (icons.mainAffix) ctx.drawImage(icons.mainAffix, x + 88, y + 24, 24, 24);
+				ctx.fillStyle = mainAff >= 0.75 ? "#F3B664" : mainAff > 0 ? "#FFFFFF" : "#B6BBC4";
+				const mainName = readableMainStatName(relic.main_affix?.name || relic.main_property?.name ||
+					tr(`property_${relic.main_affix?.propertyName || propertyMap[relic.main_property?.property_type || 0]}`), userLang);
+				setupFont(ctx, 22, true);
+				ctx.fillText(mainName, x + 114, y + 44);
 				ctx.textAlign = "right";
-				setupFont(ctx, 20, true);
-				ctx.fillText(
-					`${relic.main_affix?.display || relic.main_affix?.value || relic.main_property?.value}`,
-					x + 320,
-					y + 43
-				);
+				ctx.fillText(`${relic.main_affix?.display ?? relic.main_affix?.value ?? relic.main_property?.value ?? ""}`, x + 320, y + 44);
 
-				let affixYStart = 58;
-				(relic.sub_affix || relic.properties || []).forEach(
-					(subAffix: any, subIndex: number) => {
-						if (icons.subAffixes[subIndex]) {
-							ctx.drawImage(
-								icons.subAffixes[subIndex],
-								x + 103,
-								y + affixYStart + subIndex * 34,
-								32,
-								32
-							);
-						}
-
-						let fontSize = 18;
-						setupFont(ctx, fontSize, true);
-
-						const weight = subAffix.weight || 0;
-						const color =
-							weight >= 0.75
-								? "#F3B664"
-								: weight > 0
-									? "#FFFFFF"
-									: "#B6BBC4";
-						ctx.fillStyle = color;
-						ctx.textAlign = "left";
-
-						let text =
-							subAffix.name ||
-							tr(
-								`property_${subAffix.propertyName || propertyMap[subAffix.property_type]}`
-							);
-						// 英文環境縮寫關鍵詞
-						if (userLang === "en" && typeof text === "string") {
-							text = text
-								.replace(/Critical Damage/g, "CritDMG")
-								.replace(/Critical Rate/g, "CritRATE");
-						}
-						// 限制名稱最右邊不超過 +count 的左側
-						const nameStartX = x + 137;
-						const nameRightLimit = x + 240;
-						const allowedWidth = Math.max(
-							60,
-							nameRightLimit - nameStartX
-						);
-						let textWidth = ctx.measureText(text).width;
-
-						while (textWidth > allowedWidth && fontSize > 14) {
-							fontSize -= 1;
-							setupFont(ctx, fontSize, true);
-							textWidth = ctx.measureText(text).width;
-						}
-						if (textWidth > allowedWidth) {
-							while (
-								text.length > 0 &&
-								ctx.measureText(text + "...").width >
-									allowedWidth
-							) {
-								text = text.slice(0, -1);
-							}
-							text = text + "...";
-						}
-
-						ctx.fillText(
-							text,
-							nameStartX,
-							y + affixYStart + 23 + subIndex * 34
-						);
-
-						ctx.textAlign = "right";
-						setupFont(ctx, 18, true);
-						ctx.fillText(
-							`${subAffix.display || subAffix.value}`,
-							x + 320,
-							y + affixYStart + 25 + subIndex * 34
-						);
-
-						// 疊層顯示優化
-						const count = getRelicSubAffixEnhancementCount(subAffix);
-						if (count >= 1) {
-							ctx.font =
-								"16px 'YaHei', 'URW DIN Arabic', Arial, sans-serif";
-							ctx.textAlign = "center";
-							ctx.fillText(
-								`+${count}`,
-								x + 250,
-								y + affixYStart + 23 + subIndex * 34
-							);
-						}
-					}
-				);
+				(relic.sub_affix ?? relic.properties ?? []).forEach((subAffix: any, subIndex: number) => {
+					const top = y + 86 + subIndex * 32;
+					if (icons.subAffixes[subIndex]) ctx.drawImage(icons.subAffixes[subIndex], x + 11, top - 1, 28, 28);
+					setupFont(ctx, 20, true);
+					ctx.fillStyle = isEffectiveSubAffix(subAffix, effective) ? "#F3B664" : "#B6BBC4";
+					ctx.textAlign = "left";
+					const name = readableStatName(subAffix.name || tr(`property_${subAffix.propertyName || propertyMap[subAffix.property_type]}`), userLang);
+					ctx.fillText(name, x + 45, top + 20);
+					ctx.textAlign = "right";
+					const roll = rollAnalysis[i]?.affixes[subIndex];
+					ctx.fillText(`${subAffix.display ?? subAffix.value ?? ""}`, x + 320, top + 20);
+					if (roll?.enhancements != null) drawEnhancementBars(ctx, roll.enhancements, x + 320, top + 26);
+				});
 			} else {
 				// 未裝備遺器的佔位顯示 - 優化設計
 				const centerX = x + width / 2;
@@ -3932,14 +3701,10 @@ async function drawCharacterImage(
 			}
 
 			if (score) {
-				setupFont(ctx, 22, true);
+				setupFont(ctx, 18, true);
 				ctx.fillStyle = `${score.grade?.color || "#FFFFFF"}`;
-				ctx.textAlign = "center";
-				ctx.fillText(
-					`${score.scoreN} - ${score.grade?.grade || "N/A"}`,
-					x + 55,
-					y + 190
-				);
+				ctx.textAlign = "left";
+				ctx.fillText(`${rollAnalysis[i]?.estimated ? "≈" : ""}${score.scoreN} ${score.grade?.grade || ""}`, x + 150, y + 74);
 			}
 		});
 
@@ -4151,12 +3916,12 @@ async function drawAllCharactersImage(
 		);
 		ctx.fillStyle = "#d9c48e";
 		ctx.font = "18px 'URW DIN Arabic', 'YaHei', Arial, sans-serif";
-		ctx.fillText("ASTRAL ROSTER  /  ALL CHARACTERS", 177, 144);
+		ctx.fillText(tr("profile_AllCharactersTitle"), 177, 144);
 
 		ctx.textAlign = "right";
 		ctx.fillStyle = "rgba(255, 255, 255, 0.46)";
 		ctx.font = "18px 'URW DIN Arabic', 'YaHei', Arial, sans-serif";
-		ctx.fillText("COLLECTION ARCHIVE", canvasWidth - baseX, 66);
+		ctx.fillText(tr("profile_CollectionArchive"), canvasWidth - baseX, 66);
 		ctx.fillStyle = "#f7f8fc";
 		ctx.font = "bold 54px 'URW DIN Arabic', 'YaHei', Arial, sans-serif";
 		ctx.fillText(
@@ -4386,7 +4151,7 @@ async function drawAllCharactersImage(
 			ctx.font = "bold 23px 'URW DIN Arabic', 'YaHei', Arial, sans-serif";
 			ctx.fillStyle = "#f7f8fc";
 			ctx.textAlign = "left";
-			const levelText = `LV.${char.level}`;
+			const levelText = tr("profile_LevelShort", { level: char.level });
 			ctx.fillText(levelText, infoX, y + 100);
 			const levelWidth = ctx.measureText(levelText).width;
 			ctx.fillStyle = "rgba(217, 196, 142, 0.16)";
@@ -4396,7 +4161,16 @@ async function drawAllCharactersImage(
 			ctx.fillStyle = "#e6ce91";
 			ctx.font = "bold 17px 'URW DIN Arabic', 'YaHei', Arial, sans-serif";
 			ctx.textAlign = "center";
-			ctx.fillText(`E${char.rank ?? 0}`, infoX + levelWidth + 31, y + 98);
+			ctx.fillText(
+				tr("profile_EidolonShort", {
+					rank: resolveEidolonUnlockedStates(
+						char.rank,
+						char.ranks
+					).filter(Boolean).length
+				}),
+				infoX + levelWidth + 31,
+				y + 98
+			);
 
 			// 右側分隔線
 			ctx.save();
@@ -4433,14 +4207,14 @@ async function drawAllCharactersImage(
 				ctx.fillStyle = "#eef2fa";
 				ctx.textAlign = "center";
 				ctx.fillText(
-					`LV.${char.equip.level ?? ""}`,
+					tr("profile_LevelShort", { level: char.equip.level ?? "" }),
 					lightConeX + 24,
 					y + 96
 				);
 				ctx.fillStyle = "rgba(230, 206, 145, 0.9)";
 				ctx.font = "13px 'URW DIN Arabic', 'YaHei', Arial, sans-serif";
 				ctx.fillText(
-					`S${char.equip.rank ?? 1}`,
+					tr("profile_ImpositionShort", { rank: char.equip.rank ?? 1 }),
 					lightConeX + 24,
 					y + 113
 				);
@@ -4454,7 +4228,7 @@ async function drawAllCharactersImage(
 				ctx.textAlign = "center";
 				ctx.fillText("—", lightConeX + 24, y + 57);
 				ctx.font = "12px 'YaHei', Arial, sans-serif";
-				ctx.fillText("無光錐", lightConeX + 24, y + 94);
+				ctx.fillText(tr("profile_NoLightCone"), lightConeX + 24, y + 94);
 			}
 		}
 

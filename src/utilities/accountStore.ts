@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 
+import { clearLegacyInvalidProbe } from "@/utilities/core/dailyAuthState.js";
+
 /**
- * Extract the Hoyolab account identifier (ltuid_v2) from a cookie string.
  * Mirrors the helper in web-login/app/api/login/email-verify/route.ts so
  * IDs computed bot-side match what the web app stored in Supabase.
  */
@@ -277,7 +278,12 @@ export async function getAllCharacters(
 	const out: Array<Character & { ltuid_v2: string; cookie: string }> = [];
 	for (const h of hs) {
 		for (const c of h.characters) {
-			out.push({ ...c, ltuid_v2: h.ltuid_v2, cookie: h.cookie });
+			out.push({
+				...c,
+				invalid: h.invalid || c.invalid,
+				ltuid_v2: h.ltuid_v2,
+				cookie: h.cookie
+			});
 		}
 	}
 	out.sort((a, b) => {
@@ -362,6 +368,7 @@ export async function upsertHoyolab(
 		if (patch.hoyolabIcon !== undefined) h.hoyolabIcon = patch.hoyolabIcon;
 	}
 	await saveAccounts(db, userId, store);
+	await clearLegacyInvalidProbe(db, userId, patch.ltuid_v2);
 	return h;
 }
 
@@ -384,8 +391,8 @@ export async function upsertCharacter(
 		const previous = h.characters[i]!;
 		h.characters[i] =
 			character.legacyOrder === undefined && previous.legacyOrder !== undefined
-				? { ...character, legacyOrder: previous.legacyOrder }
-				: character;
+				? { ...previous, ...character, legacyOrder: previous.legacyOrder }
+				: { ...previous, ...character };
 	}
 	h.lastUpdate = nowIso();
 	await saveAccounts(db, userId, store);
@@ -479,14 +486,14 @@ export async function replaceCharacterBinding(
 export async function storeAccountBinding(
 	db: DbAdapter,
 	userId: string,
-	patch: { uid: string; cookie: string; nickname?: string | null }
+	patch: { uid: string; cookie: string; nickname?: string | null; region?: string }
 ): Promise<void> {
 	const ltuid = extractLtuidFromCookie(patch.cookie) ?? fallbackBucketKey(patch.cookie);
 	await upsertHoyolab(db, userId, { ltuid_v2: ltuid, cookie: patch.cookie });
 	await upsertCharacter(db, userId, ltuid, {
 		uid: String(patch.uid),
 		nickname: patch.nickname ?? null,
-		region: null,
+		region: patch.region ?? null,
 		lastUpdate: nowIso(),
 		invalid: false
 	});
@@ -527,8 +534,10 @@ export async function updateAccountCookieAtIndex(
 	db: DbAdapter,
 	userId: string,
 	index: number,
-	newCookie: string
+	newCookie: string,
+	options: { restoreValidity?: boolean } = {}
 ): Promise<LegacyAccountEntry | null> {
+	const restoreValidity = options.restoreValidity ?? true;
 	const target = await getLegacyAccountAtIndex(db, userId, index);
 	if (!target) return null;
 
@@ -541,9 +550,12 @@ export async function updateAccountCookieAtIndex(
 		const nextLtuid = extractLtuidFromCookie(newCookie) ?? fallbackBucketKey(newCookie);
 		if (nextLtuid === h.ltuid_v2) {
 			h.cookie = newCookie;
-			h.invalid = false;
+			if (restoreValidity) h.invalid = false;
 			h.lastUpdate = nowIso();
 			await saveAccounts(db, userId, store);
+			if (restoreValidity) {
+				await clearLegacyInvalidProbe(db, userId, h.ltuid_v2);
+			}
 			return {
 				uid: character.uid,
 				cookie: newCookie,
@@ -563,29 +575,32 @@ export async function updateAccountCookieAtIndex(
 				cookie: newCookie,
 				hoyolabName: null,
 				lastUpdate: nowIso(),
-				invalid: false,
+				invalid: restoreValidity ? false : h.invalid,
 				characters: []
 			};
 			store.hoyolabs.push(targetHoyolab);
 		} else {
 			targetHoyolab.cookie = newCookie;
-			targetHoyolab.invalid = false;
+			if (restoreValidity) targetHoyolab.invalid = false;
 			targetHoyolab.lastUpdate = nowIso();
 		}
 
 		targetHoyolab.characters.push({
 			...character,
 			lastUpdate: nowIso(),
-			invalid: false
+			invalid: restoreValidity ? false : character.invalid
 		});
 		store.hoyolabs = store.hoyolabs.filter(x => x.characters.length > 0);
 		await saveAccounts(db, userId, store);
+		if (restoreValidity) {
+			await clearLegacyInvalidProbe(db, userId, nextLtuid);
+		}
 		return {
 			uid: character.uid,
 			cookie: newCookie,
 			nickname: character.nickname ?? null,
 			lastUpdate: character.lastUpdate,
-			invalid: false
+			invalid: restoreValidity ? false : character.invalid
 		};
 	}
 
@@ -620,6 +635,23 @@ export async function markHoyolabInvalid(
 	if (!h) return;
 	h.invalid = invalid;
 	await saveAccounts(db, userId, store);
+}
+
+/** Restore only general Hoyolab/character validity after a successful game API call. */
+export async function restoreCharacterValidity(
+	db: DbAdapter,
+	userId: string,
+	uid: string
+): Promise<void> {
+	const store = await loadAccounts(db, userId);
+	for (const h of store.hoyolabs) {
+		const character = h.characters.find(c => c.uid === String(uid));
+		if (!character) continue;
+		h.invalid = false;
+		character.invalid = false;
+		await saveAccounts(db, userId, store);
+		return;
+	}
 }
 
 /**

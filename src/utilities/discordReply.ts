@@ -4,11 +4,12 @@ export async function replyOrfollowUp(
 	interaction: Interaction,
 	options: any
 ): Promise<any> {
-	if ("replied" in interaction && interaction.replied) {
-		return interaction.editReply(options);
-	}
-	if ("deferred" in interaction && interaction.deferred) {
-		return interaction.followUp(options);
+	if (
+		("replied" in interaction && interaction.replied) ||
+		("deferred" in interaction && interaction.deferred)
+	) {
+		const { flags: _flags, ...editOptions } = options;
+		return interaction.editReply(editOptions);
 	}
 	if ("reply" in interaction) return interaction.reply(options);
 }

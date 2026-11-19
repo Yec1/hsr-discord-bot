@@ -49,7 +49,7 @@ export default {
 				await interaction.editReply({
 					embeds: [
 						new EmbedBuilder()
-							.setTitle(tr("leaderboard_NoData") || "No Data")
+							.setTitle(tr("leaderboard_NoData"))
 							.setColor("#E76161")
 							.setThumbnail(
 								"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
@@ -70,7 +70,7 @@ export default {
 				await interaction.editReply({
 					embeds: [
 						new EmbedBuilder()
-							.setTitle(tr("leaderboard_NoData") || "No Data")
+							.setTitle(tr("leaderboard_NoData"))
 							.setColor("#E76161")
 							.setThumbnail(
 								"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
@@ -92,7 +92,7 @@ export default {
 			interaction.editReply({
 				embeds: [
 					new EmbedBuilder()
-						.setTitle("Error")
+						.setTitle(tr("Error"))
 						.setDescription(
 							`\`${(error as Error).message || error}\``
 						)

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "source": "https://github.com/Mar-7th/StarRailRes/blob/master/index_new/en/relic_sub_affixes.json",
+  "rarities": {
+    "2": {
+      "HPDelta": {
+        "base": 13.548,
+        "step": 1.6935
+      },
+      "AttackDelta": {
+        "base": 6.77401,
+        "step": 0.846751
+      },
+      "DefenceDelta": {
+        "base": 6.77401,
+        "step": 0.846751
+      },
+      "HPAddedRatio": {
+        "base": 0.013824,
+        "step": 0.001728
+      },
+      "AttackAddedRatio": {
+        "base": 0.013824,
+        "step": 0.001728
+      },
+      "DefenceAddedRatio": {
+        "base": 0.01728,
+        "step": 0.00216
+      },
+      "SpeedDelta": {
+        "base": 1,
+        "step": 0.1
+      },
+      "CriticalChanceBase": {
+        "base": 0.010368,
+        "step": 0.001296
+      },
+      "CriticalDamageBase": {
+        "base": 0.020736,
+        "step": 0.002592
+      },
+      "StatusProbabilityBase": {
+        "base": 0.013824,
+        "step": 0.001728
+      },
+      "StatusResistanceBase": {
+        "base": 0.013824,
+        "step": 0.001728
+      },
+      "BreakDamageAddedRatioBase": {
+        "base": 0.020736,
+        "step": 0.002592
+      }
+    },
+    "3": {
+      "HPDelta": {
+        "base": 20.322,
+        "step": 2.54025
+      },
+      "AttackDelta": {
+        "base": 10.161,
+        "step": 1.27013
+      },
+      "DefenceDelta": {
+        "base": 10.161,
+        "step": 1.27013
+      },
+      "HPAddedRatio": {
+        "base": 0.020736,
+        "step": 0.002592
+      },
+      "AttackAddedRatio": {
+        "base": 0.020736,
+        "step": 0.002592
+      },
+      "DefenceAddedRatio": {
+        "base": 0.02592,
+        "step": 0.00324
+      },
+      "SpeedDelta": {
+        "base": 1.2,
+        "step": 0.1
+      },
+      "CriticalChanceBase": {
+        "base": 0.015552,
+        "step": 0.001944
+      },
+      "CriticalDamageBase": {
+        "base": 0.031104,
+        "step": 0.003888
+      },
+      "StatusProbabilityBase": {
+        "base": 0.020736,
+        "step": 0.002592
+      },
+      "StatusResistanceBase": {
+        "base": 0.020736,
+        "step": 0.002592
+      },
+      "BreakDamageAddedRatioBase": {
+        "base": 0.031104,
+        "step": 0.003888
+      }
+    },
+    "4": {
+      "HPDelta": {
+        "base": 27.096,
+        "step": 3.387
+      },
+      "AttackDelta": {
+        "base": 13.548,
+        "step": 1.6935
+      },
+      "DefenceDelta": {
+        "base": 13.548,
+        "step": 1.6935
+      },
+      "HPAddedRatio": {
+        "base": 0.027648,
+        "step": 0.003456
+      },
+      "AttackAddedRatio": {
+        "base": 0.027648,
+        "step": 0.003456
+      },
+      "DefenceAddedRatio": {
+        "base": 0.03456,
+        "step": 0.00432
+      },
+      "SpeedDelta": {
+        "base": 1.6,
+        "step": 0.2
+      },
+      "CriticalChanceBase": {
+        "base": 0.020736,
+        "step": 0.002592
+      },
+      "CriticalDamageBase": {
+        "base": 0.041472,
+        "step": 0.005184
+      },
+      "StatusProbabilityBase": {
+        "base": 0.027648,
+        "step": 0.003456
+      },
+      "StatusResistanceBase": {
+        "base": 0.027648,
+        "step": 0.003456
+      },
+      "BreakDamageAddedRatioBase": {
+        "base": 0.041472,
+        "step": 0.005184
+      }
+    },
+    "5": {
+      "HPDelta": {
+        "base": 33.87004,
+        "step": 4.233755
+      },
+      "AttackDelta": {
+        "base": 16.935019,
+        "step": 2.116877
+      },
+      "DefenceDelta": {
+        "base": 16.935019,
+        "step": 2.116877
+      },
+      "HPAddedRatio": {
+        "base": 0.03456,
+        "step": 0.00432
+      },
+      "AttackAddedRatio": {
+        "base": 0.03456,
+        "step": 0.00432
+      },
+      "DefenceAddedRatio": {
+        "base": 0.0432,
+        "step": 0.0054
+      },
+      "SpeedDelta": {
+        "base": 2,
+        "step": 0.3
+      },
+      "CriticalChanceBase": {
+        "base": 0.02592,
+        "step": 0.00324
+      },
+      "CriticalDamageBase": {
+        "base": 0.05184,
+        "step": 0.00648
+      },
+      "StatusProbabilityBase": {
+        "base": 0.03456,
+        "step": 0.00432
+      },
+      "StatusResistanceBase": {
+        "base": 0.03456,
+        "step": 0.00432
+      },
+      "BreakDamageAddedRatioBase": {
+        "base": 0.05184,
+        "step": 0.00648
+      }
+    }
+  }
+}

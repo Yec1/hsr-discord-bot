@@ -4116,6 +4116,65 @@
       ]
     ]
   },
+  "21066": {
+    "id": "21066",
+    "skill": "Whisper",
+    "desc": "Increases the wearer's Elation by #1[i]%. During the use of Elation Skill by the wearer, ignores #2[i]% of the target's DEF.",
+    "params": [
+      [
+        0.2,
+        0.08
+      ],
+      [
+        0.25,
+        0.1
+      ],
+      [
+        0.3,
+        0.12
+      ],
+      [
+        0.35,
+        0.14
+      ],
+      [
+        0.4,
+        0.16
+      ]
+    ],
+    "properties": [
+      [
+        {
+          "type": "ElationDamageAddedRatioBase",
+          "value": 0.2
+        }
+      ],
+      [
+        {
+          "type": "ElationDamageAddedRatioBase",
+          "value": 0.25
+        }
+      ],
+      [
+        {
+          "type": "ElationDamageAddedRatioBase",
+          "value": 0.3
+        }
+      ],
+      [
+        {
+          "type": "ElationDamageAddedRatioBase",
+          "value": 0.35
+        }
+      ],
+      [
+        {
+          "type": "ElationDamageAddedRatioBase",
+          "value": 0.4
+        }
+      ]
+    ]
+  },
   "22000": {
     "id": "22000",
     "skill": "Quick on the Draw",
@@ -4616,6 +4675,109 @@
           "value": 0.24
         }
       ]
+    ]
+  },
+  "22008": {
+    "id": "22008",
+    "skill": "Overtake",
+    "desc": "Increases the wearer's ATK by #1[i]%. After the wearer uses Follow-Up ATK, increases their CRIT DMG by #2[f1]% for #3[i] turn(s). This effect can stack up to #4[i] times.",
+    "params": [
+      [
+        0.12,
+        0.03,
+        2,
+        10
+      ],
+      [
+        0.15,
+        0.035,
+        2,
+        10
+      ],
+      [
+        0.18,
+        0.04,
+        2,
+        10
+      ],
+      [
+        0.21,
+        0.045,
+        2,
+        10
+      ],
+      [
+        0.24,
+        0.05,
+        2,
+        10
+      ]
+    ],
+    "properties": [
+      [
+        {
+          "type": "AttackAddedRatio",
+          "value": 0.12
+        }
+      ],
+      [
+        {
+          "type": "AttackAddedRatio",
+          "value": 0.15
+        }
+      ],
+      [
+        {
+          "type": "AttackAddedRatio",
+          "value": 0.18
+        }
+      ],
+      [
+        {
+          "type": "AttackAddedRatio",
+          "value": 0.21
+        }
+      ],
+      [
+        {
+          "type": "AttackAddedRatio",
+          "value": 0.24
+        }
+      ]
+    ]
+  },
+  "22009": {
+    "id": "22009",
+    "skill": "Conspirator",
+    "desc": "For every Elation character on the team, increase the wearer's CRIT DMG by #1[i]%. When Aeon ★ Aha is on the field, the wearer's CRIT DMG additionally increases by #2[i]%.",
+    "params": [
+      [
+        0.06,
+        0.12
+      ],
+      [
+        0.07,
+        0.14
+      ],
+      [
+        0.08,
+        0.16
+      ],
+      [
+        0.09,
+        0.18
+      ],
+      [
+        0.1,
+        0.2
+      ]
+    ],
+    "properties": [
+      [],
+      [],
+      [],
+      [],
+      []
     ]
   },
   "23000": {
@@ -8548,6 +8710,80 @@
       ]
     ]
   },
+  "23055": {
+    "id": "23055",
+    "skill": "Ink Splash",
+    "desc": "Increases the wearer's DEF by #1[i]%. When the wearer uses Elation Skill on all allies, increases DMG taken by all enemies by #4[i]%, lasting for #3[i] turn(s). Regenerates a fixed #2[i] Energy for the wearer, and restores HP equal to #5[i]% of the wearer's DEF for all allies.",
+    "params": [
+      [
+        0.48,
+        10,
+        3,
+        0.22,
+        0.1
+      ],
+      [
+        0.6,
+        10,
+        3,
+        0.275,
+        0.125
+      ],
+      [
+        0.72,
+        10,
+        3,
+        0.33,
+        0.15
+      ],
+      [
+        0.84,
+        10,
+        3,
+        0.385,
+        0.175
+      ],
+      [
+        0.96,
+        10,
+        3,
+        0.44,
+        0.2
+      ]
+    ],
+    "properties": [
+      [
+        {
+          "type": "DefenceAddedRatio",
+          "value": 0.48
+        }
+      ],
+      [
+        {
+          "type": "DefenceAddedRatio",
+          "value": 0.6
+        }
+      ],
+      [
+        {
+          "type": "DefenceAddedRatio",
+          "value": 0.72
+        }
+      ],
+      [
+        {
+          "type": "DefenceAddedRatio",
+          "value": 0.84
+        }
+      ],
+      [
+        {
+          "type": "DefenceAddedRatio",
+          "value": 0.96
+        }
+      ]
+    ]
+  },
   "23056": {
     "id": "23056",
     "skill": "Subsume",
@@ -9077,6 +9313,213 @@
         {
           "type": "SPRatioBase",
           "value": 0.2
+        }
+      ]
+    ]
+  },
+  "23063": {
+    "id": "23063",
+    "skill": "Improvisation",
+    "desc": "Increases the wearer's Max HP by #1[i]%. After the wearer uses their Ultimate, recovers 1 Skill Point for allies. When entering combat, advances the wearer's action by #2[i]% and grants the wearer \"New Melody\" for #4[i] turn(s). While the wearer has \"New Melody,\" all allies' SPD increases by #3[i]%.",
+    "params": [
+      [
+        0.3,
+        0.3,
+        0.2,
+        2
+      ],
+      [
+        0.375,
+        0.325,
+        0.25,
+        2
+      ],
+      [
+        0.45,
+        0.35,
+        0.3,
+        2
+      ],
+      [
+        0.525,
+        0.375,
+        0.35,
+        2
+      ],
+      [
+        0.6,
+        0.4,
+        0.4,
+        2
+      ]
+    ],
+    "properties": [
+      [
+        {
+          "type": "HPAddedRatio",
+          "value": 0.3
+        }
+      ],
+      [
+        {
+          "type": "HPAddedRatio",
+          "value": 0.375
+        }
+      ],
+      [
+        {
+          "type": "HPAddedRatio",
+          "value": 0.45
+        }
+      ],
+      [
+        {
+          "type": "HPAddedRatio",
+          "value": 0.525
+        }
+      ],
+      [
+        {
+          "type": "HPAddedRatio",
+          "value": 0.6
+        }
+      ]
+    ]
+  },
+  "23064": {
+    "id": "23064",
+    "skill": "Waveriding",
+    "desc": "Increases the wearer's CRIT Rate by #1[i]%. When the wearer uses Elation Skill, gains \"Updraft,\" which increases the wearer's SPD by #2[i]%. If the Elation Skill used is different from the one used last time, additionally gains \"Uptrend,\" which increases the wearer's Elation by #3[i]%.\nWhen every wave starts or after the wearer uses Elation Skill #4[i] time(s), recovers 1 Skill Point.",
+    "params": [
+      [
+        0.18,
+        0.24,
+        0.4,
+        3
+      ],
+      [
+        0.21,
+        0.28,
+        0.55,
+        3
+      ],
+      [
+        0.24,
+        0.32,
+        0.7,
+        3
+      ],
+      [
+        0.27,
+        0.36,
+        0.85,
+        3
+      ],
+      [
+        0.3,
+        0.4,
+        1,
+        3
+      ]
+    ],
+    "properties": [
+      [
+        {
+          "type": "CriticalChanceBase",
+          "value": 0.18
+        }
+      ],
+      [
+        {
+          "type": "CriticalChanceBase",
+          "value": 0.21
+        }
+      ],
+      [
+        {
+          "type": "CriticalChanceBase",
+          "value": 0.24
+        }
+      ],
+      [
+        {
+          "type": "CriticalChanceBase",
+          "value": 0.27
+        }
+      ],
+      [
+        {
+          "type": "CriticalChanceBase",
+          "value": 0.3
+        }
+      ]
+    ]
+  },
+  "23065": {
+    "id": "23065",
+    "skill": "Improv Tour",
+    "desc": "Increases the wearer's base SPD by #1[i]. When using Skill on one other ally, gains #2[i] Punchline. This effect can trigger at most once after a gap of every #3[i] turn(s). Then, enables all allies to ignore #4[i]% of the enemy target's DEF when they deal DMG during this battle. This effect cannot be stacked.",
+    "params": [
+      [
+        12,
+        10,
+        1,
+        0.16
+      ],
+      [
+        14,
+        12,
+        1,
+        0.18
+      ],
+      [
+        16,
+        14,
+        1,
+        0.2
+      ],
+      [
+        18,
+        16,
+        1,
+        0.22
+      ],
+      [
+        20,
+        18,
+        1,
+        0.24
+      ]
+    ],
+    "properties": [
+      [
+        {
+          "type": "BaseSpeed",
+          "value": 12
+        }
+      ],
+      [
+        {
+          "type": "BaseSpeed",
+          "value": 14
+        }
+      ],
+      [
+        {
+          "type": "BaseSpeed",
+          "value": 16
+        }
+      ],
+      [
+        {
+          "type": "BaseSpeed",
+          "value": 18
+        }
+      ],
+      [
+        {
+          "type": "BaseSpeed",
+          "value": 20
         }
       ]
     ]

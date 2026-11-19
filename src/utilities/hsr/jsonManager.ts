@@ -483,24 +483,6 @@ export const JSON_CONFIGS = {
 			"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/index_min/cht/relics.json",
 		fileName: "relicset.json"
 	},
-	BANNERS: {
-		localPath: "./src/assets/data/banners.json",
-		remoteUrl:
-			"https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/master/src/assets/data/banners.json",
-		fileName: "banners.json"
-	},
-	CHAR: {
-		localPath: "./src/assets/data/char.json",
-		remoteUrl:
-			"https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/master/src/assets/data/char.json",
-		fileName: "char.json"
-	},
-	WEAPONS: {
-		localPath: "./src/assets/data/weapons.json",
-		remoteUrl:
-			"https://raw.githubusercontent.com/mikeli0623/star-rail-warp-sim/master/src/assets/data/weapons.json",
-		fileName: "weapons.json"
-	},
 	PATHS_CN: {
 		localPath: "./src/assets/data/paths_cn.json",
 		remoteUrl:

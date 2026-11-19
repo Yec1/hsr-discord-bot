@@ -1,6 +1,7 @@
 import fixture from "./fixtures/enka-hsr-profile.json";
 import { adaptEnkaProfile } from "@/utilities/hsr/enkaAdapter.js";
 import type { StarRailResBundle } from "@/utilities/hsr/starRailRes.js";
+import type { EnkaHsrResponse } from "@/types/enkaHsr.js";
 
 const resources: StarRailResBundle = {
 	characters: {
@@ -33,6 +34,7 @@ const resources: StarRailResBundle = {
 	},
 	lightCones: { "21064": { id: "21064", name: "菇菇嘎嘎歷險記", rarity: 4, path: "Elation", desc: "繁中敘述", icon: "icon/light_cone/21064.png" } },
 	lightConePromotions: {},
+	lightConeRanks: {},
 	relics: Object.fromEntries(["61301","61302","61303","61304","61405","61406"].map((id, i) => [id, { id, set_id: i < 4 ? "130" : "131", name: `測試遺器${i+1}`, rarity: 5, type: ["HEAD","HAND","BODY","FOOT","NECK","OBJECT"][i], max_level: 15, main_affix_id: "51", sub_affix_id: "5", icon: `icon/relic/${id}.png` }])),
 	relicSets: {}, relicMainAffixes: {}, relicSubAffixes: {},
 	properties: {
@@ -50,6 +52,38 @@ const resources: StarRailResBundle = {
 };
 
 describe("adaptEnkaProfile", () => {
+	it.each([
+		["繁中", "角色", "巡獵", "普攻", "防禦力", "遺器", "光錐", "說明"],
+		["简中", "角色", "巡猎", "普攻", "防御力", "遗器", "光锥", "说明"],
+		["English", "Character", "The Hunt", "Basic ATK", "DEF", "Relic", "Light Cone", "Description"]
+	])("uses one %s resource bundle for every visible game-data name", (
+		_marker,
+		characterName,
+		pathName,
+		skillName,
+		propertyName,
+		relicName,
+		lightConeName,
+		lightConeDesc
+	) => {
+		const localized = structuredClone(resources);
+		localized.characters["1502"].name = characterName;
+		localized.paths.Elation.name = pathName;
+		localized.characterSkills["150201"].type_text = skillName;
+		localized.properties.DefenceDelta.name = propertyName;
+		localized.relics["61301"].name = relicName;
+		localized.lightCones["21064"].name = lightConeName;
+		localized.lightCones["21064"].desc = lightConeDesc;
+
+		const character = adaptEnkaProfile(fixture, localized).characters[0]!;
+		expect(character.name).toBe(characterName);
+		expect((character.path as any)?.name).toBe(pathName);
+		expect(character.skills?.some(skill => skill.type_text === skillName)).toBe(true);
+		expect(character.relics?.[0]?.name).toBe(relicName);
+		expect(character.relics?.[0]?.sub_affix?.[0]?.name).toBe(propertyName);
+		expect(character.light_cone).toMatchObject({ name: lightConeName, desc: lightConeDesc });
+	});
+
 	it("converts player identity and displayed character metadata", () => {
 		const result = adaptEnkaProfile(fixture, resources);
 		expect(result.player.uid).toBe("800000001");
@@ -76,5 +110,84 @@ describe("adaptEnkaProfile", () => {
 		expect(character.attributes?.find(a => a.field === "hp")?.value).toBeGreaterThan(1800);
 		expect(character.attributes?.find(a => a.field === "energy_recovery")).toMatchObject({ name: "能量恢復效率", icon: "icon/property/IconEnergyRecovery.png" });
 		expect(character.attributes?.find(a => a.field === "status_res")).toMatchObject({ name: "效果抗性", icon: "icon/property/IconStatusResistance.png" });
+	});
+});
+
+describe("light cone stat bonuses", () => {
+	function pearlProfile() {
+		const bundle = structuredClone(resources);
+		bundle.characters["1503"] = { id: "1503", path: "Elation" };
+		bundle.characterPromotions["1503"] = { values: [{}, {
+			def: { base: 138.6, step: 4.95 }
+		}] };
+		bundle.characterSkillTrees["1503201"] = { levels: [{ properties: [{ type: "DefenceAddedRatio", value: 0.05 }] }] };
+		bundle.lightCones["23055"] = { id: "23055", path: "Elation" };
+		bundle.lightConePromotions["23055"] = { values: [{}, {}, {}, {}, {}, {}, {
+			def: { base: 275.4, step: 4.05 }
+		}] };
+		bundle.lightConeRanks["23055"] = {
+			params: [[0.48, 10, 3, 0.22, 0.1]],
+			properties: [0.48, 0.6, 0.72, 0.84, 0.96].map(value => [{ type: "DefenceAddedRatio", value }])
+		};
+		// The level-22 Pearl snapshot: preserve exact DEF rolls instead of card-rounded values.
+		const profile: EnkaHsrResponse = { detailInfo: { avatarDetailList: [{
+			avatarId: 1503, level: 22, promotion: 1, rank: 2,
+			equipment: { tid: 23055, level: 80, promotion: 6, rank: 1,
+				_flat: { props: [{ type: "BaseDefence", value: 595.35 }] } },
+			skillTreeList: [{ pointId: 1503201, level: 1 }],
+			relicList: [
+				{ tid: 61301, type: 1, level: 15, mainAffixId: 1,
+					_flat: { props: [{ type: "DefenceAddedRatio", value: 0.0486 }] } },
+				{ tid: 61332, type: 2, level: 15, mainAffixId: 1,
+					_flat: { props: [{ type: "DefenceDelta", value: 33.870038 }] } },
+				{ tid: 61303, type: 3, level: 15, mainAffixId: 6,
+					_flat: { props: [{ type: "DefenceAddedRatio", value: 0.0486 }] } },
+				{ tid: 61334, type: 4, level: 15, mainAffixId: 4,
+					_flat: { props: [{ type: "DefenceDelta", value: 40.220669 }, { type: "DefenceAddedRatio", value: 0.2052 }] } },
+				{ tid: 63085, type: 5, level: 15, mainAffixId: 3,
+					_flat: { props: [{ type: "DefenceAddedRatio", value: 0.54 }] } },
+				{ tid: 63086, type: 6, level: 15, mainAffixId: 2,
+					_flat: { props: [{ type: "DefenceAddedRatio", value: 0.1296 }] } }
+			]
+		}] } };
+		return { bundle, profile, raw: profile.detailInfo!.avatarDetailList![0]! };
+	}
+
+	it.each([true, false])("includes S1 DEF with Enka flat base stats available: %s", useFlat => {
+		const { bundle, profile, raw } = pearlProfile();
+		if (!useFlat) delete raw.equipment!._flat;
+		const character = adaptEnkaProfile(profile, bundle).characters[0]!;
+		expect(character.attributes?.find(stat => stat.field === "def")?.value).toBeCloseTo(2170.516507, 6);
+		// The passive's fixed energy restoration is not energy regeneration rate.
+		expect(character.attributes?.find(stat => stat.field === "energy_recovery")?.value).toBe(1);
+	});
+
+	it("uses the equipped superimposition rank", () => {
+		const { bundle, profile, raw } = pearlProfile();
+		raw.equipment!.rank = 5;
+		const character = adaptEnkaProfile(profile, bundle).characters[0]!;
+		expect(character.attributes?.find(stat => stat.field === "def")?.value).toBeCloseTo(2572.708507, 6);
+	});
+
+	it.each(["Preservation", undefined])("keeps base stats but skips passives for incompatible or unknown path: %s", path => {
+		const { bundle, profile } = pearlProfile();
+		bundle.lightCones["23055"].path = path;
+		const character = adaptEnkaProfile(profile, bundle).characters[0]!;
+		expect(character.attributes?.find(stat => stat.field === "def")?.value).toBeCloseTo(1768.324507, 6);
+	});
+
+	it.each(["missing", "conditional"])("handles %s rank properties without inventing bonuses", kind => {
+		const { bundle, profile } = pearlProfile();
+		if (kind === "missing") delete bundle.lightConeRanks["23055"];
+		else bundle.lightConeRanks["23055"].properties = [[]];
+		const character = adaptEnkaProfile(profile, bundle).characters[0]!;
+		expect(character.attributes?.find(stat => stat.field === "def")?.value).toBeCloseTo(1768.324507, 6);
+	});
+
+	it("accepts profiles without a light cone", () => {
+		const { bundle, profile, raw } = pearlProfile();
+		delete raw.equipment;
+		const character = adaptEnkaProfile(profile, bundle).characters[0]!;
+		expect(character.attributes?.find(stat => stat.field === "def")?.value).toBeCloseTo(564.526807, 6);
 	});
 });

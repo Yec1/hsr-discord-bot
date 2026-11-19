@@ -8,12 +8,20 @@ import { TranslationFunction } from "@/types/index.js";
 
 const MAX_IMAGE_BYTES = 9 * 1024 * 1024; // 9 MB
 
-async function attachmentToDataUri(url: string, size: number): Promise<string> {
+async function attachmentToDataUri(
+	url: string,
+	size: number,
+	tr: TranslationFunction
+): Promise<string> {
 	if (size > MAX_IMAGE_BYTES) {
-		throw new Error(`圖片超過 9 MB 上限（${(size / 1024 / 1024).toFixed(1)} MB）`);
+		throw new Error(tr("botProfile_ImageTooLarge", {
+			size: (size / 1024 / 1024).toFixed(1)
+		}));
 	}
 	const response = await fetch(url);
-	if (!response.ok) throw new Error(`圖片下載失敗（HTTP ${response.status}）`);
+	if (!response.ok) throw new Error(tr("botProfile_ImageDownloadFailed", {
+		status: response.status
+	}));
 	const contentType = response.headers.get("content-type") || "image/png";
 	const buffer = await response.arrayBuffer();
 	const base64 = Buffer.from(buffer).toString("base64");
@@ -85,10 +93,10 @@ export default {
 						.setNameLocalizations({ "zh-TW": "項目" })
 						.setDescriptionLocalizations({ "zh-TW": "要重置的項目" })
 						.addChoices(
-							{ name: "頭像", value: "avatar" },
-							{ name: "暱稱", value: "nickname" },
-							{ name: "橫幅", value: "banner" },
-							{ name: "全部", value: "all" },
+							{ name: "Avatar", name_localizations: { "zh-TW": "頭像" }, value: "avatar" },
+							{ name: "Nickname", name_localizations: { "zh-TW": "暱稱" }, value: "nickname" },
+							{ name: "Banner", name_localizations: { "zh-TW": "橫幅" }, value: "banner" },
+							{ name: "All", name_localizations: { "zh-TW": "全部" }, value: "all" },
 						)
 						.setRequired(true),
 				),
@@ -97,17 +105,17 @@ export default {
 
 	async execute(
 		interaction: ChatInputCommandInteraction,
-		_tr: TranslationFunction,
+		tr: TranslationFunction,
 	): Promise<any> {
 		if (!(interaction.member?.permissions as any)?.has?.(PermissionFlagsBits.ManageGuild)) {
-			return interaction.reply({ content: "❌ 你沒有管理伺服器的權限。", flags: MessageFlags.Ephemeral });
+			return interaction.reply({ content: tr("botProfile_NoPermission"), flags: MessageFlags.Ephemeral });
 		}
 
 		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
 		const guild = interaction.guild;
 		if (!guild) {
-			return interaction.editReply("❌ 此指令只能在伺服器中使用。");
+			return interaction.editReply(tr("botProfile_GuildOnly"));
 		}
 
 		const subcommand = interaction.options.getSubcommand();
@@ -117,35 +125,39 @@ export default {
 		try {
 			if (subcommand === "avatar") {
 				const attachment = interaction.options.getAttachment("image", true);
-				body.avatar = await attachmentToDataUri(attachment.url, attachment.size);
-				successMsg = "✅ 頭像已更新！";
+				body.avatar = await attachmentToDataUri(attachment.url, attachment.size, tr);
+				successMsg = tr("botProfile_AvatarUpdated");
 			} else if (subcommand === "nickname") {
 				const name = interaction.options.getString("name") ?? null;
 				body.nick = name ?? "";
-				successMsg = name ? `✅ 暱稱已設定為 **${name}**` : "✅ 暱稱已重置。";
+				successMsg = name
+					? tr("botProfile_NicknameSet", { name })
+					: tr("botProfile_NicknameReset");
 			} else if (subcommand === "banner") {
 				const attachment = interaction.options.getAttachment("image", true);
-				body.banner = await attachmentToDataUri(attachment.url, attachment.size);
-				successMsg = "✅ 橫幅已更新！";
+				body.banner = await attachmentToDataUri(attachment.url, attachment.size, tr);
+				successMsg = tr("botProfile_BannerUpdated");
 			} else if (subcommand === "reset") {
 				const target = interaction.options.getString("target", true);
 				if (target === "avatar" || target === "all") body.avatar = null;
 				if (target === "nickname" || target === "all") body.nick = "";
 				if (target === "banner" || target === "all") body.banner = null;
 				const targetLabel: Record<string, string> = {
-					avatar: "頭像",
-					nickname: "暱稱",
-					banner: "橫幅",
-					all: "全部",
+					avatar: tr("botProfile_Avatar"),
+					nickname: tr("botProfile_Nickname"),
+					banner: tr("botProfile_Banner"),
+					all: tr("botProfile_All"),
 				};
-				successMsg = `✅ 已重置：${targetLabel[target] ?? target}`;
+				successMsg = tr("botProfile_Reset", {
+					target: targetLabel[target] ?? target
+				});
 			}
 
 			await (interaction.client.rest as any).patch(`/guilds/${guild.id}/members/@me`, { body });
 			await interaction.editReply({ content: successMsg });
 		} catch (e: any) {
 			const errMsg = e?.rawError?.message || e?.message || String(e);
-			await interaction.editReply(`❌ 發生錯誤：${errMsg}`);
+			await interaction.editReply(tr("botProfile_Error", { error: errMsg }));
 		}
 	},
 };

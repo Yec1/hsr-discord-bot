@@ -2,6 +2,10 @@ import { createCanvas, GlobalFonts } from "@napi-rs/canvas";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { getSharedImage } from "@/utilities/hsr/imageCache.js";
+import {
+	createTranslator,
+	type BotLocale
+} from "@/utilities/core/i18n.js";
 
 export type PoolItem = {
 	item_name: string;
@@ -73,26 +77,32 @@ function roundedRect(
 	ctx.roundRect(x, y, w, h, r);
 }
 
-function duration(seconds: number) {
+function duration(seconds: number, tr: ReturnType<typeof createTranslator>) {
 	const days = Math.floor(seconds / 86400);
 	const hours = Math.floor((seconds % 86400) / 3600);
-	return `${days ? `${days}天` : ""}${hours || !days ? `${hours}小時` : ""}`;
+	return `${days ? tr("duration_Days", { count: days }) : ""}${hours || !days ? tr("duration_Hours", { count: hours }) : ""}`;
 }
 
-function timing(pool: CardPool) {
+function timing(pool: CardPool, tr: ReturnType<typeof createTranslator>) {
 	const now = Number(pool.time_info.now);
 	const start = Number(pool.time_info.start_ts);
 	const end = Number(pool.time_info.end_ts);
 	if (start > now)
 		return {
-			text: `${duration(start - now)}後開放`,
+			text: tr("cardPool_OpensIn", {
+				duration: duration(start - now, tr)
+			}),
 			color: "#888b91",
 			muted: true
 		};
-	if (!end) return { text: "長期開放", color: "#dccb8e", muted: false };
-	if (end < now) return { text: "已結束", color: "#777a80", muted: true };
+	if (!end)
+		return { text: tr("cardPool_AlwaysOpen"), color: "#dccb8e", muted: false };
+	if (end < now)
+		return { text: tr("cardPool_Ended"), color: "#777a80", muted: true };
 	return {
-		text: `剩餘 ${duration(end - now)}`,
+		text: tr("cardPool_Remaining", {
+			duration: duration(end - now, tr)
+		}),
 		color: "#dccb8e",
 		muted: false
 	};
@@ -160,9 +170,13 @@ async function drawItems(ctx: any, items: PoolItem[], x: number, y: number) {
 	}
 }
 
-export async function buildCardPoolCanvas(data: CardPoolData): Promise<Buffer> {
+export async function buildCardPoolCanvas(
+	data: CardPoolData,
+	locale: BotLocale
+): Promise<Buffer> {
+	const tr = createTranslator(locale);
 	const rows = pairCardPools(data);
-	if (!rows.length) throw new Error("官方 API 未回傳任何卡池");
+	if (!rows.length) throw new Error(tr("cardPool_NoPools"));
 
 	const width = 1400;
 	const header = 104;
@@ -183,16 +197,20 @@ export async function buildCardPoolCanvas(data: CardPoolData): Promise<Buffer> {
 	ctx.fillStyle = "#f1e7ca";
 	ctx.font = `700 24px ${font}`;
 	ctx.textAlign = "left";
-	ctx.fillText("角色與光錐躍遷卡池", 34, 55);
+	ctx.fillText(tr("cardPool_Title"), 34, 55);
 	ctx.textAlign = "right";
 	ctx.fillStyle = "#d5bf81";
 	ctx.font = `700 20px ${font}`;
-	ctx.fillText(`版本 ${data.cur_game_version}`, width - 34, 55);
+	ctx.fillText(
+		tr("cardPool_Version", { version: data.cur_game_version }),
+		width - 34,
+		55
+	);
 
 	for (let i = 0; i < rows.length; i++) {
 		const row = rows[i]!;
 		const pool = row.role || row.equipment!;
-		const state = timing(pool);
+		const state = timing(pool, tr);
 		const y = header + i * (rowHeight + gap);
 		ctx.globalAlpha = state.muted ? 0.62 : 1;
 		ctx.fillStyle = "#191b1d";

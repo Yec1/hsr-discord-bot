@@ -94,7 +94,7 @@ async function handleNoteDraw(
 	};
 
 	if (drawQueue.length >= DRAW_QUEUE_MAX) {
-		await interaction.editReply({ content: "⚠️ 繪製佇列已滿，請稍後再試。" }).catch(() => {});
+		await interaction.editReply({ content: tr("error_DrawQueueFull") }).catch(() => {});
 		return;
 	}
 	drawQueue.push(drawTask);

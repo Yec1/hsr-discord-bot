@@ -1,15 +1,15 @@
 import { createCanvas, loadImage, GlobalFonts } from "@napi-rs/canvas";
 import path from "path";
-import { fileURLToPath } from "url";
-import { dirname } from "path";
 import fs from "fs";
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 import axios from "axios";
 import moment from "moment-timezone";
+import {
+  createTranslator,
+  type BotLocale,
+} from "@/utilities/core/i18n.js";
 
 // Register fonts
-const assetDir = path.join(__dirname, "../../assets");
+const assetDir = path.join(process.cwd(), "src/assets");
 const fontCandidates = [
   { file: "YaHei.ttf", family: "HSRFont" },
   { file: "zh-tw.ttf", family: "HSRFontTW" },
@@ -30,21 +30,23 @@ for (const { file, family } of fontCandidates) {
 
 export interface DayReward {
   name: string;
-  icon?: string;
-  count: number;
+  icon?: string | undefined;
+  count?: number | undefined;
 }
 
 export interface HSRDailyCardPayload {
+  locale: BotLocale;
   uid: string;
   nickname: string;
   status: "success" | "already_signed";
   totalDays: number;
   month: number;
-  signCntMissed?: number;
+  signDate?: string | undefined;
+  signCntMissed?: number | undefined;
   yesterdayReward?: DayReward & { claimed: boolean };
-  todayReward: DayReward;
-  nextRewards: [DayReward, DayReward, DayReward];
-  // i18n labels (pre-translated by caller; hardcoded Chinese as fallback)
+  todayReward?: DayReward | undefined;
+  nextRewards: [DayReward | undefined, DayReward | undefined, DayReward | undefined];
+  // Optional caller-provided labels; locale translations are used by default.
   labelMonthCumulativeDays?: string; // e.g. "3月累計天數"
   labelMissedDays?: string;          // e.g. "漏簽天數"
   labelDays?: [string, string, string, string, string]; // [昨天,今天,明天,後天,大後天]
@@ -108,6 +110,7 @@ function roundedRect(
 export async function buildHSRDailyCard(
   payload: HSRDailyCardPayload,
 ): Promise<Buffer> {
+  const tr = createTranslator(payload.locale);
   const W = 900;
   const H = 360;
   const canvas = createCanvas(W, H);
@@ -117,7 +120,6 @@ export async function buildHSRDailyCard(
 
   // ── BACKGROUND ──
   const bgPaths = [
-    path.join(__dirname, "../../assets/daily-bg.jpg"),
     path.join(process.cwd(), "src/assets/daily-bg.jpg"),
     path.join(process.cwd(), "dist/assets/daily-bg.jpg"),
   ];
@@ -183,6 +185,13 @@ export async function buildHSRDailyCard(
   ctx.font = `bold 32px ${font}`;
   ctx.fillText(payload.nickname, lx, ly + 13 + 10 + 28);
 
+  // Keep the confirmed status visible even when the reward table is unavailable.
+  if (!payload.todayReward) {
+    ctx.fillStyle = "#86efac";
+    ctx.font = `14px ${font}`;
+    ctx.fillText(payload.labelCheckedIn ?? tr("card_CheckedIn"), lx, ly + 94);
+  }
+
   // Horizontal divider — vertically centered in column
   const dividerY = H / 2;
   ctx.fillStyle = "rgba(255,255,255,0.15)";
@@ -197,7 +206,7 @@ export async function buildHSRDailyCard(
 
   ctx.fillStyle = "rgba(255,255,255,0.28)";
   ctx.font = `12px ${font}`;
-  ctx.fillText(payload.labelMonthCumulativeDays ?? `${payload.month}月累計天數`, lx, statsY + 30 + 16);
+  ctx.fillText(payload.labelMonthCumulativeDays ?? tr("card_MonthCumulativeDays", { month: payload.month }), lx, statsY + 30 + 16);
 
   if (payload.signCntMissed !== undefined) {
     ctx.fillStyle = "rgba(255,255,255,0.85)";
@@ -206,7 +215,7 @@ export async function buildHSRDailyCard(
 
     ctx.fillStyle = "rgba(255,255,255,0.28)";
     ctx.font = `12px ${font}`;
-    ctx.fillText(payload.labelMissedDays ?? "漏簽天數", lx, statsY + 30 + 16 + 34 + 16);
+    ctx.fillText(payload.labelMissedDays ?? tr("card_MissedDays"), lx, statsY + 30 + 16 + 34 + 16);
   }
 
   // ── VERTICAL DIVIDER ──
@@ -214,18 +223,24 @@ export async function buildHSRDailyCard(
   ctx.fillRect(200, 44, 1, H - 88);
 
   // ── RIGHT COLUMN: 5-DAY CARDS ──
-  const now = moment().tz("Asia/Taipei");
-  const dayLabels = payload.labelDays ?? ["昨天", "今天", "明天", "後天", "大後天"] as [string,string,string,string,string];
+  const now = payload.signDate ? moment.tz(payload.signDate, "YYYY-MM-DD", "Asia/Taipei") : moment().tz("Asia/Taipei");
+  const dayLabels = payload.labelDays ?? [
+    tr("card_Yesterday"),
+    tr("card_Today"),
+    tr("card_Tomorrow"),
+    tr("card_DayAfterTomorrow"),
+    tr("card_TwoDaysAfterTomorrow"),
+  ] as [string,string,string,string,string];
   const cardAreaX = 224;
   const cardAreaW = W - cardAreaX - 20;
   const slotW = cardAreaW / 5;
 
   // Build slot data
-  type SlotState = "past-claimed" | "past-missed" | "active" | "future";
+  type SlotState = "past-claimed" | "past-missed" | "active" | "future" | "unknown";
   interface Slot {
     label: string;
     date: string;
-    reward: DayReward;
+    reward: DayReward | undefined;
     state: SlotState;
   }
 
@@ -233,8 +248,8 @@ export async function buildHSRDailyCard(
     {
       label: dayLabels[0],
       date: now.clone().subtract(1, "day").format("M/DD"),
-      reward: payload.yesterdayReward ?? { name: "—", count: 0 },
-      state: payload.yesterdayReward?.claimed ? "past-claimed" : "past-missed",
+      reward: payload.yesterdayReward,
+      state: !payload.yesterdayReward ? "unknown" : payload.yesterdayReward.claimed ? "past-claimed" : "past-missed",
     },
     {
       label: dayLabels[1],
@@ -271,6 +286,7 @@ export async function buildHSRDailyCard(
 
   for (let i = 0; i < 5; i++) {
     const slot = slots[i]!;
+    if (!slot.reward) continue;
     const slotCenterX = Math.floor(cardAreaX + slotW * i + slotW / 2);
     const iconBoxX = slotCenterX - iconBoxSize / 2;
 
@@ -340,33 +356,33 @@ export async function buildHSRDailyCard(
     ctx.fillStyle = rewardColor;
     ctx.font =
       slot.state === "active" ? `600 13px ${font}` : `13px ${font}`;
-    const rewardText = `${slot.reward.name} ×${slot.reward.count}`;
-    const rewardW = ctx.measureText(rewardText).width;
-    ctx.fillText(rewardText, slotCenterX - rewardW / 2, iconBoxY + iconBoxSize + 20);
+    const rewardText = `${slot.reward.name}${slot.reward.count === undefined ? "" : ` ×${slot.reward.count}`}`;
+    const rewardW = Math.min(ctx.measureText(rewardText).width, slotW - 8);
+    ctx.fillText(rewardText, slotCenterX - rewardW / 2, iconBoxY + iconBoxSize + 20, slotW - 8);
 
     // Status text (yesterday and today only)
     if (slot.state === "past-claimed") {
       ctx.fillStyle = "rgba(255,255,255,0.35)";
       ctx.font = `11px ${font}`;
-      const st = payload.labelClaimed ?? "已領取";
+      const st = payload.labelClaimed ?? tr("card_Claimed");
       const stW = ctx.measureText(st).width;
       ctx.fillText(st, slotCenterX - stW / 2, iconBoxY + iconBoxSize + 36);
     } else if (slot.state === "past-missed") {
       ctx.fillStyle = "rgba(255,80,80,0.8)";
       ctx.font = `11px ${font}`;
-      const st = payload.labelMissed ?? "未簽到";
+      const st = payload.labelMissed ?? tr("card_Missed");
       const stW = ctx.measureText(st).width;
       ctx.fillText(st, slotCenterX - stW / 2, iconBoxY + iconBoxSize + 36);
     } else if (slot.state === "active") {
       ctx.fillStyle = "#86efac";
       ctx.font = `11px ${font}`;
-      const st = payload.labelCheckedIn ?? "已簽到";
+      const st = payload.labelCheckedIn ?? tr("card_CheckedIn");
       const stW = ctx.measureText(st).width;
       ctx.fillText(st, slotCenterX - stW / 2, iconBoxY + iconBoxSize + 36);
     }
 
     // Arrow between cards (after each card except last)
-    if (i < 4) {
+    if (i < 4 && slots[i + 1]?.reward) {
       ctx.globalAlpha = 0.45;
       const nextSlotCenterX = Math.floor(cardAreaX + slotW * (i + 1) + slotW / 2);
       const arrowX = Math.floor((slotCenterX + nextSlotCenterX) / 2);

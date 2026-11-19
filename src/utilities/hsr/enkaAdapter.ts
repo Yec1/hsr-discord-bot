@@ -43,15 +43,6 @@ const RESOURCE_FIELDS: Record<string, string> = {
 	heal_ratio: "heal_rate",
 	status_prob: "effect_hit"
 };
-const SKILL_TYPE_LABELS: Record<string, string> = {
-	Normal: "普通攻擊",
-	BPSkill: "戰技",
-	Ultra: "終結技",
-	Talent: "天賦",
-	MazeNormal: "普通攻擊",
-	Maze: "秘技"
-};
-
 function normalizedType(type: string): string {
 	return TYPE_ALIASES[type] ?? type;
 }
@@ -85,6 +76,7 @@ function mapRelic(raw: EnkaRelic, resources: StarRailResBundle): ProfileRelic {
 			name: prop.name ?? type,
 			display: formatValue(valueRaw.value, Boolean(prop.percent)),
 			value: String(valueRaw.value),
+			valueIsExact: true,
 			weight: 0,
 			icon: prop.icon ?? "",
 			property_type: PROPERTY_TYPE[type] ?? 0,
@@ -180,6 +172,16 @@ function setProperties(raw: EnkaAvatarDetail, resources: StarRailResBundle): Enk
 	return result;
 }
 
+function lightConeProperties(raw: EnkaAvatarDetail, resources: StarRailResBundle): EnkaFlatProperty[] {
+	const equipment = raw.equipment;
+	if (!equipment) return [];
+	const characterPath = resources.characters[String(raw.avatarId)]?.path;
+	const lightConePath = resources.lightCones[String(equipment.tid)]?.path;
+	if (!characterPath || characterPath !== lightConePath) return [];
+	// Rank properties contain unconditional bonuses; combat triggers stay out of the profile.
+	return resources.lightConeRanks[String(equipment.tid)]?.properties?.[equipment.rank - 1] ?? [];
+}
+
 function buildAttributes(raw: EnkaAvatarDetail, resources: StarRailResBundle): ProfileAttribute[] {
 	const stats: StatBuckets = {
 		base: {}, flat: {}, ratio: {},
@@ -192,6 +194,7 @@ function buildAttributes(raw: EnkaAvatarDetail, resources: StarRailResBundle): P
 	} else if (raw.equipment) {
 		for (const prop of promotionProps(resources.lightConePromotions[String(raw.equipment.tid)], raw.equipment.promotion, raw.equipment.level)) addProperty(stats, prop);
 	}
+	for (const prop of lightConeProperties(raw, resources)) addProperty(stats, prop);
 	for (const relic of raw.relicList ?? []) for (const prop of relic._flat?.props ?? []) addProperty(stats, prop);
 	for (const prop of traceProperties(raw, resources)) addProperty(stats, prop);
 	for (const prop of setProperties(raw, resources)) addProperty(stats, prop);
@@ -225,7 +228,7 @@ function mapSkills(raw: EnkaAvatarDetail, charMeta: any, resources: StarRailResB
 				point_type: pointType(skill),
 				icon: skill.icon,
 				type: skill.type,
-				type_text: skill.type_text || SKILL_TYPE_LABELS[skill.type] || skill.name,
+				type_text: skill.type_text || skill.name || skill.type,
 				level: sourceTree?.level ?? 1,
 				is_activated: Boolean(sourceTree)
 			};

@@ -132,7 +132,7 @@ export default {
 		const time = timeMap[interaction.options.getString("time") || ""] || 1;
 
 		await interaction.deferReply();
-		interaction.editReply({
+		await interaction.editReply({
 			embeds: [
 				new EmbedBuilder()
 					.setTitle(tr("Searching"))

@@ -1,5 +1,8 @@
+import { startSimulatorUpdates } from "../utilities/hsr/simulator/update.js";
+import { startWebLoginSync } from "../utilities/webhookLogin.js";
 import { client, cluster } from "@/index.js";
-import { Events, ActivityType } from "discord.js";
+import { Events } from "discord.js";
+import { startGuildCountTracking } from "../utilities/core/guildCount.js";
 import Logger from "@/utilities/core/logger.js";
 import autoDailySign from "@/utilities/hsr/autoDaily.js";
 import autoRedeem from "@/utilities/hsr/autoRedeem.js";
@@ -10,8 +13,8 @@ import {
 } from "@/utilities/hsr/profile.js";
 import schedule from "node-schedule";
 import { AUTO_REDEEM_CRON } from "@/utilities/core/redeemSchedule.js";
+import { startOfficialWarpBackgroundSync } from "@/utilities/hsr/officialWarp.js";
 
-let presenceInterval: NodeJS.Timeout | null = null;
 let hourlyJob: schedule.Job | null = null;
 let autoRedeemJob: schedule.Job | null = null;
 let dailyJob: schedule.Job | null = null;
@@ -50,36 +53,35 @@ async function runAutoDailySign(): Promise<void> {
 	}
 }
 
-async function updatePresence(): Promise<void> {
-	const guildCount = client.guilds.cache.size;
-	client.user?.setPresence({
-		activities: [
-			{
-				name: `${guildCount} 個伺服器`,
-				type: ActivityType.Watching
-			}
-		],
-		status: "online"
-	});
-}
-
 client.once(Events.ClientReady, async () => {
+	startGuildCountTracking(client, cluster);
 	new Logger("系統").success(`${client.user?.tag || "Bot"} 已經上線！`);
 	if (cluster.id == 0) {
+		startWebLoginSync();
 		runAutoDailySign();
 		runAutoRedeem();
-		autoMimo();
+		void autoMimo();
+		schedule.scheduleJob("* * * * *", () => {
+			void autoMimo();
+		});
 		setupLeaderboardMaintenance();
 		void syncAllBoundAnomalyBadges();
+		startOfficialWarpBackgroundSync();
+		startSimulatorUpdates();
 
 		if (!hourlyJob) {
 			hourlyJob = schedule.scheduleJob("0 * * * *", function () {
 				runAutoDailySign();
-				autoMimo();
 			});
 		}
 
 		if (!autoRedeemJob) {
+			schedule.scheduleJob("* * * * *", () => {
+				void autoRedeem(false).catch(error =>
+					new Logger("自動兌換排程").error(String(error))
+				);
+			});
+
 			autoRedeemJob = schedule.scheduleJob(AUTO_REDEEM_CRON, function () {
 				runAutoRedeem();
 			});
@@ -92,7 +94,4 @@ client.once(Events.ClientReady, async () => {
 			});
 		}
 	}
-
-	if (presenceInterval) clearInterval(presenceInterval);
-	presenceInterval = setInterval(updatePresence, 300_000);
 });

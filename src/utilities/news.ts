@@ -29,7 +29,10 @@ export async function getPostFull(lang: string, postId: string): Promise<any> {
 	}).then(response => response.data.data);
 }
 
-export async function parsePostContent(content: string): Promise<string> {
+export async function parsePostContent(
+	content: string,
+	videoLabel = "Video"
+): Promise<string> {
 	content = content
 		.replace(/<br\s*\/?>/g, "\n")
 		.replace(/<\p[^>]*>/g, "\n")
@@ -55,7 +58,7 @@ export async function parsePostContent(content: string): Promise<string> {
 		)
 		.replace(
 			/<iframe[^>]*src="([^"]*)"[^>]*><\/iframe>/gi,
-			(_match: string, url: string) => `### ${emoji.link}[影片](${url})`
+			(_match: string, url: string) => `### ${emoji.link}[${videoLabel}](${url})`
 		)
 		.replace(/\s*class="[^"]*"/g, "");
 

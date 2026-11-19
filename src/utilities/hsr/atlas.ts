@@ -12,7 +12,10 @@ import {
 	getCharacterSimplyData,
 	getLightconeNameById
 } from "@/utilities/hsr/selectmenu.js";
-import { loadRelicSetData } from "@/utilities/hsr/jsonManager.js";
+import {
+	loadCharacterNamesData,
+	loadRelicSetData
+} from "@/utilities/hsr/jsonManager.js";
 import { getSharedImage as getCachedImage } from "@/utilities/hsr/imageCache.js";
 import { Converter } from "opencc-js";
 
@@ -2807,19 +2810,18 @@ export async function getCharacterAutocompleteOptions(
 	locale: string = "en"
 ) {
 	try {
-		const characterList = await getCharacterList();
+		const characterList = await loadCharacterNamesData(locale);
 		const choices = [];
 
 		for (const [id, character] of Object.entries(characterList)) {
 			const char = character as any;
 
-			let name: string;
-			name = locale === "en" ? char.en : s2t(char.cn) || id;
+			let name: string = char.name || id;
 			if (name === "{NICKNAME}")
 				name = `${tr("MainCharacter")} (${tr(
 					`element_${char.damageType?.toLowerCase()}`
 				)}•${tr(
-					`path_${baseTypeToPathMap[char.baseType?.toLowerCase() as keyof typeof baseTypeToPathMap]}`
+					`path_${baseTypeToPathMap[(char.path || char.baseType)?.toLowerCase() as keyof typeof baseTypeToPathMap]}`
 				)})`;
 
 			if (

@@ -1,3 +1,4 @@
+import { bindCookieToUser } from "../utilities/webhookLogin.js";
 ﻿import { client, database } from "@/index.js";
 import {
 	Events,
@@ -11,18 +12,18 @@ import { HonkaiStarRail } from "@yeci226/hoyoapi";
 import { randomUUID } from "node:crypto";
 import { ButtonBuilder, ButtonStyle } from "discord.js";
 import {
-	getUserLang,
+	getResolvedUserLocale,
 	requestPlayerDataEnka,
-	getUserGameInfo
+	getUserGameInfo,
+	updateAccountInfo
 } from "@/utilities/index.js";
 import {
-	getLegacyAccounts,
-	replaceCharacterBinding,
-	storeAccountBinding
+	getLegacyAccounts
 } from "@/utilities/accountStore.js";
-import { createTranslator, toI18nLang } from "@/utilities/core/i18n.js";
+import { createTranslator } from "@/utilities/core/i18n.js";
 import type { TranslationFunction } from "@/types/index.js";
 import { loadConfig } from "@/utilities/core/config.js";
+import { clearRedeemCookieState } from "@/utilities/core/redeemCookieState.js";
 const config = loadConfig();
 
 
@@ -48,9 +49,7 @@ client.on(Events.InteractionCreate, async interaction => {
 	if (!interaction.isModalSubmit()) return;
 
 	const tr = createTranslator(
-		(await getUserLang(interaction.user.id)) ||
-			toI18nLang(interaction.locale) ||
-			"en"
+		await getResolvedUserLocale(interaction.user.id, interaction.locale)
 	);
 
 	const { customId, fields } = interaction;
@@ -73,34 +72,20 @@ async function handleNewCookieSet(
 	const ltuidV2 = fields.getTextInputValue("ltuid_v2").trim();
 	const cookieTokenV2 = fields.getTextInputValue("cookie_token_v2").trim();
 	const accountMidV2 = fields.getTextInputValue("account_mid_v2").trim();
-	const cookie = `ltoken_v2=${ltokenV2}; ltuid_v2=${ltuidV2}; cookie_token_v2=${cookieTokenV2}; account_mid_v2=${accountMidV2}; account_id_v2=${accountMidV2}; ltmid_v2=${accountMidV2}`;
-	const accounts = await getLegacyAccounts(database, interaction.user.id);
-
-	if (!config.DEVIDS.includes(interaction.user.id) && accounts.length >= 5) {
-		await interaction.editReply({
-			embeds: [
-				new EmbedBuilder()
-					.setThumbnail(
-						"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
-					)
-					.setTitle(`${tr("account_LimitExceeded")} `)
-			]
-		});
-		return;
-	}
+	const cookie = `ltoken_v2=${ltokenV2}; ltuid_v2=${ltuidV2}; cookie_token_v2=${cookieTokenV2}; account_mid_v2=${accountMidV2}; account_id_v2=${ltuidV2}; ltmid_v2=${accountMidV2}`;
 
 	try {
 		const gameInfo = await withTimeout(
 			getUserGameInfo(cookie),
 			20000,
-			"驗證超時，請稍後再試"
+			tr("error_VerificationTimeout")
 		);
 		const uid = gameInfo.uid;
 
 		// Validate the cookie works for daily check-in (not just game record lookup)
 		try {
 			const hsr = new HonkaiStarRail({ cookie, uid: parseInt(uid) });
-			await withTimeout(hsr.daily.info(), 20000, "驗證超時，請稍後再試");
+			await withTimeout(hsr.daily.info(), 20000, tr("error_VerificationTimeout"));
 		} catch (dailyError: any) {
 			await interaction.editReply({
 				embeds: [
@@ -121,27 +106,7 @@ async function handleNewCookieSet(
 			return;
 		}
 
-		if (accounts.some(acc => acc.uid === uid)) {
-			await interaction.editReply({
-				embeds: [
-					new EmbedBuilder()
-						.setColor("#E76161")
-						.setThumbnail(
-							"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
-						)
-						.setTitle(
-							`${tr("account_AlreadySet", { z: `${uid}` })}`
-						)
-				]
-			});
-			return;
-		}
-
-		await storeAccountBinding(database, interaction.user.id, {
-			uid: gameInfo.uid,
-			nickname: gameInfo.nickname,
-			cookie
-		});
+		await bindCookieToUser(interaction.user.id, cookie);
 
 		await interaction.editReply({
 			embeds: [
@@ -195,7 +160,7 @@ async function handleCookieSet(
 	const ltuidV2 = fields.getTextInputValue("ltuid_v2").trim();
 	const cookieTokenV2 = fields.getTextInputValue("cookie_token_v2").trim();
 	const accountMidV2 = fields.getTextInputValue("account_mid_v2").trim();
-	const cookie = `ltoken_v2=${ltokenV2}; ltuid_v2=${ltuidV2}; cookie_token_v2=${cookieTokenV2}; account_mid_v2=${accountMidV2}; account_id_v2=${accountMidV2}; ltmid_v2=${accountMidV2}`;
+	const cookie = `ltoken_v2=${ltokenV2}; ltuid_v2=${ltuidV2}; cookie_token_v2=${cookieTokenV2}; account_mid_v2=${accountMidV2}; account_id_v2=${ltuidV2}; ltmid_v2=${accountMidV2}`;
 	const account = await getLegacyAccounts(database, interaction.user.id);
 
 	const index = parseInt(accountIndex);
@@ -214,9 +179,9 @@ async function handleCookieSet(
 
 	try {
 		const gameInfo = await withTimeout(
-			getUserGameInfo(cookie),
+			getUserGameInfo(cookie, 6, String(targetAccount.uid)),
 			20000,
-			"驗證超時，請稍後再試"
+			tr("error_VerificationTimeout")
 		);
 
 		// Validate the cookie works for daily check-in
@@ -225,7 +190,7 @@ async function handleCookieSet(
 				cookie,
 				uid: parseInt(gameInfo.uid)
 			});
-			await withTimeout(hsr.daily.info(), 20000, "驗證超時，請稍後再試");
+			await withTimeout(hsr.daily.info(), 20000, tr("error_VerificationTimeout"));
 		} catch (dailyError: any) {
 			await interaction.editReply({
 				embeds: [
@@ -251,11 +216,18 @@ async function handleCookieSet(
 		// 清除過期標記
 		await database.delete(`${targetAccount.uid}.cookieExpired`);
 
-		await replaceCharacterBinding(database, interaction.user.id, targetAccount.uid, {
+		await updateAccountInfo(interaction.user.id, {
 			uid: gameInfo.uid,
 			nickname: gameInfo.nickname,
+			region: gameInfo.region,
 			cookie
 		});
+
+		// 新 Cookie 已驗證並保存，清除舊的兌換 Cookie 失效狀態
+		await clearRedeemCookieState(database, targetAccount.uid);
+		if (String(gameInfo.uid) !== String(targetAccount.uid)) {
+			await clearRedeemCookieState(database, String(gameInfo.uid));
+		}
 
 		await interaction.editReply({
 			embeds: [

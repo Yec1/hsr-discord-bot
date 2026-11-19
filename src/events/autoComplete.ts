@@ -1,12 +1,14 @@
+import { simulatorAutocomplete } from "../utilities/hsr/simulator/discord.js";
 import { client, database } from "@/index.js";
 import { Events } from "discord.js";
 import {
 	filterVersionChoices,
-	getLastVersionChoices
+	getLastVersionChoices,
+	getResolvedUserLocale
 } from "@/utilities/index.js";
 import { getLegacyAccounts } from "@/utilities/accountStore.js";
 import { getCharacterAutocompleteOptions } from "@/utilities/hsr/atlas.js";
-import { createTranslator, toI18nLang } from "@/utilities/core/i18n.js";
+import { createTranslator } from "@/utilities/core/i18n.js";
 import { drainPendingLogins } from "@/utilities/webhookLogin.js";
 
 client.on(Events.InteractionCreate, async (interaction: any) => {
@@ -14,7 +16,15 @@ client.on(Events.InteractionCreate, async (interaction: any) => {
 
 	const focusedOption = interaction.options.getFocused(true);
 	const { name: optionName, value: userInput } = focusedOption;
+	const locale = await getResolvedUserLocale(
+		interaction.user.id,
+		interaction.locale
+	);
 
+	if (interaction.commandName === "warp" && optionName === "banner") {
+		await simulatorAutocomplete(interaction, locale);
+		return;
+	}
 	if (optionName === "account") {
 		// Drain any pending web-logins so newly bound accounts appear immediately.
 		try {
@@ -42,10 +52,9 @@ client.on(Events.InteractionCreate, async (interaction: any) => {
 			: getLastVersionChoices(25);
 
 		const choices = filteredChoices.map(choice => ({
-			name:
-				interaction.locale === "zh-TW"
-					? `${choice.value} - ${choice.localName}`
-					: `${choice.value} - ${choice.name}`,
+			name: locale === "en"
+				? `${choice.value} - ${choice.name}`
+				: `${choice.value} - ${choice.localName}`,
 			value: choice.value
 		}));
 
@@ -54,15 +63,9 @@ client.on(Events.InteractionCreate, async (interaction: any) => {
 	}
 
 	if (optionName === "character") {
-		const tr = createTranslator(toI18nLang(interaction.locale));
+		const tr = createTranslator(locale);
 
 		try {
-			const locale =
-				interaction.locale === "zh-TW"
-					? "tw"
-					: interaction.locale === "zh-CN"
-						? "cn"
-						: "en";
 			const choices = await getCharacterAutocompleteOptions(
 				userInput,
 				tr,

@@ -1,7 +1,10 @@
+import { trackCommand } from "../telemetry.js";
 import { client, commands } from "@/index.js";
 import { Events, Message } from "discord.js";
 import type { MessageCommandType } from "@/types/index.js";
 import { loadConfig } from "@/utilities/core/config.js";
+import { createTranslator } from "@/utilities/core/i18n.js";
+import { getResolvedUserLocale } from "@/utilities/index.js";
 const config = loadConfig();
 
 client.on(Events.MessageCreate, async (message: Message) => {
@@ -26,6 +29,12 @@ client.on(Events.MessageCreate, async (message: Message) => {
 		);
 
 	if (command) {
-		await (command as any).execute(message, args);
+		const locale = await getResolvedUserLocale(message.author.id);
+		await trackCommand(message, async () => (command as any).execute(
+			message,
+			args,
+			createTranslator(locale),
+			locale
+		), command.name);
 	}
 });

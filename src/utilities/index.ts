@@ -1,3 +1,4 @@
+import { getAccountGameRole } from "./gameRoles.js";
 import {
 	EmbedBuilder,
 	Interaction,
@@ -17,6 +18,10 @@ import {
 } from "@yeci226/hoyoapi";
 import { database } from "@/index.js";
 import { loadConfig } from "@/utilities/core/config.js";
+import {
+	applyCookieRefreshState,
+	type CookieRefreshScope
+} from "@/utilities/core/redeemCookieState.js";
 import { withProxy } from "@/utilities/core/proxy.js";
 import {
 	getLegacyAccounts,
@@ -27,6 +32,10 @@ import {
 import { getAllFilesFromFs } from "@/utilities/files.js";
 import { parsePostContent as parseNewsPostContent } from "@/utilities/news.js";
 import { replyOrfollowUp } from "@/utilities/discordReply.js";
+import {
+	resolveBotLocale,
+	type BotLocale
+} from "@/utilities/core/i18n.js";
 const config = loadConfig();
 
 interface VersionChoice {
@@ -55,6 +64,7 @@ interface GameInfo {
 	uid: string;
 	nickname: string;
 	level: number;
+	region: string;
 }
 
 const versionChoices: VersionChoice[] = [
@@ -210,21 +220,17 @@ export async function setupDefaultLang(
 	userId: string,
 	userSystemLang: string
 ): Promise<void> {
-	const langMap: Record<string, string> = {
-		"zh-TW": "tw",
-		"zh-CN": "cn",
-		ja: "jp",
-		ko: "kr",
-		"en-US": "en",
-		"en-GB": "en"
-	};
+	await database.set(
+		`${userId}.locale`,
+		resolveBotLocale(undefined, userSystemLang)
+	);
+}
 
-	const langCode =
-		langMap[userSystemLang] ||
-		(userSystemLang.startsWith("zh") ? "tw" : "en");
-
-	if (languageMapping[langCode])
-		await database.set(`${userId}.locale`, langCode);
+export async function getResolvedUserLocale(
+	userId: string,
+	discordLocale?: string
+): Promise<BotLocale> {
+	return resolveBotLocale(await getUserLang(userId), discordLocale);
 }
 
 export async function failedReply(
@@ -285,7 +291,13 @@ function resolveHsrLang(
 	prefLang: string | null,
 	interaction: Interaction | undefined
 ): LanguageEnum {
-	switch (prefLang) {
+	const locale = resolveBotLocale(
+		prefLang,
+		interaction && "locale" in interaction
+			? (interaction as any).locale
+			: undefined
+	);
+	switch (locale) {
 		case "tw":
 			return LanguageEnum.TRADIIONAL_CHINESE;
 		case "cn":
@@ -294,11 +306,6 @@ function resolveHsrLang(
 			return LanguageEnum.ENGLISH;
 	}
 
-	if (interaction && "locale" in interaction) {
-		const locale = (interaction as any).locale;
-		if (locale === "zh-TW") return LanguageEnum.TRADIIONAL_CHINESE;
-		if (locale === "zh-CN") return LanguageEnum.SIMPLIFIED_CHINESE;
-	}
 	return LanguageEnum.ENGLISH;
 }
 
@@ -315,25 +322,26 @@ function isCookieAuthError(error: any): boolean {
 	);
 }
 
-function reportHsrError(
+async function reportHsrError(
 	context: UserHsrContext,
 	error: any,
 	cookie: string | null,
 	uid: string | null,
 	lang: LanguageEnum
-): void {
+): Promise<void> {
 	if (context.suppressErrorReply) return;
 	const isHoyoAPIError = error instanceof HoyoAPIError;
 	const errorCode = isHoyoAPIError
 		? error.code
 		: (error?.code ?? error?.retcode ?? error?.message ?? error);
-	checkAccount(
+	await checkAccount(
 		context.interaction,
 		context.tr,
 		context.userId,
 		isHoyoAPIError && error.code === 10035
 			? { ErrorCode: error.code }
 			: {
+					AuthExpired: isCookieAuthError(error),
 					hasCookie: Boolean(cookie),
 					Lang: lang,
 					hasUid: uid != null,
@@ -358,7 +366,7 @@ export async function getUserHSRData(
 
 	if (!cookie || !uid) {
 		if (!options?.suppressErrorReply) {
-			checkAccount(interaction, tr, userId, {
+			await checkAccount(interaction, tr, userId, {
 				hasCookie: Boolean(cookie),
 				Lang: lang,
 				hasUid: Boolean(uid)
@@ -422,39 +430,58 @@ export async function withUserHSRRequest<T>(
 			}
 		}
 
-		reportHsrError(context, error, cookie, uid, lang);
+		await reportHsrError(context, error, cookie, uid, lang);
 		return null;
 	}
 }
 
 interface AccountStats {
-	ErrorCode?: number;
+	ErrorCode?: number | string;
+	AuthExpired?: boolean;
 	hasCookie?: boolean;
 	Lang?: LanguageEnum;
 	hasUid?: boolean;
 }
 
-export function checkAccount(
+export async function checkAccount(
 	interaction: Interaction,
 	tr: (key: string, params?: any) => string,
 	userId: string,
 	data: AccountStats
-): void {
+): Promise<void> {
 	if (data.ErrorCode == 10035) {
-		replyOrfollowUp(interaction, {
+		await replyOrfollowUp(interaction, {
 			embeds: [
 				new EmbedBuilder()
 					.setColor("#FFE9D0")
-					.setTitle("請先通過 Geetest 來繼續使用指令！")
+					.setTitle(tr("geetest_Title"))
 					.setURL(
 						`${(config as any).VERIFY_PUBLIC_URL || "https://verify.yeci.lol/hsr"}/verify?session=${Math.random().toString(36).substring(2, 12)}&userid=${userId}`
 					)
 			],
 			flags: MessageFlags.Ephemeral
 		});
+	} else if (data.AuthExpired) {
+		await replyOrfollowUp(interaction, {
+			embeds: [
+				new EmbedBuilder()
+					.setColor("#E76161")
+					.setThumbnail(
+						"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
+					)
+					.setTitle(tr("AccountLoginExpired"))
+					.setDescription(
+						tr("AccountLoginExpiredDesc", {
+							hasCookie: tr(data.hasCookie ? "isSet" : "isNotSet"),
+							hasUid: tr(data.hasUid ? "isSet" : "isNotSet")
+						})
+					)
+			],
+			flags: MessageFlags.Ephemeral
+		});
 	} else if (interaction.user?.id == userId) {
 		const accountStats = data;
-		replyOrfollowUp(interaction, {
+		await replyOrfollowUp(interaction, {
 			embeds: [
 				new EmbedBuilder()
 					.setColor("#E76161")
@@ -469,18 +496,15 @@ export function checkAccount(
 							),
 							hasUid: tr(
 								accountStats.hasUid ? "isSet" : "isNotSet"
-							)
-						}) +
-							"\n\n" +
-							"`" +
-							accountStats.ErrorCode +
-							"`"
+							),
+							errorCode: `${accountStats.ErrorCode ?? "—"}`
+						})
 					)
 			],
 			flags: MessageFlags.Ephemeral
 		});
 	} else {
-		replyOrfollowUp(interaction, {
+		await replyOrfollowUp(interaction, {
 			embeds: [
 				new EmbedBuilder()
 					.setColor("#E76161")
@@ -497,7 +521,8 @@ export function checkAccount(
 export async function updateCookie(
 	userId: string,
 	accountIndex: number,
-	cookieObj: string
+	cookieObj: string,
+	scope: CookieRefreshScope = "general"
 ): Promise<CookieUpdateResponse | void> {
 	// 檢查 cookieObj 是否為有效的字符串
 	if (!cookieObj || typeof cookieObj !== "string") {
@@ -594,14 +619,16 @@ export async function updateCookie(
 			database,
 			userId,
 			accountIndex,
-			finalCookie.join("; ")
+			finalCookie.join("; "),
+			{ restoreValidity: scope === "general" }
 		);
 	} else {
 		await updateAccountCookieAtIndex(
 			database,
 			userId,
 			accountIndex,
-			updatedCookie.join("; ")
+			updatedCookie.join("; "),
+			{ restoreValidity: scope === "general" }
 		);
 	}
 }
@@ -627,10 +654,11 @@ export async function updateAccountInfo(
 	{
 		uid,
 		cookie,
-		nickname
-	}: { uid: string; cookie: string; nickname?: string }
+		nickname,
+		region
+	}: { uid: string; cookie: string; nickname?: string; region?: string }
 ): Promise<void> {
-	await storeAccountBinding(database, userId, { uid, cookie, nickname: nickname ?? null });
+	await storeAccountBinding(database, userId, { uid, cookie, nickname: nickname ?? null, ...(region !== undefined ? { region } : {}) });
 }
 
 export async function updateTokensBySToken(
@@ -638,7 +666,8 @@ export async function updateTokensBySToken(
 	accountIndex: number,
 	cookieMap: Record<string, string>,
 	originalCookieArray: string[],
-	uid?: string
+	uid?: string,
+	scope: CookieRefreshScope = "general"
 ): Promise<{ success: boolean; message: string; newCookie?: string }> {
 	const stoken = cookieMap.stoken;
 	const cookieUid = cookieMap.ltuid_v2 || cookieMap.account_id_v2;
@@ -733,14 +762,11 @@ export async function updateTokensBySToken(
 		database,
 		userId,
 		accountIndex,
-		finalCookie
+		finalCookie,
+		{ restoreValidity: scope === "general" }
 	);
-	if (account) {
-		if (uid) {
-			await database.delete(`${uid}.cookieExpired`);
-			await database.delete(`${uid}.needsCookieUpdate`);
-			await database.delete(`${uid}.lastCookieRefreshAttempt`);
-		}
+	if (account && uid) {
+		await applyCookieRefreshState(database, uid, scope, true);
 	}
 
 	return {
@@ -847,7 +873,8 @@ export async function getTokensFromSToken(
 export async function autoRefreshCookie(
 	userId: string,
 	accountIndex: number,
-	cookie: string
+	cookie: string,
+	scope: CookieRefreshScope = "general"
 ): Promise<{ success: boolean; message: string; newCookie?: string }> {
 	const parseCookieMap = (cookieStr: string): Record<string, string> => {
 		return Object.fromEntries(
@@ -928,63 +955,84 @@ export async function autoRefreshCookie(
 		});
 
 		const verifyResult = (await verifyLTokenResponse.json()) as any;
-		if (verifyResult?.code === 200 || verifyResult?.retcode === 0) {
-			// ltoken_v2 is valid. If stoken is available, also refresh
-			// cookie_token_v2 proactively — ltoken and cookie_token are separate
-			// tokens with independent expiry, so a valid ltoken does NOT guarantee
-			// that cookie_token_v2 (required for code redemption) is still valid.
-			if (cookieMap.stoken && (cookieMap.ltmid_v2 || cookieMap.mid)) {
-				const originalCookieArray = cookie.split("; ").filter(Boolean);
-				const stokenResult = await updateTokensBySToken(
-					userId,
-					accountIndex,
-					cookieMap,
-					originalCookieArray,
-					uid
-				);
-				if (stokenResult.success) {
-					return { success: true, message: "Cookie 驗證成功並刷新 cookie_token_v2 (verifyLToken+stoken)" };
+			const ltokenValid =
+				verifyResult?.code === 200 || verifyResult?.retcode === 0;
+
+			if (ltokenValid) {
+				// ltoken_v2 有效不代表 cookie_token_v2 有效。
+				// redeem scope 必須另外確認/刷新 cookie_token_v2。
+				if (cookieMap.stoken && (cookieMap.ltmid_v2 || cookieMap.mid)) {
+					const originalCookieArray = cookie.split("; ").filter(Boolean);
+					const stokenResult = await updateTokensBySToken(
+						userId,
+						accountIndex,
+						cookieMap,
+						originalCookieArray,
+						uid,
+						scope
+					);
+
+					if (stokenResult.success) {
+						return {
+							success: true,
+							message:
+								"Cookie 驗證成功並刷新 cookie_token_v2 (verifyLToken+stoken)"
+						};
+					}
+
+					console.warn(
+						`[autoRefreshCookie] [user=${userId}] verifyLToken 成功但 stoken 刷新 cookie_token_v2 失敗: ${stokenResult.message}`
+					);
 				}
-				// stoken refresh failed — not fatal, ltoken is still valid
+
+				// 一般 API 只需要確認登入狀態時，可以接受 ltoken 驗證成功。
+				if (scope !== "redeem") {
+					if (uid) {
+						await applyCookieRefreshState(database, uid, scope, true);
+					}
+					return {
+						success: true,
+						message: "Cookie 驗證成功 (verifyLToken)"
+					};
+				}
+
+				// redeem scope 不能在這裡直接成功。
+				// 繼續往下使用 verifyCookieToken 驗證真正負責兌換的 token。
 				console.warn(
-					`[autoRefreshCookie] [user=${userId}] verifyLToken 成功但 stoken 刷新 cookie_token_v2 失敗: ${stokenResult.message}`
+					`[autoRefreshCookie] [user=${userId}] ltoken_v2 有效，但 redeem scope 仍需驗證 cookie_token_v2`
 				);
-			}
-			if (uid) {
-				await database.delete(`${uid}.cookieExpired`);
-				await database.delete(`${uid}.needsCookieUpdate`);
-				await database.delete(`${uid}.lastCookieRefreshAttempt`);
-			}
-			return { success: true, message: "Cookie 驗證成功 (verifyLToken)" };
-		}
+			} else {
+				console.warn(
+					`[autoRefreshCookie] [user=${userId}] verifyLToken 失敗: code=${verifyResult?.retcode ?? verifyResult?.code}, msg=${verifyResult?.message}`
+				);
 
-		console.warn(
-			`[autoRefreshCookie] [user=${userId}] verifyLToken 失敗: code=${verifyResult?.retcode ?? verifyResult?.code}, msg=${verifyResult?.message}`
-		);
+				// ltoken 已失效時，如果有 stoken，先嘗試刷新整組 Token。
+				if (cookieMap.stoken && (cookieMap.ltmid_v2 || cookieMap.mid)) {
+					const originalCookieArray = cookie.split("; ").filter(Boolean);
+					const stokenResult = await updateTokensBySToken(
+						userId,
+						accountIndex,
+						cookieMap,
+						originalCookieArray,
+						uid,
+						scope
+					);
 
-		// 如果驗證失敗，且有 stoken_v2，則嘗試透過 stoken_v2 強制更新 Token
-		if (cookieMap.stoken && (cookieMap.ltmid_v2 || cookieMap.mid)) {
-			const originalCookieArray = cookie.split("; ").filter(Boolean);
-			const stokenResult = await updateTokensBySToken(
-				userId,
-				accountIndex,
-				cookieMap,
-				originalCookieArray,
-				uid
-			);
-			if (stokenResult.success) {
-				return stokenResult;
+					if (stokenResult.success) {
+						return stokenResult;
+					}
+
+					console.warn(
+						`[autoRefreshCookie] [user=${userId}] stoken_v2 刷新失敗: ${stokenResult.message}`
+					);
+				} else {
+					console.warn(
+						`[autoRefreshCookie] [user=${userId}] 無 stoken 可刷新，cookie fields: ${Object.keys(cookieMap).join(", ")}`
+					);
+				}
 			}
-			console.warn(
-				`[autoRefreshCookie] [user=${userId}] stoken_v2 刷新失敗: ${stokenResult.message}`
-			);
-		} else {
-			console.warn(
-				`[autoRefreshCookie] [user=${userId}] 無 stoken 可刷新，cookie fields: ${Object.keys(cookieMap).join(", ")}`
-			);
-		}
 
-		// 以下為相容方案：如果沒有 stoken，或發生某些意外，仍然嘗試驗證與刷新
+			// 以下為相容方案：如果沒有 stoken，或發生某些意外，仍然嘗試驗證與刷新
 		const verifyUrl =
 			"https://passport-api-sg.hoyoverse.com/account/ma-passport/token/verifyCookieToken";
 
@@ -1011,19 +1059,21 @@ export async function autoRefreshCookie(
 		const result = (await response.json()) as any;
 		if (result?.code === 200 || result?.retcode === 0) {
 			if (uid) {
-				await database.delete(`${uid}.cookieExpired`);
-				await database.delete(`${uid}.needsCookieUpdate`);
-				await database.delete(`${uid}.lastCookieRefreshAttempt`);
+				await applyCookieRefreshState(database, uid, scope, true);
 			}
 			return { success: true, message: "Cookie 驗證成功" };
 		}
 
-		const refreshResult = await updateCookie(userId, accountIndex, cookie);
+		const refreshResult = await updateCookie(
+			userId,
+			accountIndex,
+			cookie,
+			scope
+		);
+
 		if (!(refreshResult as any)?.error) {
 			if (uid) {
-				await database.delete(`${uid}.cookieExpired`);
-				await database.delete(`${uid}.needsCookieUpdate`);
-				await database.delete(`${uid}.lastCookieRefreshAttempt`);
+				await applyCookieRefreshState(database, uid, scope, true);
 			}
 			const refreshedAccount = await getLegacyAccountAtIndex(
 				database,
@@ -1039,7 +1089,7 @@ export async function autoRefreshCookie(
 		}
 
 		if (uid) {
-			await database.set(`${uid}.needsCookieUpdate`, true);
+			await applyCookieRefreshState(database, uid, scope, false);
 		}
 
 		return {
@@ -1054,7 +1104,7 @@ export async function autoRefreshCookie(
 		);
 		const uid = account?.uid;
 		if (uid) {
-			await database.set(`${uid}.needsCookieUpdate`, true);
+			await applyCookieRefreshState(database, uid, scope, false);
 		}
 
 		return {
@@ -1073,69 +1123,8 @@ export function getRandomColor(): string {
 	return color;
 }
 
-export async function getUserGameInfo(
-	cookie: string,
-	gameId: number = 6 // 6 = Honkai: Star Rail
-): Promise<GameInfo> {
-	try {
-		// hoyolab-ts requires legacy ltuid/ltoken keys.
-		// Web-login provides v2 keys (ltuid_v2, ltoken_v2); map them as aliases.
-		let normalizedCookie = cookie;
-		const cookieMap: Record<string, string> = {};
-		for (const part of cookie.split(/;\s*/)) {
-			const eq = part.indexOf("=");
-			if (eq === -1) continue;
-			cookieMap[part.slice(0, eq).trim()] = part.slice(eq + 1).trim();
-		}
-		const extras: string[] = [];
-		if (
-			!cookieMap["ltuid"] &&
-			(cookieMap["ltuid_v2"] || cookieMap["account_id_v2"])
-		)
-			extras.push(
-				`ltuid=${cookieMap["ltuid_v2"] ?? cookieMap["account_id_v2"]}`
-			);
-		if (!cookieMap["ltoken"] && cookieMap["ltoken_v2"])
-			extras.push(`ltoken=${cookieMap["ltoken_v2"]}`);
-		if (!cookieMap["ltmid_v2"] && cookieMap["account_mid_v2"])
-			extras.push(`ltmid_v2=${cookieMap["account_mid_v2"]}`);
-		if (extras.length) normalizedCookie = cookie + "; " + extras.join("; ");
-
-		const hoyolab = new Hoyolab({ cookie: normalizedCookie });
-
-		const recordList = await hoyolab.gameRecordCard();
-
-		if (!Array.isArray(recordList) || recordList.length === 0) {
-			throw new Error("gameRecordCard 回傳空資料");
-		}
-
-		// 優先用 game_id 過濾，fallback 用 game_biz
-		let matched = recordList.find((item: any) => item.game_id === gameId);
-
-		if (!matched) {
-			// fallback: 嘗試用 game_biz 過濾
-			matched = recordList.find(
-				(item: any) =>
-					item.game_biz === "hkrpg_global" ||
-					item.game_biz === "hkrpg_cn"
-			);
-		}
-
-		if (!matched) {
-			throw new Error(
-				`找不到 game_id=${gameId} 的遊戲紀錄 (共 ${recordList.length} 筆)`
-			);
-		}
-
-		return {
-			uid: matched.game_role_id,
-			nickname: matched.nickname,
-			level: matched.level
-		};
-	} catch (error: any) {
-		console.error(`[getUserGameInfo] 取得遊戲資訊失敗: ${error.message}`);
-		throw error;
-	}
+export async function getUserGameInfo(cookie: string, gameId = 6, uid?: string): Promise<GameInfo> {
+  return getAccountGameRole(cookie, gameId, uid);
 }
 
 export function getFriendlyErrorMessage(
@@ -1158,6 +1147,12 @@ export function getFriendlyErrorMessage(
 
 	// 模糊匹配映射表
 	const errorPatterns = [
+		{ pattern: "player_not_found", key: "error_NotFound" },
+		{ pattern: "profile_private", key: "error_ProfilePrivate" },
+		{ pattern: "rate_limited", key: "error_RateLimit" },
+		{ pattern: "upstream_unavailable", key: "error_UpstreamUnavailable" },
+		{ pattern: "invalid_response", key: "error_InvalidResponse" },
+		{ pattern: "invalid_uid", key: "error_InvalidUID" },
 		{ pattern: "timeout", key: "error_RequestTimeout" },
 		{ pattern: "network error", key: "error_NetworkError" },
 		{ pattern: "server error", key: "error_ServerError" },

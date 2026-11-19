@@ -1,0 +1,73 @@
+{
+	"source": "https://www.hoyolab.com/article/44077802",
+	"image": "https://upload-os-bbs.hoyolab.com/upload/2026/03/06/447073789/837ccced47e4157b9c57cb37c501a59f_8567318784610197615.jpg",
+	"captureDate": "2026-03-06",
+	"sourceSize": [3840, 2160],
+	"measurementSize": [1920, 1080],
+	"notes": "Visible outer card corners measured from the game screenshot, independent of renderer constants. Blue bottom borders are 6 px thick. Partly offscreen corners are deliberately omitted.",
+	"cards": [
+		{ "slot": 0, "topRight": [456, 199], "bottomRight": [512, 441] },
+		{
+			"slot": 1,
+			"topLeft": [475, 167],
+			"topRight": [943, 59],
+			"bottomLeft": [531, 410],
+			"bottomRight": [999, 302]
+		},
+		{
+			"slot": 2,
+			"topLeft": [970, 79],
+			"bottomLeft": [1027, 323],
+			"bottomRight": [1492, 216]
+		},
+		{ "slot": 3, "topRight": [384, 536], "bottomRight": [440, 779] },
+		{
+			"slot": 4,
+			"topLeft": [421, 525],
+			"topRight": [887, 418],
+			"bottomLeft": [476, 770],
+			"bottomRight": [943, 663]
+		},
+		{
+			"slot": 5,
+			"topLeft": [921, 410],
+			"topRight": [1390, 303],
+			"bottomLeft": [977, 654],
+			"bottomRight": [1445, 547]
+		},
+		{
+			"slot": 6,
+			"topLeft": [1430, 293],
+			"topRight": [1895, 186],
+			"bottomLeft": [1485, 537]
+		},
+		{
+			"slot": 7,
+			"topLeft": [344, 851],
+			"topRight": [811, 744],
+			"bottomRight": [867, 987]
+		},
+		{
+			"slot": 8,
+			"topLeft": [839, 759],
+			"topRight": [1305, 652],
+			"bottomLeft": [894, 1003],
+			"bottomRight": [1363, 895]
+		},
+		{
+			"slot": 9,
+			"topLeft": [1329, 626],
+			"topRight": [1795, 516],
+			"bottomLeft": [1384, 868],
+			"bottomRight": [1852, 760]
+		}
+	],
+	"conversionTiles": {
+		"rectifiedCardSize": [480, 251],
+		"starlightBounds": [22, 138, 94, 94],
+		"eidolonBounds": [130, 138, 94, 94],
+		"starlightArt": [35, 151, 70, 70],
+		"eidolonArt": [135, 142, 85, 85],
+		"captionBaseline": 287
+	}
+}

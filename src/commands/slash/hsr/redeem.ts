@@ -1,3 +1,4 @@
+import { recordedRedeemCodes, recordManualRedeem, classifyRedeem } from "../../../utilities/core/redeemEngine.js";
 import {
 	ChatInputCommandInteraction,
 	SlashCommandBuilder,
@@ -14,16 +15,24 @@ import {
 } from "@/utilities/index.js";
 import Logger from "@/utilities/core/logger.js";
 import type { TranslationFunction } from "@/types/index.js";
+import type { BotLocale } from "@/utilities/core/i18n.js";
+import { resolveBotLocale, toHoyoLabLocale } from "@/utilities/core/i18n.js";
 import { database } from "@/index.js";
 import {
 	getLegacyAccountAtIndex,
 	getLegacyAccounts
 } from "@/utilities/accountStore.js";
 
+import {
+	buildHSRRedeemCards,
+	type HSRRedeemAccountResult
+} from "@/utilities/canvas/redeemCard.js";
+
 interface RedeemCode {
 	code: string;
 	status?: string;
 	message?: string;
+	rewards?: string;
 }
 
 interface RedeemResult {
@@ -37,6 +46,57 @@ interface ProgressEmbedData {
 	tr: (key: string, params?: any) => string;
 }
 
+
+type RedeemCardStatus =
+	| "success"
+	| "already_claimed"
+	| "invalid"
+	| "failed";
+
+function toRedeemCardStatus(status?: string): RedeemCardStatus {
+	switch (status) {
+		case "success":
+			return "success";
+		case "already":
+		case "already_claimed":
+			return "already_claimed";
+		case "invalid":
+			return "invalid";
+		default:
+			return "failed";
+	}
+}
+
+// Discord allows at most 10 attachments per message.
+const MAX_FILES_PER_MESSAGE = 10;
+
+async function editRedeemResultCard(
+	interaction: ChatInputCommandInteraction,
+	locale: BotLocale,
+	account: HSRRedeemAccountResult
+): Promise<void> {
+	const pages = await buildHSRRedeemCards(account, locale);
+	const files = pages.map((attachment, index) => ({
+		attachment,
+		name: `redeem-hsr-${index + 1}.png`
+	}));
+
+	await interaction.editReply({
+		embeds: [],
+		files: files.slice(0, MAX_FILES_PER_MESSAGE)
+	});
+	for (
+		let start = MAX_FILES_PER_MESSAGE;
+		start < files.length;
+		start += MAX_FILES_PER_MESSAGE
+	) {
+		await interaction.followUp({
+			files: files.slice(start, start + MAX_FILES_PER_MESSAGE),
+			flags: MessageFlags.Ephemeral
+		});
+	}
+}
+
 function getCookieFieldValue(cookie: string, key: string): string {
 	const match = cookie.match(new RegExp(`(?:^|;\\s*)${key}=([^;]*)`));
 	return (match?.[1] || "").trim();
@@ -45,16 +105,15 @@ function getCookieFieldValue(cookie: string, key: string): string {
 function hasValidRedeemToken(cookie: string): boolean {
 	return Boolean(
 		getCookieFieldValue(cookie, "cookie_token_v2") ||
-		getCookieFieldValue(cookie, "cookie_token") ||
-		getCookieFieldValue(cookie, "account_mid_v2") ||
-		getCookieFieldValue(cookie, "ltmid_v2")
+		getCookieFieldValue(cookie, "cookie_token")
 	);
 }
 
 async function redeemCodeDirect(
 	uid: string,
 	cookie: string,
-	code: string
+	code: string,
+	locale: BotLocale
 ): Promise<{ retcode: number; message: string }> {
 	let region = "prod_official_asia";
 	if (uid.startsWith("6")) region = "prod_official_usa";
@@ -67,7 +126,7 @@ async function redeemCodeDirect(
 	const params = new URLSearchParams({
 		uid: String(uid),
 		region,
-		lang: "zh-tw",
+		lang: toHoyoLabLocale(locale),
 		cdkey: code,
 		game_biz: "hkrpg_global",
 		t: String(Date.now())
@@ -275,8 +334,10 @@ export default {
 	 */
 	async execute(
 		interaction: ChatInputCommandInteraction,
-		tr: TranslationFunction
+		tr: TranslationFunction,
+		preferredLocale?: BotLocale
 	) {
+		const locale = resolveBotLocale(preferredLocale, interaction.locale);
 		const subcommand = interaction.options.getSubcommand();
 		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
@@ -287,23 +348,23 @@ export default {
 			const codes = await getRedeemCodes();
 			const uid = await getUserUid(interaction.user.id, accountIndex);
 			const userRedeemedCodes =
-				(await database.get(`${uid}.redeemedCodes`)) || [];
+				await recordedRedeemCodes(database, String(uid));
 
 			const unredeemedCodes = codes.filter(c => !userRedeemedCodes.includes(c.code));
 			const redeemedCodes = codes.filter(c => userRedeemedCodes.includes(c.code));
 
 			const descLines: string[] = [];
 			if (unredeemedCodes.length > 0) {
-				descLines.push("**未兌換**");
+				descLines.push(`**${tr("redeem_ListUnredeemed")}**`);
 				descLines.push(...unredeemedCodes.map(c => `❌ \`${c.code}\``));
 			}
 			if (redeemedCodes.length > 0) {
 				if (descLines.length > 0) descLines.push("");
-				descLines.push("**已兌換**");
+				descLines.push(`**${tr("redeem_ListRedeemed")}**`);
 				descLines.push(...redeemedCodes.map(c => `✅ ~~${c.code}~~`));
 			}
 			if (codes.length === 0) {
-				descLines.push("目前沒有可用的兌換碼");
+				descLines.push(tr("redeem_ListEmpty"));
 			}
 
 			interaction.editReply({
@@ -311,8 +372,8 @@ export default {
 					new EmbedBuilder()
 						.setTimestamp()
 						.setColor(getRandomColor() as any)
-						.setTitle("當前可用兌換碼")
-						.setFooter({ text: "使用機器人兌換過的禮包碼才會顯示已兌換" })
+						.setTitle(tr("redeem_ListTitle"))
+						.setFooter({ text: tr("redeem_ListFooter") })
 						.setDescription(descLines.join("\n"))
 				]
 			});
@@ -341,7 +402,12 @@ export default {
 				);
 				const accountCookie = account?.cookie;
 				if (accountCookie) {
-					await autoRefreshCookie(targetUser.id, accountIndex, accountCookie);
+					await autoRefreshCookie(
+						targetUser.id,
+						accountIndex,
+						accountCookie,
+						"redeem"
+					);
 				}
 			} catch (e) {
 				new Logger("Redeem").warn(
@@ -360,7 +426,7 @@ export default {
 			}
 			const codes = await getRedeemCodes();
 			let userRedeemedCodes =
-				(await database.get(`${uid}.redeemedCodes`)) || [];
+				await recordedRedeemCodes(database, String(uid));
 
 			const noRedeemedCodes = codes.filter(
 				code => !userRedeemedCodes.includes(code.code)
@@ -390,7 +456,8 @@ export default {
 						await updateCookie(
 							targetUser.id,
 							accountIndex,
-							accountCookie
+							accountCookie,
+							"redeem"
 						);
 						await database.set(
 							`${uid}.lastCookieRefresh`,
@@ -422,7 +489,7 @@ export default {
 						embeds: [createProgressEmbed(noRedeemedCodes, i, tr)]
 					});
 
-					const res = await redeemCodeDirect(uid || "", redeemAllCookie, code.code);
+					const res = await redeemCodeDirect(uid || "", redeemAllCookie, code.code, locale);
 					const result = await handleRedeemResult(
 						code.code,
 						res,
@@ -481,7 +548,8 @@ export default {
 					await updateCookie(
 						targetUser.id,
 						accountIndex,
-						accountCookie
+						accountCookie,
+						"redeem"
 					);
 					await database.set(`${uid}.lastCookieRefresh`, currentTime);
 					new Logger("Redeem").info(
@@ -494,57 +562,25 @@ export default {
 				);
 			}
 
-			interaction.editReply({
-				embeds: [
-					new EmbedBuilder()
-						.setColor(getRandomColor() as any)
-						.setTitle(tr("redeem_SuccessDesc"))
-						.setDescription(
-							results.success
-								.map(
-									code =>
-										`✅ **${code.code}** (${code.message})`
-								)
-								.join("\n") +
-								(results.already.length
-									? "\n" +
-										results.already
-											.map(
-												code =>
-													`ℹ️ **${code.code}** (${code.message})`
-											)
-											.join("\n")
-									: "") +
-								(results.invalid.length
-									? "\n" +
-										results.invalid
-											.map(
-												code =>
-													`⚠️ **${code.code}** (${code.message})`
-											)
-											.join("\n")
-									: "") +
-								(results.failed.length
-									? "\n" +
-										results.failed
-											.map(
-												code =>
-													`❌ **${code.code}** (${code.message})`
-											)
-											.join("\n")
-									: "") +
-								`\n### ${tr("redeem_RedeemStats")}\n` +
-								`✅ ${tr("redeem_Success")}: ${results.success.length}\n` +
-								`ℹ️ ${tr("redeem_Already")}: ${results.already.length}\n` +
-								`⚠️ ${tr("redeem_Invalid")}: ${results.invalid.length}\n` +
-								`❌ ${tr("redeem_Failed")}: ${results.failed.length}`
-						)
-						.setThumbnail(
-							"https://static.wikia.nocookie.net/houkai-star-rail/images/d/d9/Item_Stellar_Jade.png/revision/latest?cb=20230722074903"
-						)
-				]
-			});
-		} else if (subcommand == "redeem") {
+			const manualCardCodes = noRedeemedCodes.map(code => {
+					return {
+						code: code.code,
+						...(code.rewards?.trim()
+							? { rewards: code.rewards.trim() }
+							: {}),
+						status: toRedeemCardStatus(code.status)
+					};
+				});
+
+				await editRedeemResultCard(interaction, locale, {
+					title: tr("redeem_ResultTitle"),
+					uid: uid || "",
+					...(redeemAllAccount.nickname
+						? { nickname: redeemAllAccount.nickname }
+						: {}),
+					codes: manualCardCodes
+				});
+			} else if (subcommand == "redeem") {
 			const code = interaction.options.getString("code");
 			const accountIndex = parseInt(
 				interaction.options.getString("account") || "0"
@@ -570,91 +606,116 @@ export default {
 				return failedReply(interaction, tr("error_NoAccount"));
 			}
 			let userRedeemedCodes =
-				(await database.get(`${uid}.redeemedCodes`)) || [];
+				await recordedRedeemCodes(database, String(uid));
 
 			try {
-				const res = await redeemCodeDirect(uid, accountCookie, code || "");
-				if (res.retcode == 0 || res.message == "OK") {
-					if (!userRedeemedCodes.includes(code))
-						userRedeemedCodes.push(code);
-					userRedeemedCodes = Array.from(new Set(userRedeemedCodes));
-					await database.set(
-						`${uid}.redeemedCodes`,
-						userRedeemedCodes
+					const res = await redeemCodeDirect(
+						uid,
+						accountCookie,
+						code || "",
+						locale
 					);
 
-					// 成功兌換時更新Cookie
-					try {
-						// 從數據庫獲取正確的 cookie 字符串
-						const refreshedAccount = await getLegacyAccountAtIndex(
-							database,
-							targetUser.id,
-							accountIndex
-						);
-						const accountCookie = refreshedAccount?.cookie;
-						if (!accountCookie) throw new Error("Account not found");
+					const result = await handleRedeemResult(
+						code || "",
+						res,
+						userRedeemedCodes,
+						database,
+						uid,
+						tr
+					);
 
-						await updateCookie(
-							targetUser.id,
-							accountIndex,
-							accountCookie
-						);
-						new Logger("Redeem").info(
-							`使用者 ${targetUser.id} 的帳號 #${accountIndex} 成功兌換禮包碼 ${code} 並更新 Cookie`
-						);
-					} catch (e) {
-						new Logger("Redeem").error(
-							`使用者 ${targetUser.id} 的帳號 #${accountIndex} 更新 Cookie 失敗: ${(e as any).message}`
-						);
+					// 成功兌換後維持原本的 Cookie 更新行為
+					if (result.status === "success") {
+						try {
+							const refreshedAccount =
+								await getLegacyAccountAtIndex(
+									database,
+									targetUser.id,
+									accountIndex
+								);
+
+							const refreshedCookie =
+								refreshedAccount?.cookie;
+
+							if (refreshedCookie) {
+								await updateCookie(
+									targetUser.id,
+									accountIndex,
+									refreshedCookie,
+									"redeem"
+								);
+
+								new Logger("Redeem").info(
+									`使用者 ${targetUser.id} 的帳號 #${accountIndex} 成功兌換禮包碼 ${code} 並更新 Cookie`
+								);
+							}
+						} catch (e) {
+							new Logger("Redeem").error(
+								`使用者 ${targetUser.id} 的帳號 #${accountIndex} 更新 Cookie 失敗: ${(e as any).message}`
+							);
+						}
 					}
 
-					interaction.editReply({
-						embeds: [
-							new EmbedBuilder()
-								.setColor(getRandomColor() as any)
-								.setTitle(tr("redeem_SuccessDesc"))
-								.setThumbnail(
-									"https://static.wikia.nocookie.net/houkai-star-rail/images/d/d9/Item_Stellar_Jade.png/revision/latest?cb=20230722074903"
+					// 如果此兌換碼來自 codes API，順便帶入獎勵名稱與圖示
+					let matchedCode: RedeemCode | undefined;
+
+					try {
+						const availableCodes =
+							(await getRedeemCodes()) as RedeemCode[];
+
+						matchedCode = availableCodes.find(
+							item => item.code === code
+						);
+					} catch {}
+
+					await editRedeemResultCard(interaction, locale, {
+						title: tr("redeem_ResultTitle"),
+						uid,
+						...(userAccount.nickname
+							? { nickname: userAccount.nickname }
+							: {}),
+						codes: [
+							{
+								code: code || "",
+								...(matchedCode?.rewards?.trim()
+									? {
+											rewards:
+												matchedCode.rewards.trim()
+										}
+									: {}),
+								status: toRedeemCardStatus(
+									result.status
 								)
+							}
 						]
 					});
-				} else if (res.retcode == -2017) {
-					if (!userRedeemedCodes.includes(code))
-						userRedeemedCodes.push(code);
-					userRedeemedCodes = Array.from(new Set(userRedeemedCodes));
-					await database.set(
-						`${uid}.redeemedCodes`,
-						userRedeemedCodes
-					);
-					failedReply(interaction, res.message);
-				} else {
-					const userAccount = await getLegacyAccountAtIndex(
-						database,
-						targetUser.id,
-						accountIndex
-					);
-					if (!userAccount) {
-						return failedReply(interaction, tr("error_NoAccount"));
-					}
-
-					if (!hasValidRedeemToken(userAccount.cookie || "")) {
-						failedReply(
-							interaction,
-							`${userAccount.uid} ${tr("redeem_CookieTokenInvalid")}`
-						);
-					} else {
-						failedReply(interaction, tr("redeem_NoCookie"));
-					}
+				} catch (e) {
+					// 包含 Cookie 過期、風控或其他 API 錯誤，
+					// 手動兌換也統一用結果圖片顯示。
+					await editRedeemResultCard(interaction, locale, {
+						title: tr("redeem_ResultTitle"),
+						uid,
+						...(userAccount.nickname
+							? { nickname: userAccount.nickname }
+							: {}),
+						codes: [
+							{
+								code: code || "",
+								detail:
+									(e as any)?.message ||
+									tr("redeem_Failed"),
+								status: "failed"
+							}
+						]
+					});
 				}
-			} catch (e) {
-				failedReply(interaction, (e as any).message);
-			}
-		} else if (subcommand == "autoredeem") {
+			} else if (subcommand == "autoredeem") {
 			const userAccount = await getLegacyAccounts(
 				database,
 				interaction.user.id
 			);
-			if (!hasValidRedeemToken(userAccount[0]?.cookie || "")) {
+			if (!userAccount.some(account => hasValidRedeemToken(account?.cookie || ""))) {
 				return failedReply(interaction, tr("redeem_NoCookie"));
 			}
 
@@ -714,37 +775,30 @@ async function handleRedeemResult(
 	let status = "failed";
 	let message = "";
 
-	switch (res.retcode) {
-		case 0:
+	switch (classifyRedeem(res)) {
+		case "success":
 			status = "success";
 			message = tr("redeem_Success");
 			break;
-		case -2017:
-		case -2018:
+		case "already":
 			status = "already";
 			message = tr("redeem_Already");
 			break;
-		case -2001:
-		case -2006:
+		case "invalid":
 			status = "invalid";
 			message = tr("redeem_Invalid");
 			break;
-		case -1071:
+		case "auth":
 			throw new Error(tr("redeem_CookieTokenInvalid"));
-		case -1048:
+		case "retry":
 			throw new Error(tr("redeem_SystemBusy"));
 		default:
 			status = "failed";
 			message = tr("redeem_Failed");
 	}
 
-	if (status !== "failed" && !userRedeemedCodes.includes(code)) {
-		userRedeemedCodes.push(code);
-		await db.set(
-			`${uid}.redeemedCodes`,
-			Array.from(new Set(userRedeemedCodes))
-		);
-	}
+	recordManualRedeem(db, String(uid), code, res);
+	if ((status === "success" || status === "already") && !userRedeemedCodes.includes(code)) userRedeemedCodes.push(code);
 
 	return { status, message };
 }

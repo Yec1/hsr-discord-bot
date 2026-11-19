@@ -28,11 +28,54 @@ describe("fallbackBucketKey", () => {
 });
 
 import { createFakeDb } from "./helpers/fakeDb";
-import { loadAccounts } from "@/utilities/accountStore";
+import {
+	loadAccounts,
+	updateAccountCookieAtIndex
+} from "@/utilities/accountStore";
 
 const COOKIE_A = "ltuid_v2=11111111; ltoken_v2=AAA";
 const COOKIE_B = "ltuid_v2=22222222; ltoken_v2=BBB";
 const COOKIE_BAD = "ltoken_v2=NOIDHERE";
+
+describe("updateAccountCookieAtIndex validity scope", () => {
+	it("preserves general validity when a redeem refresh only updates the Cookie", async () => {
+		const db = createFakeDb({
+			u1: {
+				hoyolabs: [
+					{
+						ltuid_v2: "11111111",
+						cookie: COOKIE_A,
+						hoyolabName: null,
+						lastUpdate: "2026-01-01T00:00:00.000Z",
+						invalid: true,
+						characters: [
+							{
+								uid: "800000001",
+								nickname: "A",
+								region: null,
+								lastUpdate: "2026-01-01T00:00:00.000Z",
+								invalid: true,
+								legacyOrder: 0
+							}
+						]
+					}
+				]
+			}
+		});
+
+		await updateAccountCookieAtIndex(
+			db,
+			"u1",
+			0,
+			"ltuid_v2=11111111; ltoken_v2=REFRESHED",
+			{ restoreValidity: false }
+		);
+		const store = await loadAccounts(db, "u1");
+		expect(store.hoyolabs[0]!.cookie).toContain("REFRESHED");
+		expect(store.hoyolabs[0]!.invalid).toBe(true);
+		expect(store.hoyolabs[0]!.characters[0]!.invalid).toBe(true);
+	});
+});
 
 describe("loadAccounts (lazy migration)", () => {
 	it("returns empty store when user has no data", async () => {
@@ -388,10 +431,30 @@ import {
 	markHoyolabInvalid,
 	backfillHoyolabName,
 	getLegacyAccounts,
-	replaceCharacterBinding
+	replaceCharacterBinding,
+	restoreCharacterValidity
 } from "@/utilities/accountStore";
 
 describe("write API", () => {
+	it("restores general Hoyolab and character validity after daily API success", async () => {
+		const db = createFakeDb();
+		await upsertHoyolab(db, "u1", { ltuid_v2: "11111111", cookie: COOKIE_A });
+		await upsertCharacter(db, "u1", "11111111", {
+			uid: "800000001",
+			nickname: "A1",
+			region: null,
+			lastUpdate: "2026-04-27T00:00:00.000Z",
+			invalid: true
+		});
+		await markHoyolabInvalid(db, "u1", "11111111", true);
+
+		await restoreCharacterValidity(db, "u1", "800000001");
+
+		const binding = await getCharacter(db, "u1", "800000001");
+		expect(binding?.hoyolab.invalid).toBe(false);
+		expect(binding?.character.invalid).toBe(false);
+	});
+
 	it("upsertHoyolab inserts a new hoyolab", async () => {
 		const db = createFakeDb();
 		await upsertHoyolab(db, "u1", { ltuid_v2: "11111111", cookie: COOKIE_A });
@@ -510,6 +573,35 @@ describe("write API", () => {
 				nickname: "A1"
 			})
 		]);
+	});
+
+	it("projects a parent hoyolab invalid flag onto every legacy account", async () => {
+		const db = createFakeDb();
+		await upsertHoyolab(db, "u1", { ltuid_v2: "11111111", cookie: COOKIE_A });
+		await upsertHoyolab(db, "u1", { ltuid_v2: "22222222", cookie: COOKIE_B });
+		await upsertCharacter(db, "u1", "11111111", {
+			uid: "800000001", nickname: "A1", region: "asia",
+			lastUpdate: "2026-04-27T00:00:00.000Z", invalid: false
+		});
+		await upsertCharacter(db, "u1", "11111111", {
+			uid: "800000002", nickname: "A2", region: "asia",
+			lastUpdate: "2026-04-27T00:00:00.000Z", invalid: false
+		});
+		await upsertCharacter(db, "u1", "22222222", {
+			uid: "700000001", nickname: "B1", region: "america",
+			lastUpdate: "2026-04-27T00:00:00.000Z", invalid: false
+		});
+
+		await markHoyolabInvalid(db, "u1", "11111111", true);
+
+		const accounts = await getLegacyAccounts(db, "u1");
+		expect(accounts.filter(account => account.cookie === COOKIE_A)).toEqual(
+			expect.arrayContaining([
+				expect.objectContaining({ uid: "800000001", invalid: true }),
+				expect.objectContaining({ uid: "800000002", invalid: true })
+			])
+		);
+		expect(accounts.find(account => account.uid === "700000001")?.invalid).toBe(false);
 	});
 
 	it("replaceCharacterBinding moves a character to the new cookie and removeCharacter cleans it up", async () => {

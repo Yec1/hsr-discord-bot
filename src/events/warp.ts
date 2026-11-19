@@ -13,11 +13,11 @@ import {
 } from "discord.js";
 import {
 	getRandomColor,
-	getUserLang,
+	getResolvedUserLocale,
 	drawInQueueReply
 } from "@/utilities/index.js";
 import { warpLog, warpLogImage } from "@/utilities/hsr/warp.js";
-import { createTranslator, toI18nLang } from "@/utilities/core/i18n.js";
+import { createTranslator } from "@/utilities/core/i18n.js";
 import { registerPersistentWarpMenuCollector } from "@/events/warpMenuCollector.js";
 import Queue from "queue";
 
@@ -38,132 +38,15 @@ const drawQueue = new Queue({ autostart: true, concurrency: 1 });
 
 client.on(Events.InteractionCreate, async interaction => {
 	if (interaction.isModalSubmit()) {
-		const locale =
-			(await getUserLang(interaction.user.id)) ||
-			toI18nLang(interaction.locale) ||
-			"en";
+		const locale = await getResolvedUserLocale(
+			interaction.user.id,
+			interaction.locale
+		);
 		const tr = createTranslator(locale);
 
-		if (interaction.customId == "simulator-set") {
-			const current =
-				interaction.fields.getTextInputValue("simset_pityFive");
-			const soft = interaction.fields.getTextInputValue("simset_soft");
-			const max = interaction.fields.getTextInputValue("simset_max");
-			const chance =
-				interaction.fields.getTextInputValue("simset_chance");
-			const rateup =
-				interaction.fields.getTextInputValue("simset_rateup");
-
-			const inputMappings: Record<string, string> = {
-				current: tr("Current"),
-				soft: tr("Soft"),
-				max: tr("Max"),
-				chance: tr("Chance"),
-				rateup: tr("Rateup")
-			};
-
-			const invalidInputs = Object.keys(inputMappings)
-				.filter(field => isNaN(eval(field)))
-				.map(field => inputMappings[field]);
-
-			if (invalidInputs.length > 0)
-				return await interaction.reply({
-					embeds: [
-						new EmbedBuilder()
-							.setColor("#E76161")
-							.setThumbnail(
-								"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
-							)
-							.setTitle(
-								tr("warp_SimSetError", {
-									z: invalidInputs.join(", ")
-								})
-							)
-					],
-					flags: MessageFlags.Ephemeral
-				});
-
-			if (Number(chance) < 0 || Number(chance) > 1)
-				return await interaction.reply({
-					embeds: [
-						new EmbedBuilder()
-							.setColor("#E76161")
-							.setThumbnail(
-								"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
-							)
-							.setTitle(tr("warp_SimSetChanceError"))
-					],
-					flags: MessageFlags.Ephemeral
-				});
-
-			if (Number(rateup) < 0 || Number(rateup) > 1)
-				return await interaction.reply({
-					embeds: [
-						new EmbedBuilder()
-							.setColor("#E76161")
-							.setThumbnail(
-								"https://cdn.discordapp.com/attachments/1057244827688910850/1149967646884905021/1689079680rzgx5_icon.png"
-							)
-							.setTitle(tr("warp_SimSetRateUpError"))
-					],
-					flags: MessageFlags.Ephemeral
-				});
-
-			// promise all
-			await Promise.all([
-				database.set(`${interaction.user.id}.sim.pityFive`, current),
-				database.set(`${interaction.user.id}.sim.soft`, soft),
-				database.set(`${interaction.user.id}.sim.max`, max),
-				database.set(`${interaction.user.id}.sim.chance`, chance),
-				database.set(`${interaction.user.id}.sim.rateup`, rateup)
-			]);
-
-			const simdb = await database.get(`${interaction.user.id}.sim`);
-
-			await interaction.reply({
-				embeds: [
-					new EmbedBuilder()
-						.setColor(getRandomColor() as any)
-						.setTitle(tr("warp_SimSetSus"))
-						.setThumbnail(interaction.user.displayAvatarURL())
-						.addFields(
-							{
-								name: tr("Current"),
-								value: `${simdb?.pityFive || "0"}`,
-								inline: true
-							},
-							{
-								name: tr("Soft"),
-								value: `${simdb?.soft || "75"}`,
-								inline: true
-							},
-							{
-								name: tr("Max"),
-								value: `${simdb?.max || "90"}`,
-								inline: true
-							},
-							{
-								name: tr("Chance"),
-								value: `${simdb?.chance * 100 || "0.6"}%`,
-								inline: true
-							},
-							{
-								name: tr("Rateup"),
-								value: `${simdb?.rateup * 100 || "50"}%`,
-								inline: true
-							},
-							{
-								name: tr("Guarantee"),
-								value:
-									simdb?.guaranteeFive == "true"
-										? tr("True")
-										: tr("False"),
-								inline: true
-							}
-						)
-				],
-				flags: MessageFlags.Ephemeral
-			});
+		if (interaction.customId === "simulator-set") {
+			await interaction.reply({ content: "請重新開啟 /warp simulator-setting · Please reopen simulator settings.", flags: MessageFlags.Ephemeral });
+			return;
 		}
 
 		if (interaction.customId == "warp_query") {
@@ -292,7 +175,7 @@ client.on(Events.InteractionCreate, async interaction => {
 
 				if (drawQueue.length >= DRAW_QUEUE_MAX) {
 					await interaction
-						.editReply({ content: "⚠️ 繪製佇列已滿，請稍後再試。" })
+						.editReply({ content: tr("error_DrawQueueFull") })
 						.catch(() => {});
 					return;
 				}

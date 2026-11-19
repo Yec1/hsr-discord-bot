@@ -1,5 +1,4 @@
 import axios from "axios";
-import type { Interaction } from "discord.js";
 import type { EnkaHsrResponse, EnkaPlayerResult } from "@/types/enkaHsr.js";
 import { adaptEnkaProfile } from "./enkaAdapter.js";
 import { loadStarRailRes, type StarRailResLocale } from "./starRailRes.js";
@@ -64,24 +63,28 @@ export function clearEnkaCache(): void {
 	inflight.clear();
 }
 
-function localeForInteraction(interaction?: Interaction): StarRailResLocale {
-	return interaction && "locale" in interaction && interaction.locale === "zh-TW" ? "tw" : "en";
-}
-
 export async function getEnkaPlayerData(uid: string, locale: StarRailResLocale = "tw"): Promise<PlayerDataResponse> {
 	const result = await requestEnkaPlayer(uid);
 	if (!result.data) {
+		const stableError = result.error?.code ?? "INVALID_RESPONSE";
 		return {
 			status: result.status,
 			errorCode: result.error?.code,
-			playerData: { detail: result.error?.message, message: result.error?.message }
+			playerData: { detail: stableError, message: stableError }
 		};
 	}
 	try {
 		const resources = await loadStarRailRes(locale);
 		return { status: 200, playerData: adaptEnkaProfile(result.data, resources) };
 	} catch (error: any) {
-		return { status: 503, errorCode: "UPSTREAM_UNAVAILABLE", playerData: { detail: error?.message, message: error?.message } };
+		return {
+			status: 503,
+			errorCode: "UPSTREAM_UNAVAILABLE",
+			playerData: {
+				detail: "UPSTREAM_UNAVAILABLE",
+				message: "UPSTREAM_UNAVAILABLE"
+			}
+		};
 	}
 }
 
@@ -96,8 +99,11 @@ export async function requestPlayerDataEnka(uid: string): Promise<PlayerDataResp
 }
 
 /** Public UID profile lookup. The data is Enka + StarRailRes canonical PlayerData. */
-export function requestPlayerData(uid: string, interaction?: Interaction): Promise<PlayerDataResponse> {
-	return getEnkaPlayerData(uid, localeForInteraction(interaction));
+export function requestPlayerData(
+	uid: string,
+	locale: StarRailResLocale = "en"
+): Promise<PlayerDataResponse> {
+	return getEnkaPlayerData(uid, locale);
 }
 
 export { ENKA_HSR_URL };

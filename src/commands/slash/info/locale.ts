@@ -67,11 +67,7 @@ export default {
 
 		await database.set(`${interaction.user.id}.locale`, locale);
 
-		const newTr = createTranslator(
-			((await database.get(`${interaction.user.id}.locale`)) as any) ||
-				createTranslator(interaction.locale) ||
-				"tw"
-		);
+		const newTr = createTranslator(locale || "en");
 
 		interaction.reply({
 			embeds: [

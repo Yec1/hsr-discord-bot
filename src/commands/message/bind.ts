@@ -2,6 +2,7 @@ import { Message, EmbedBuilder } from "discord.js";
 import { database } from "@/index.js";
 import { HonkaiStarRail } from "@yeci226/hoyoapi";
 import { getUserGameInfo } from "@/utilities/index.js";
+import type { TranslationFunction } from "@/types/index.js";
 import {
 	getLegacyAccounts,
 	upsertLegacyBinding
@@ -15,13 +16,13 @@ interface Account {
 
 export default {
 	name: "bind",
-	execute: async (message: Message, args: string[]) => {
+	execute: async (message: Message, args: string[], tr: TranslationFunction) => {
 		const uid = (args?.[0] || "").trim();
 		const cookie = args.slice(1).join(" ").trim();
 
 		if (!uid || !/^[0-9]{9,10}$/.test(uid)) {
 			return message.reply({
-				content: "❌ 請提供正確的 UID（9-10 位數字）。"
+				content: tr("message_BindInvalidUid")
 			});
 		}
 
@@ -31,8 +32,7 @@ export default {
 			!cookie.includes("ltoken_v2=")
 		) {
 			return message.reply({
-				content:
-					"❌ 請提供完整的 Cookie（至少包含 ltoken_v2 與 ltuid_v2）。"
+				content: tr("message_BindInvalidCookie")
 			});
 		}
 
@@ -44,7 +44,7 @@ export default {
 			// 取得暱稱等資訊（以顯示用途）
 			let nickname = "";
 			try {
-				const info = await getUserGameInfo(cookie);
+				const info = await getUserGameInfo(cookie, 6, uid);
 				nickname = info?.nickname || "";
 			} catch {}
 
@@ -82,9 +82,9 @@ export default {
 				embeds: [
 					new EmbedBuilder()
 						.setColor("#F6F1F1")
-						.setTitle("✅ 綁定成功")
+						.setTitle(tr("message_BindSuccess"))
 						.setDescription(
-							`UID: \`${uid}\`${nickname ? `\n暱稱: **${nickname}**` : ""}`
+							`UID: \`${uid}\`${nickname ? `\n${tr("message_BindNickname", { nickname })}` : ""}`
 						)
 				]
 			});
@@ -94,9 +94,9 @@ export default {
 				embeds: [
 					new EmbedBuilder()
 						.setColor("#E76161")
-						.setTitle("❌ 綁定失敗")
+						.setTitle(tr("message_BindFailed"))
 						.setDescription(
-							`請確認 Cookie 是否有效，或稍後再試。\n\n\`${error?.message || String(error)}\``
+							`${tr("message_BindFailedDesc")}\n\n\`${error?.message || String(error)}\``
 						)
 				]
 			});

@@ -4,7 +4,11 @@ import {
 	StringSelectMenuBuilder,
 	StringSelectMenuInteraction
 } from "discord.js";
-import { getRandomColor } from "@/utilities/index.js";
+import {
+	getRandomColor,
+	getResolvedUserLocale
+} from "@/utilities/index.js";
+import { toHoyoLabLocale } from "@/utilities/core/i18n.js";
 import {
 	getNewsList,
 	getPostFull,
@@ -16,11 +20,23 @@ import type { NewsData, PostData } from "@/types/selectMenu.js";
 const searchingThumbnail =
 	"https://cdn.discordapp.com/attachments/1231256542419095623/1246723955084099678/Bailu.png";
 
+function formatNewsDate(date: Date, locale: "tw" | "cn" | "en"): string {
+	return new Intl.DateTimeFormat(
+		locale === "tw" ? "zh-TW" : locale === "cn" ? "zh-CN" : "en-US",
+		{ year: "numeric", month: "numeric", day: "numeric", timeZone: "UTC" }
+	).format(date);
+}
+
 export async function handleNews(
 	interaction: StringSelectMenuInteraction,
 	tr: TranslationFunction,
 	value: string
 ): Promise<void> {
+	const locale = await getResolvedUserLocale(
+		interaction.user.id,
+		interaction.locale
+	);
+	const apiLocale = toHoyoLabLocale(locale);
 	await interaction.update({
 		embeds: [
 			new EmbedBuilder()
@@ -33,7 +49,7 @@ export async function handleNews(
 
 	if (interaction.customId === "news_type") {
 		const newsData: NewsData = await getNewsList(
-			interaction.locale.toLowerCase(),
+			apiLocale,
 			value
 		);
 
@@ -53,13 +69,7 @@ export async function handleNews(
 										data.post.subject.length < 100
 											? data.post.subject
 											: `${data.post.subject.slice(0, 97)}...`,
-									description:
-										date.getUTCFullYear() +
-										tr("Year") +
-										(date.getUTCMonth() + 1) +
-										tr("Month") +
-										date.getUTCDate() +
-										tr("Day"),
+								description: formatNewsDate(date, locale),
 									value: `${data.post.post_id}`
 								};
 							})
@@ -85,11 +95,11 @@ export async function handleNews(
 	if (interaction.customId !== "news_post") return;
 
 	const postData: PostData = await getPostFull(
-		interaction.locale.toLowerCase(),
+		apiLocale,
 		value
 	);
 	const { post, user, image_list, cover_list } = postData.post;
-	const content = await parsePostContent(post.content);
+	const content = await parsePostContent(post.content, tr("news_Video"));
 	const date = new Date(post.created_at * 1000);
 
 	await interaction.editReply({
@@ -108,15 +118,7 @@ export async function handleNews(
 						? content
 						: `${content.slice(0, 4093)}...`
 				)
-				.setFooter({
-					text:
-						date.getUTCFullYear() +
-						tr("Year") +
-						(date.getUTCMonth() + 1) +
-						tr("Month") +
-						date.getUTCDate() +
-						tr("Day")
-				})
+				.setFooter({ text: formatNewsDate(date, locale) })
 				.setImage(image_list[0]?.url ?? cover_list[0]?.url ?? null)
 		]
 	});

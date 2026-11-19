@@ -1,21 +1,20 @@
+import { handleSettingPanel } from "../utilities/mimo/panelUi.js";
+import { handleSimulatorInteraction } from "../utilities/hsr/simulator/discord.js";
+import { trackCommand } from "../telemetry.js";
+import { isNewsInteraction } from "../utilities/news/wizard.js";
 import { client, database, commands } from "@/index.js";
 import {
 	ApplicationCommandOptionType,
 	Events,
 	EmbedBuilder,
-	ChannelType,
 	Interaction,
 	ContextMenuCommandInteraction,
 	ChatInputCommandInteraction,
 	MessageFlags
 } from "discord.js";
-import { createTranslator, toI18nLang } from "@/utilities/core/i18n.js";
+import { createTranslator, resolveBotLocale } from "@/utilities/core/i18n.js";
 import Logger from "@/utilities/core/logger.js";
-import {
-	setupDefaultLang,
-	getUserLang,
-	replyOrfollowUp
-} from "@/utilities/index.js";
+import { getUserLang, replyOrfollowUp } from "@/utilities/index.js";
 import { loadConfig } from "@/utilities/core/config.js";
 import { createWebhookClient } from "@/utilities/core/webhook.js";
 import { drainPendingLogins } from "@/utilities/webhookLogin.js";
@@ -23,22 +22,52 @@ const config = loadConfig();
 const webhook = createWebhookClient(config.CMDWEBHOOK);
 
 client.on(Events.InteractionCreate, async (interaction: Interaction) => {
-	if (interaction.channel?.type == ChannelType.DM) return;
-
-	if (!(await getUserLang(interaction.user.id)))
-		await setupDefaultLang(interaction.user.id, interaction.locale);
-
-	const tr = createTranslator(
-		(await getUserLang(interaction.user.id)) ||
-			toI18nLang(interaction.locale) ||
-			"en"
-	);
+	if (
+		interaction.isMessageComponent?.() &&
+		interaction.customId.startsWith("mimoui:")
+	) {
+		await handleSettingPanel(interaction);
+		return;
+	}
+	if (await handleSimulatorInteraction(interaction)) return;
+	if (
+		"customId" in interaction &&
+		typeof interaction.customId === "string" &&
+		isNewsInteraction(interaction.customId)
+	)
+		return;
+	const isNewsCommand =
+		interaction.isChatInputCommand?.() &&
+		["news", "automimo"].includes(interaction.commandName);
+	if (isNewsCommand && !interaction.deferred && !interaction.replied) {
+		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+	}
+	const savedLocale = await getUserLang(interaction.user.id);
+	const locale = resolveBotLocale(savedLocale, interaction.locale);
+	const tr = createTranslator(locale);
+	if (
+		"isMessageComponent" in interaction &&
+		interaction.isMessageComponent() &&
+		interaction.customId.startsWith("official_warp_")
+	) {
+		const warpCommand = commands.slash.get("warp") as any;
+		try {
+			await warpCommand?.handleOfficialWarpComponent(interaction);
+		} catch (error) {
+			console.error("Official warp interaction failed:", error);
+			await replyOrfollowUp(interaction, {
+				content: tr("DrawError"),
+				flags: MessageFlags.Ephemeral
+			});
+		}
+		return;
+	}
 
 	if (interaction.isCommand()) {
 		const command = commands.slash.get(interaction.commandName);
 		if (!command)
 			return interaction.followUp({
-				content: "An error has occured",
+				content: tr("error_GenericRetry"),
 				flags: MessageFlags.Ephemeral
 			});
 
@@ -56,15 +85,23 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 		try {
 			// Drain any pending web-logins from Supabase before every command.
 			// Fast no-op when Supabase is unconfigured or queue is empty.
-			await drainPendingLogins(interaction.user.id);
+			if (
+				!isNewsCommand ||
+				(interaction.isChatInputCommand() &&
+					interaction.commandName === "automimo")
+			)
+				await drainPendingLogins(interaction.user.id);
 		} catch {
 			// Never block a command on a queue read failure.
 		}
 
 		try {
-			await command.execute(
-				interaction as ChatInputCommandInteraction,
-				tr as any
+			await trackCommand(interaction, async () =>
+				command.execute(
+					interaction as ChatInputCommandInteraction,
+					tr as any,
+					locale
+				)
 			);
 
 			if (
@@ -114,41 +151,44 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 			// 	});
 			// }
 
-			if (webhook) void webhook.send({
-				embeds: [
-					new EmbedBuilder()
-						.setTimestamp()
-						.setAuthor({
-							iconURL: interaction.user.displayAvatarURL({
-								size: 4096
-							}),
-							name: `${interaction.user.username} - ${interaction.user.id}`
-						})
-						.setThumbnail(
-							interaction.guild?.iconURL({
-								size: 4096
-							}) || null
-						)
-						.setDescription(
-							`\`\`\`${interaction.guild?.name} - ${interaction.guild?.id}\`\`\``
-						)
-						.addFields({
-							name: command.data.name,
-							value: `${
-								((interaction as any).options as any)
-									?._subcommand
-									? `> ${((interaction as any).options as any)._subcommand}`
-									: "\u200b"
-							}`,
-							inline: true
-						})
-				]
-			}).catch(console.error);
+			if (webhook)
+				void webhook
+					.send({
+						embeds: [
+							new EmbedBuilder()
+								.setTimestamp()
+								.setAuthor({
+									iconURL: interaction.user.displayAvatarURL({
+										size: 4096
+									}),
+									name: `${interaction.user.username} - ${interaction.user.id}`
+								})
+								.setThumbnail(
+									interaction.guild?.iconURL({
+										size: 4096
+									}) || null
+								)
+								.setDescription(
+									`\`\`\`${interaction.guild?.name} - ${interaction.guild?.id}\`\`\``
+								)
+								.addFields({
+									name: command.data.name,
+									value: `${
+										((interaction as any).options as any)
+											?._subcommand
+											? `> ${((interaction as any).options as any)._subcommand}`
+											: "\u200b"
+									}`,
+									inline: true
+								})
+						]
+					})
+					.catch(console.error);
 		} catch (e) {
 			console.error(e);
 			new Logger("指令").error(`錯誤訊息：${(e as Error).message}`);
 			await replyOrfollowUp(interaction, {
-				content: "哦喲，好像出了一點小問題，請重試",
+				content: tr("error_GenericRetry"),
 				flags: MessageFlags.Ephemeral
 			});
 		}
@@ -158,11 +198,13 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
 		const command = commands.slash.get(contextMenuInteraction.commandName);
 		if (!command) return;
 		try {
-			await command.execute(contextMenuInteraction);
+			await trackCommand(interaction, async () =>
+				command.execute(contextMenuInteraction, tr, locale)
+			);
 		} catch (e) {
 			new Logger("指令").error(`錯誤訊息：${(e as Error).message}`);
 			await replyOrfollowUp(interaction, {
-				content: "哦喲，好像出了一點小問題，請重試",
+				content: tr("error_GenericRetry"),
 				flags: MessageFlags.Ephemeral
 			});
 		}

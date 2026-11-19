@@ -102,4 +102,35 @@ describe("getUserHSRData", () => {
 		expect(operation).toHaveBeenNthCalledWith(1, firstClient);
 		expect(operation).toHaveBeenNthCalledWith(2, retryClient);
 	});
+
+	it("explains an expired login and replaces a deferred loading reply", async () => {
+		const expiredInteraction = {
+			locale: "zh-TW",
+			user: { id: "discord-user" },
+			deferred: true,
+			replied: false,
+			editReply: jest.fn(async () => undefined),
+			followUp: jest.fn(async () => undefined)
+		} as any;
+		MockHonkaiStarRail.mockReturnValue({ uid: 800000001 });
+
+		await expect(
+			withUserHSRRequest(
+				{
+					interaction: expiredInteraction,
+					tr,
+					userId: "discord-user",
+					accountIndex: 0
+				},
+				async () => {
+					throw { code: 10001, message: "Please login" };
+				},
+				jest.fn(async () => ({ success: false })) as any
+			)
+		).resolves.toBeNull();
+
+		const reply = expiredInteraction.editReply.mock.calls[0]?.[0];
+		expect(reply.embeds[0].data.title).toBe("AccountLoginExpired");
+		expect(expiredInteraction.followUp).not.toHaveBeenCalled();
+	});
 });

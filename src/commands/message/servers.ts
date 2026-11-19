@@ -1,5 +1,6 @@
 import { Message, EmbedBuilder, Guild } from "discord.js";
 import { cluster } from "@/index.js";
+import type { TranslationFunction } from "@/types/index.js";
 
 export default {
 	name: "servers",
@@ -8,7 +9,7 @@ export default {
 	 * @param {Message} message
 	 * @param {String[]} args
 	 */
-	execute: async (message: Message, args: string[]) => {
+	execute: async (message: Message, _args: string[], tr: TranslationFunction) => {
 		try {
 			// 獲取所有 clusters 的伺服器資料
 			const allGuildsData = await cluster.broadcastEval((c: any) =>
@@ -31,17 +32,20 @@ export default {
 
 			if (topServers.length === 0) {
 				return message.reply({
-					content: "❌ 無法獲取伺服器資訊！"
+					content: tr("message_ServersUnavailable")
 				});
 			}
 
 			// 創建嵌入訊息
 			const embed = new EmbedBuilder()
-				.setTitle("🏆 伺服器人數排行榜 (前20名)")
+				.setTitle(tr("message_ServersRanking"))
 				.setColor("#FF6B6B")
 				.setTimestamp()
 				.setFooter({
-					text: `總伺服器數量: ${allGuilds.length} | 總成員數量: ${allGuilds.reduce((acc, guild) => acc + guild.memberCount, 0).toLocaleString()}`
+					text: tr("message_ServersFooter", {
+						guilds: allGuilds.length,
+						members: allGuilds.reduce((acc, guild) => acc + guild.memberCount, 0).toLocaleString()
+					})
 				});
 
 			// 添加伺服器資訊
@@ -52,7 +56,7 @@ export default {
 
 				return {
 					name: `${rankEmoji} ${guild.name}`,
-					value: `👥 **${guild.memberCount.toLocaleString()}** 成員\n🆔 ${guild.id}\n👑 ${guild.ownerId ? `<@${guild.ownerId}>` : "未知"}`,
+					value: `👥 **${guild.memberCount.toLocaleString()}** ${tr("message_ServersMembers")}\n🆔 ${guild.id}\n👑 ${guild.ownerId ? `<@${guild.ownerId}>` : tr("message_ServersUnknown")}`,
 					inline: true
 				};
 			});
@@ -71,7 +75,7 @@ export default {
 		} catch (error) {
 			console.error("獲取伺服器資訊時發生錯誤:", error);
 			return message.reply({
-				content: "❌ 獲取伺服器資訊時發生錯誤！"
+				content: tr("message_ServersError")
 			});
 		}
 	}

@@ -2,6 +2,7 @@ import { Message, EmbedBuilder } from "discord.js";
 import { ActionRowBuilder, StringSelectMenuBuilder } from "discord.js";
 import { client, database } from "@/index.js";
 import emoji from "@/assets/emoji.js";
+import type { TranslationFunction } from "@/types/index.js";
 import {
 	getLegacyAccounts,
 	loadAccounts
@@ -31,19 +32,19 @@ export default {
 	 * @param {Message} message
 	 * @param {String[]} args
 	 */
-	execute: async (message: Message, args: string[]) => {
+	execute: async (message: Message, args: string[], tr: TranslationFunction) => {
 		const id = args[0];
 
 		if (!id) {
 			return message.reply({
-				content: "請提供用戶ID！"
+				content: tr("message_DetailUserIdRequired")
 			});
 		}
 
 		const exists = await database.has(`${id}`);
 		if (!exists)
 			return message.reply({
-				content: `沒有 ${id} 的資料！`
+				content: tr("message_DetailNoData", { id })
 			});
 
 		const user = await client.users.fetch(id);
@@ -63,22 +64,24 @@ export default {
 
 		// Build embed fields: group by hoyolab account, then list characters
 		const accountFields = hoyolabs.length === 0
-			? [{ name: "❌ `沒有帳號`", value: "\u200b", inline: true }]
+			? [{ name: tr("message_DetailNoAccount"), value: "\u200b", inline: true }]
 			: hoyolabs.flatMap(h => {
 				const cookieMap = parseCookieMap(h.cookie);
 				const hoyolabHeader = {
-					name: `__Hoyolab 帳號__: \`${h.ltuid_v2}\`${h.hoyolabName ? ` (${h.hoyolabName})` : ""}${h.invalid ? " ❌" : ""}`,
+					name: `__${tr("message_DetailHoyoAccount")}__: \`${h.ltuid_v2}\`${h.hoyolabName ? ` (${h.hoyolabName})` : ""}${h.invalid ? " ❌" : ""}`,
 					value: cookieKeys
 						.filter(k => cookieMap[k])
 						.map(k => `**${k}**: \`${cookieMap[k]}\``)
-						.join("\n") || "`無 Cookie 資訊`",
+						.join("\n") || tr("message_DetailNoCookie"),
 					inline: false
 				};
 				const charFields = h.characters.length === 0
-					? [{ name: "　└ 無角色", value: "\u200b", inline: false }]
+					? [{ name: `　${tr("message_DetailNoCharacters")}`, value: "\u200b", inline: false }]
 					: h.characters.map(c => ({
 						name: `　└ ${emoji.avatarIcon} ${c.uid}${c.nickname ? ` - ${c.nickname}` : ""}${c.invalid ? " ❌" : ""}`,
-						value: c.region_name ? `地區：${c.region_name}` : (c.region ?? "`未知地區`"),
+						value: c.region_name
+							? tr("message_DetailRegion", { region: c.region_name })
+							: (c.region ?? tr("message_DetailUnknownRegion")),
 						inline: true
 					}));
 				return [hoyolabHeader, ...charFields];
@@ -91,13 +94,13 @@ export default {
 					.setThumbnail(user.displayAvatarURL())
 					.addFields(
 						{
-							name: "自動簽到",
-							value: `${daily ? daily?.time : "未開啟"}`,
+							name: tr("message_DetailAutoDaily"),
+							value: `${daily ? daily?.time : tr("message_DetailDisabled")}`,
 							inline: true
 						},
 						{
-							name: "自動通知",
-							value: `${notify ? notify?.stamina : "未開啟"}`,
+							name: tr("message_DetailAutoNotify"),
+							value: `${notify ? notify?.stamina : tr("message_DetailDisabled")}`,
 							inline: true
 						}
 					)
@@ -108,7 +111,7 @@ export default {
 						new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
 							new StringSelectMenuBuilder()
 								.setCustomId("account_EditAccountSelect")
-								.setPlaceholder("選擇帳號（編輯 UID/Cookie）")
+								.setPlaceholder(tr("message_DetailEditAccount"))
 								.setMinValues(1)
 								.setMaxValues(1)
 								.addOptions(
@@ -121,7 +124,7 @@ export default {
 						new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
 							new StringSelectMenuBuilder()
 								.setCustomId("account_SetUserCookieSelect")
-								.setPlaceholder("選擇帳號（直接設定 Cookie）")
+								.setPlaceholder(tr("message_DetailSetCookie"))
 								.setMinValues(1)
 								.setMaxValues(1)
 								.addOptions(

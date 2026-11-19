@@ -1,0 +1,5425 @@
+{
+  "characters": [
+    {
+      "itemID": 1507,
+      "name": "mortenax-blade",
+      "rarity": 5,
+      "combat_type": "fire",
+      "path": "nihility",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -57,
+        "w": 125,
+        "l": 2
+      },
+      "splashartOffset": {
+        "w": 100,
+        "t": 55
+      },
+      "gachaCardOffset": {
+        "t": 185,
+        "l": 75,
+        "w": 450
+      }
+    },
+    {
+      "itemID": 1505,
+      "name": "evanescia",
+      "rarity": 5,
+      "combat_type": "physical",
+      "path": "elation",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -50,
+        "w": 135,
+        "l": -5
+      },
+      "splashartOffset": {
+        "w": 100,
+        "t": 55
+      },
+      "gachaCardOffset": {
+        "t": 160,
+        "l": 30,
+        "w": 450
+      }
+    },
+    {
+      "itemID": 1506,
+      "name": "silver-wolf-lv999",
+      "rarity": 5,
+      "combat_type": "imaginary",
+      "path": "elation",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -50,
+        "w": 130
+      },
+      "splashartOffset": {
+        "w": 105,
+        "t": 55,
+        "l": 52
+      },
+      "gachaCardOffset": {
+        "t": 155,
+        "l": 55,
+        "w": 450
+      }
+    },
+    {
+      "itemID": 1504,
+      "name": "ashveil",
+      "rarity": 5,
+      "combat_type": "lightning",
+      "path": "hunt",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -50,
+        "w": 135,
+        "l": -5
+      },
+      "splashartOffset": {
+        "w": 112,
+        "t": 55
+      },
+      "gachaCardOffset": {
+        "t": 170,
+        "l": 40,
+        "w": 450
+      }
+    },
+    {
+      "itemID": 1501,
+      "name": "sparxie",
+      "rarity": 5,
+      "combat_type": "fire",
+      "path": "elation",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -50,
+        "w": 150
+      },
+      "splashartOffset": {
+        "w": 105,
+        "l": 55
+      },
+      "gachaCardOffset": {
+        "t": 20,
+        "l": 50,
+        "w": 385
+      }
+    },
+    {
+      "itemID": 1502,
+      "name": "yao-guang",
+      "rarity": 5,
+      "combat_type": "physical",
+      "path": "elation",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -40,
+        "w": 135,
+        "l": 2
+      },
+      "splashartOffset": {
+        "w": 110,
+        "l": 58
+      },
+      "gachaCardOffset": {
+        "t": 158,
+        "l": 72,
+        "w": 510
+      }
+    },
+    {
+      "itemID": 1321,
+      "name": "the-dahlia",
+      "rarity": 5,
+      "combat_type": "fire",
+      "path": "nihility",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -56,
+        "w": 140,
+        "l": -5
+      },
+      "splashartOffset": {
+        "w": 105,
+        "t": 60,
+        "l": 55
+      },
+      "gachaCardOffset": {
+        "t": 212,
+        "l": 60,
+        "w": 520
+      }
+    },
+    {
+      "itemID": 1415,
+      "name": "cyrene",
+      "rarity": 5,
+      "combat_type": "ice",
+      "path": "remembrance",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -49,
+        "w": 182,
+        "l": -30
+      },
+      "splashartOffset": {
+        "w": 135,
+        "t": 30
+      },
+      "gachaCardOffset": {
+        "t": 5,
+        "l": 55,
+        "w": 620
+      }
+    },
+    {
+      "itemID": 1414,
+      "name": "dan-heng-permansor-terrae",
+      "rarity": 5,
+      "combat_type": "physical",
+      "path": "preservation",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -65,
+        "w": 160,
+        "l": -18
+      },
+      "splashartOffset": {
+        "w": 135,
+        "t": 55,
+        "l": 53
+      },
+      "gachaCardOffset": {
+        "t": 205,
+        "w": 645
+      }
+    },
+    {
+      "itemID": 1413,
+      "name": "evernight",
+      "rarity": 5,
+      "combat_type": "ice",
+      "path": "remembrance",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -73,
+        "w": 160,
+        "l": -15
+      },
+      "splashartOffset": {
+        "w": 110,
+        "t": 55
+      },
+      "gachaCardOffset": {
+        "l": 65,
+        "t": 225,
+        "w": 560
+      }
+    },
+    {
+      "itemID": 1412,
+      "name": "cerydra",
+      "rarity": 5,
+      "combat_type": "wind",
+      "path": "harmony",
+      "colors": [
+        "14 49 141",
+        "217 231 232",
+        "14 44 138"
+      ],
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -75,
+        "w": 156,
+        "l": -18
+      },
+      "splashartOffset": {
+        "w": 110,
+        "t": 55
+      },
+      "gachaCardOffset": {
+        "l": 12,
+        "t": 210,
+        "w": 550
+      }
+    },
+    {
+      "itemID": 1410,
+      "name": "hysilens",
+      "rarity": 5,
+      "combat_type": "physical",
+      "path": "nihility",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -50,
+        "w": 135,
+        "l": 10
+      },
+      "splashartOffset": {
+        "w": 115,
+        "t": 55,
+        "l": 68
+      },
+      "gachaCardOffset": {
+        "l": 135,
+        "t": 195,
+        "w": 475
+      }
+    },
+    {
+      "itemID": 1015,
+      "name": "archer",
+      "rarity": 5,
+      "combat_type": "quantum",
+      "path": "hunt",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -60,
+        "w": 157,
+        "l": -24
+      },
+      "splashartOffset": {
+        "w": 100
+      },
+      "gachaCardOffset": {
+        "l": 25,
+        "t": 195,
+        "w": 660
+      }
+    },
+    {
+      "itemID": 1014,
+      "name": "saber",
+      "rarity": 5,
+      "combat_type": "wind",
+      "path": "destruction",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -50,
+        "w": 130
+      },
+      "splashartOffset": {
+        "t": 58,
+        "l": 55,
+        "w": 95
+      },
+      "gachaCardOffset": {
+        "l": 50,
+        "t": 245,
+        "w": 555
+      }
+    },
+    {
+      "itemID": 1408,
+      "name": "phainon",
+      "rarity": 5,
+      "combat_type": "physical",
+      "path": "destruction",
+      "colors": [
+        "34 43 99",
+        "216 208 199",
+        "66 63 66"
+      ],
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -55,
+        "w": 140,
+        "l": -5
+      },
+      "splashartOffset": {
+        "t": 50,
+        "w": 100,
+        "l": 55
+      },
+      "gachaCardOffset": {
+        "l": 57,
+        "t": 218,
+        "w": 580
+      }
+    },
+    {
+      "itemID": 1406,
+      "name": "cipher",
+      "rarity": 5,
+      "combat_type": "quantum",
+      "path": "nihility",
+      "buttonOffset": {
+        "t": -27,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -60,
+        "w": 130,
+        "l": -5
+      },
+      "splashartOffset": {
+        "t": 60,
+        "w": 90
+      },
+      "gachaCardOffset": {
+        "l": 60,
+        "t": 135,
+        "w": 420
+      }
+    },
+    {
+      "itemID": 1409,
+      "name": "hyacine",
+      "rarity": 5,
+      "combat_type": "wind",
+      "path": "remembrance",
+      "buttonOffset": {
+        "t": -28,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -45,
+        "w": 125,
+        "l": -12
+      },
+      "splashartOffset": {
+        "w": 95,
+        "t": 54,
+        "l": 45
+      },
+      "gachaCardOffset": {
+        "w": 435,
+        "t": 110,
+        "l": 25
+      }
+    },
+    {
+      "itemID": 1405,
+      "name": "anaxa",
+      "rarity": 5,
+      "combat_type": "wind",
+      "path": "erudition",
+      "buttonOffset": {
+        "t": -38,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -40,
+        "w": 130,
+        "l": -17
+      },
+      "splashartOffset": {
+        "l": 43,
+        "t": 50,
+        "w": 85
+      },
+      "gachaCardOffset": {
+        "l": -15,
+        "t": 155,
+        "w": 480
+      }
+    },
+    {
+      "itemID": 1407,
+      "name": "castorice",
+      "rarity": 5,
+      "combat_type": "quantum",
+      "path": "remembrance",
+      "colors": [
+        "78 52 121",
+        "182 203 222",
+        "60 35 70"
+      ],
+      "buttonOffset": {
+        "t": -28,
+        "w": 100
+      },
+      "bannerOffset": {
+        "b": -55,
+        "w": 135,
+        "l": 3
+      },
+      "splashartOffset": {
+        "w": 95,
+        "t": 54,
+        "l": 58
+      },
+      "gachaCardOffset": {
+        "w": 580,
+        "t": 210,
+        "l": 60
+      }
+    },
+    {
+      "itemID": 1404,
+      "name": "mydei",
+      "rarity": 5,
+      "combat_type": "imaginary",
+      "path": "destruction",
+      "bannerOffset": {
+        "b": -50,
+        "w": 150,
+        "l": -5
+      },
+      "buttonOffset": {
+        "t": -20,
+        "w": 103
+      },
+      "splashartOffset": {
+        "w": 110,
+        "t": 40,
+        "l": 55
+      },
+      "gachaCardOffset": {
+        "l": 50,
+        "t": 70,
+        "w": 600
+      }
+    },
+    {
+      "itemID": 1403,
+      "name": "tribbie",
+      "rarity": 5,
+      "combat_type": "quantum",
+      "path": "harmony",
+      "bannerOffset": {
+        "b": -60,
+        "w": 150
+      },
+      "buttonOffset": {
+        "t": -27,
+        "w": 103
+      },
+      "splashartOffset": {
+        "w": 105,
+        "t": 50,
+        "l": 55
+      },
+      "gachaCardOffset": {
+        "l": 100,
+        "t": 133,
+        "w": 520
+      }
+    },
+    {
+      "itemID": 1402,
+      "name": "aglaea",
+      "rarity": 5,
+      "combat_type": "lightning",
+      "path": "remembrance",
+      "bannerOffset": {
+        "b": -100,
+        "w": 160,
+        "l": -35
+      },
+      "buttonOffset": {
+        "t": -40,
+        "w": 103
+      },
+      "splashartOffset": {
+        "w": 120,
+        "t": 80,
+        "l": 43
+      },
+      "gachaCardOffset": {
+        "l": -55,
+        "t": 345,
+        "w": 660
+      }
+    },
+    {
+      "itemID": 1401,
+      "name": "the-herta",
+      "rarity": 5,
+      "combat_type": "ice",
+      "path": "erudition",
+      "bannerOffset": {
+        "b": -65,
+        "w": 165,
+        "l": -18
+      },
+      "buttonOffset": {
+        "t": -24,
+        "w": 101
+      },
+      "splashartOffset": {
+        "w": 115,
+        "t": 43,
+        "l": 50
+      },
+      "gachaCardOffset": {
+        "l": 55,
+        "t": 135,
+        "w": 560
+      }
+    },
+    {
+      "itemID": 1313,
+      "name": "sunday",
+      "rarity": 5,
+      "combat_type": "imaginary",
+      "path": "harmony",
+      "colors": [
+        "32 33 53",
+        "215 213 227",
+        "61 64 126"
+      ],
+      "bannerOffset": {
+        "b": -55,
+        "w": 130
+      },
+      "buttonOffset": {
+        "t": -31,
+        "w": 110
+      },
+      "splashartOffset": {
+        "w": 100,
+        "t": 55,
+        "l": 52
+      },
+      "gachaCardOffset": {
+        "l": 35,
+        "t": 255,
+        "w": 610
+      }
+    },
+    {
+      "itemID": 1225,
+      "name": "fugue",
+      "rarity": 5,
+      "combat_type": "fire",
+      "path": "nihility",
+      "colors": [
+        "104 42 27",
+        "142 63 50"
+      ],
+      "bannerOffset": {
+        "b": -45,
+        "w": 150,
+        "l": 5
+      },
+      "buttonOffset": {
+        "t": -31,
+        "w": 110
+      },
+      "splashartOffset": {
+        "w": 110,
+        "t": 40,
+        "l": 58
+      },
+      "gachaCardOffset": {
+        "l": 130,
+        "t": 110,
+        "w": 560
+      }
+    },
+    {
+      "itemID": 1317,
+      "name": "rappa",
+      "rarity": 5,
+      "combat_type": "imaginary",
+      "path": "erudition",
+      "colors": [
+        "31 14 59",
+        "84 64 115"
+      ],
+      "bannerOffset": {
+        "b": -25,
+        "w": 125,
+        "l": -10
+      },
+      "buttonOffset": {
+        "t": -31,
+        "w": 110
+      },
+      "splashartOffset": {
+        "w": 95,
+        "t": 35,
+        "l": 45
+      },
+      "gachaCardOffset": {
+        "l": 5,
+        "t": 35,
+        "w": 430
+      }
+    },
+    {
+      "itemID": 1223,
+      "name": "moze",
+      "rarity": 4,
+      "combat_type": "lightning",
+      "path": "hunt",
+      "release": "2.5-2",
+      "splashartOffset": {
+        "w": 85,
+        "t": 55,
+        "l": 53
+      },
+      "gachaCardOffset": {
+        "t": 200,
+        "w": 460
+      }
+    },
+    {
+      "itemID": 1222,
+      "name": "lingsha",
+      "rarity": 5,
+      "combat_type": "fire",
+      "path": "abundance",
+      "bannerOffset": {
+        "b": -65,
+        "w": 145,
+        "l": -12
+      },
+      "buttonOffset": {
+        "t": -31,
+        "w": 110
+      },
+      "splashartOffset": {
+        "w": 100,
+        "t": 55,
+        "l": 50
+      },
+      "gachaCardOffset": {
+        "l": 45,
+        "t": 175,
+        "w": 555
+      }
+    },
+    {
+      "itemID": 1220,
+      "name": "feixiao",
+      "rarity": 5,
+      "combat_type": "wind",
+      "path": "hunt",
+      "bannerOffset": {
+        "b": -55,
+        "w": 200,
+        "l": -57
+      },
+      "buttonOffset": {
+        "t": -31,
+        "w": 110
+      },
+      "splashartOffset": {
+        "w": 150,
+        "l": 35
+      },
+      "gachaCardOffset": {
+        "l": -35,
+        "t": 130,
+        "w": 850
+      }
+    },
+    {
+      "itemID": 1218,
+      "name": "jiaoqiu",
+      "rarity": 5,
+      "combat_type": "fire",
+      "path": "nihility",
+      "bannerOffset": {
+        "b": -57,
+        "w": 130,
+        "l": 5
+      },
+      "buttonOffset": {
+        "t": -31,
+        "w": 110
+      },
+      "splashartOffset": {
+        "w": 95,
+        "t": 60,
+        "l": 56
+      },
+      "gachaCardOffset": {
+        "l": 55,
+        "t": 235,
+        "w": 555
+      }
+    },
+    {
+      "itemID": 1221,
+      "name": "yunli",
+      "rarity": 5,
+      "combat_type": "physical",
+      "path": "destruction",
+      "bannerOffset": {
+        "b": -50,
+        "w": 155,
+        "l": -18
+      },
+      "buttonOffset": {
+        "t": -31,
+        "w": 110
+      },
+      "splashartOffset": {
+        "w": 120,
+        "t": 42,
+        "l": 52
+      },
+      "gachaCardOffset": {
+        "l": 40,
+        "t": 120,
+        "w": 600
+      }
+    },
+    {
+      "itemID": 1314,
+      "name": "jade",
+      "rarity": 5,
+      "combat_type": "quantum",
+      "path": "erudition",
+      "colors": [
+        "67 58 105",
+        "125 110 174"
+      ],
+      "bannerOffset": {
+        "b": -95,
+        "w": 170,
+        "l": -23
+      },
+      "buttonOffset": {
+        "t": -31,
+        "w": 110
+      },
+      "splashartOffset": {
+        "w": 120,
+        "t": 65,
+        "l": 52
+      },
+      "gachaCardOffset": {
+        "l": 20,
+        "t": 290,
+        "w": 660
+      }
+    },
+    {
+      "itemID": 1310,
+      "name": "firefly",
+      "rarity": 5,
+      "combat_type": "fire",
+      "path": "destruction",
+      "colors": [
+        "92 119 172",
+        "119 202 190",
+        "238 158 65"
+      ],
+      "bannerOffset": {
+        "b": -50,
+        "w": 151,
+        "l": -5
+      },
+      "buttonOffset": {
+        "t": -29,
+        "w": 102
+      },
+      "splashartOffset": {
+        "w": 125,
+        "l": 57,
+        "t": 40
+      },
+      "gachaCardOffset": {
+        "l": 75,
+        "t": 98,
+        "w": 600
+      }
+    },
+    {
+      "itemID": 1315,
+      "name": "boothill",
+      "rarity": 5,
+      "combat_type": "physical",
+      "path": "hunt",
+      "colors": [
+        "15 18 31",
+        "95 57 110"
+      ],
+      "bannerOffset": {
+        "b": -40,
+        "w": 125
+      },
+      "buttonOffset": {
+        "t": -38,
+        "w": 100
+      },
+      "splashartOffset": {
+        "w": 100
+      },
+      "gachaCardOffset": {
+        "l": 40,
+        "t": 145,
+        "w": 475
+      }
+    },
+    {
+      "itemID": 1309,
+      "name": "robin",
+      "rarity": 5,
+      "combat_type": "physical",
+      "path": "harmony",
+      "colors": [
+        "31 17 59",
+        "96 82 116"
+      ],
+      "bannerOffset": {
+        "b": -65,
+        "l": -2,
+        "w": 135
+      },
+      "buttonOffset": {
+        "t": -40,
+        "w": 105
+      },
+      "splashartOffset": {
+        "t": 66,
+        "w": 100
+      },
+      "gachaCardOffset": {
+        "l": 22,
+        "t": 275,
+        "w": 570
+      }
+    },
+    {
+      "itemID": 1301,
+      "name": "gallagher",
+      "rarity": 4,
+      "combat_type": "fire",
+      "path": "abundance",
+      "release": "2.1-2",
+      "splashartOffset": {
+        "w": 70,
+        "l": 45
+      },
+      "gachaCardOffset": {
+        "l": 35,
+        "t": 170,
+        "w": 290
+      }
+    },
+    {
+      "itemID": 1304,
+      "name": "aventurine",
+      "rarity": 5,
+      "combat_type": "imaginary",
+      "path": "preservation",
+      "colors": [
+        "32 26 19",
+        "176 160 136"
+      ],
+      "bannerOffset": {
+        "b": -50,
+        "l": -5,
+        "w": 125
+      },
+      "buttonOffset": {
+        "t": -38,
+        "w": 100
+      },
+      "splashartOffset": {
+        "t": 58
+      },
+      "gachaCardOffset": {
+        "l": 12,
+        "t": 165,
+        "w": 475
+      }
+    },
+    {
+      "itemID": 1308,
+      "name": "acheron",
+      "rarity": 5,
+      "combat_type": "lightning",
+      "path": "nihility",
+      "colors": [
+        "32 29 30",
+        "230 227 228",
+        "198 9 22"
+      ],
+      "bannerOffset": {
+        "b": -58,
+        "l": 10,
+        "w": 110
+      },
+      "buttonOffset": {
+        "t": -38,
+        "w": 100
+      },
+      "splashartOffset": {
+        "t": 58,
+        "l": 52,
+        "w": 85
+      },
+      "gachaCardOffset": {
+        "l": 25,
+        "t": 270,
+        "w": 440
+      }
+    },
+    {
+      "itemID": 1312,
+      "name": "misha",
+      "rarity": 4,
+      "combat_type": "ice",
+      "path": "destruction",
+      "release": "2.0-1",
+      "splashartOffset": {
+        "w": 90,
+        "l": 50,
+        "t": 45
+      },
+      "gachaCardOffset": {
+        "l": 35,
+        "t": 110,
+        "w": 400
+      }
+    },
+    {
+      "itemID": 1306,
+      "name": "sparkle",
+      "rarity": 5,
+      "combat_type": "quantum",
+      "path": "harmony",
+      "colors": [
+        "49 62 135",
+        "19 23 56"
+      ],
+      "bannerOffset": {
+        "b": -42,
+        "l": 12,
+        "w": 103
+      },
+      "buttonOffset": {
+        "t": -51,
+        "w": 100
+      },
+      "splashartOffset": {
+        "t": 58,
+        "l": 52,
+        "w": 85
+      },
+      "gachaCardOffset": {
+        "l": 50,
+        "t": 160,
+        "w": 350
+      }
+    },
+    {
+      "itemID": 1307,
+      "name": "black-swan",
+      "rarity": 5,
+      "combat_type": "wind",
+      "path": "nihility",
+      "bannerOffset": {
+        "b": -31,
+        "l": 9.5,
+        "w": 115
+      },
+      "buttonOffset": {
+        "t": -53,
+        "w": 102
+      },
+      "splashartOffset": {
+        "t": 60,
+        "w": 100,
+        "l": 53
+      },
+      "gachaCardOffset": {
+        "l": 75,
+        "t": 190,
+        "w": 410
+      }
+    },
+    {
+      "itemID": 1214,
+      "name": "xueyi",
+      "rarity": 4,
+      "combat_type": "quantum",
+      "path": "destruction",
+      "release": "1.6-1",
+      "splashartOffset": {
+        "w": 80,
+        "l": 52,
+        "t": 55
+      },
+      "gachaCardOffset": {
+        "l": 40,
+        "t": 235,
+        "w": 445
+      }
+    },
+    {
+      "itemID": 1305,
+      "name": "dr-ratio",
+      "rarity": 5,
+      "combat_type": "imaginary",
+      "path": "hunt",
+      "bannerOffset": {
+        "b": -65,
+        "l": 12.5,
+        "w": 120
+      },
+      "buttonOffset": {
+        "t": -36,
+        "l": 0,
+        "w": 100
+      },
+      "splashartOffset": {
+        "t": 65,
+        "l": 57.5,
+        "w": 100
+      },
+      "gachaCardOffset": {
+        "l": 45,
+        "t": 330,
+        "w": 570
+      }
+    },
+    {
+      "itemID": 1303,
+      "name": "ruan-mei",
+      "rarity": 5,
+      "combat_type": "ice",
+      "path": "harmony",
+      "bannerOffset": {
+        "b": -30,
+        "l": 10.5,
+        "w": 101
+      },
+      "buttonOffset": {
+        "t": -31.5,
+        "l": -2,
+        "w": 105
+      },
+      "splashartOffset": {
+        "t": 50,
+        "w": 90,
+        "l": 52
+      },
+      "gachaCardOffset": {
+        "l": 35,
+        "t": 145,
+        "w": 410
+      }
+    },
+    {
+      "itemID": 1215,
+      "name": "hanya",
+      "rarity": 4,
+      "combat_type": "physical",
+      "path": "harmony",
+      "release": "1.4-2",
+      "splashartOffset": {
+        "w": 90,
+        "l": 52,
+        "t": 55
+      },
+      "gachaCardOffset": {
+        "l": 45,
+        "t": 150,
+        "w": 400
+      }
+    },
+    {
+      "itemID": 1302,
+      "name": "argenti",
+      "rarity": 5,
+      "combat_type": "physical",
+      "path": "erudition",
+      "bannerOffset": {
+        "b": -65,
+        "l": 16.5,
+        "w": 145
+      },
+      "buttonOffset": {
+        "t": -45,
+        "l": 0,
+        "w": 100
+      },
+      "splashartOffset": {
+        "t": 57,
+        "l": 66,
+        "w": 105
+      },
+      "gachaCardOffset": {
+        "l": 118,
+        "t": 250,
+        "w": 525
+      }
+    },
+    {
+      "itemID": 1217,
+      "name": "huohuo",
+      "rarity": 5,
+      "combat_type": "wind",
+      "path": "abundance",
+      "colors": [
+        "42 102 122",
+        "97 161 160"
+      ],
+      "bannerOffset": {
+        "b": -40,
+        "l": 7.5,
+        "w": 120
+      },
+      "buttonOffset": {
+        "t": -34,
+        "l": -1,
+        "w": 105
+      },
+      "splashartOffset": {
+        "t": 58,
+        "w": 90,
+        "l": 52
+      },
+      "gachaCardOffset": {
+        "l": 60,
+        "t": 160,
+        "w": 400
+      }
+    },
+    {
+      "itemID": 1210,
+      "name": "guinaifen",
+      "rarity": 4,
+      "combat_type": "fire",
+      "path": "nihility",
+      "release": "1.4-2",
+      "splashartOffset": {
+        "w": 100,
+        "l": 52
+      },
+      "gachaCardOffset": {
+        "l": 50,
+        "t": 155,
+        "w": 430
+      }
+    },
+    {
+      "itemID": 1112,
+      "name": "topaz",
+      "rarity": 5,
+      "combat_type": "fire",
+      "path": "hunt",
+      "bannerOffset": {
+        "b": -53,
+        "l": -2.5,
+        "w": 115
+      },
+      "buttonOffset": {
+        "t": -40,
+        "l": -5,
+        "w": 115
+      },
+      "splashartOffset": {
+        "t": 65,
+        "w": 100
+      },
+      "gachaCardOffset": {
+        "l": 20,
+        "t": 225,
+        "w": 410
+      }
+    },
+    {
+      "itemID": 1212,
+      "name": "jingliu",
+      "rarity": 5,
+      "combat_type": "ice",
+      "path": "destruction",
+      "colors": [
+        "33 46 78",
+        "45 47 60",
+        "61 129 206"
+      ],
+      "bannerOffset": {
+        "b": -44,
+        "l": 8.5,
+        "w": 110
+      },
+      "buttonOffset": {
+        "t": -34,
+        "l": 0,
+        "w": 100
+      },
+      "splashartOffset": {
+        "t": 58,
+        "w": 90,
+        "l": 52
+      },
+      "gachaCardOffset": {
+        "l": 37,
+        "t": 230,
+        "w": 425
+      }
+    },
+    {
+      "itemID": 1110,
+      "name": "lynx",
+      "rarity": 4,
+      "combat_type": "quantum",
+      "path": "abundance",
+      "release": "1.3-2",
+      "splashartOffset": {
+        "t": 52,
+        "w": 75,
+        "l": 50
+      },
+      "gachaCardOffset": {
+        "l": 20,
+        "t": 115,
+        "w": 400
+      }
+    },
+    {
+      "itemID": 1208,
+      "name": "fu-xuan",
+      "rarity": 5,
+      "combat_type": "quantum",
+      "path": "preservation",
+      "bannerOffset": {
+        "b": -50,
+        "l": 4.5,
+        "w": 130
+      },
+      "buttonOffset": {
+        "t": -30,
+        "l": 0,
+        "w": 100
+      },
+      "splashartOffset": {
+        "t": 55,
+        "w": 100,
+        "l": 54.5
+      },
+      "gachaCardOffset": {
+        "l": 60,
+        "t": 200,
+        "w": 500
+      }
+    },
+    {
+      "itemID": 1213,
+      "name": "imbibitor-lunae",
+      "rarity": 5,
+      "combat_type": "imaginary",
+      "path": "destruction",
+      "bannerOffset": {
+        "b": -62,
+        "l": -12,
+        "w": 142
+      },
+      "buttonOffset": {
+        "t": -48.5,
+        "l": -5,
+        "w": 110
+      },
+      "splashartOffset": {
+        "t": 55,
+        "w": 110,
+        "l": 52
+      },
+      "gachaCardOffset": {
+        "l": 15,
+        "t": 205,
+        "w": 520
+      }
+    },
+    {
+      "itemID": 1005,
+      "name": "kafka",
+      "rarity": 5,
+      "combat_type": "lightning",
+      "path": "nihility",
+      "bannerOffset": {
+        "b": -52,
+        "l": 3.5,
+        "w": 124
+      },
+      "buttonOffset": {
+        "t": -69,
+        "l": -10,
+        "w": 115
+      },
+      "splashartOffset": {
+        "t": 55,
+        "w": 110,
+        "l": 52
+      },
+      "gachaCardOffset": {
+        "l": 48,
+        "t": 203,
+        "w": 510
+      }
+    },
+    {
+      "itemID": 1111,
+      "name": "luka",
+      "rarity": 4,
+      "combat_type": "physical",
+      "path": "nihility",
+      "release": "1.2-2",
+      "splashartOffset": {
+        "w": 80
+      },
+      "gachaCardOffset": {
+        "l": 70,
+        "w": 450,
+        "t": 230
+      }
+    },
+    {
+      "itemID": 1205,
+      "name": "blade",
+      "rarity": 5,
+      "combat_type": "wind",
+      "path": "destruction",
+      "colors": [
+        "51 64 102",
+        "74 83 121"
+      ],
+      "buttonOffset": {
+        "w": 100,
+        "t": -44.5
+      },
+      "bannerOffset": {
+        "b": -40,
+        "l": 18,
+        "w": 98
+      },
+      "splashartOffset": {
+        "t": 60,
+        "w": 75
+      },
+      "gachaCardOffset": {
+        "t": 340,
+        "l": 33,
+        "w": 475
+      }
+    },
+    {
+      "itemID": 1203,
+      "name": "luocha",
+      "rarity": 5,
+      "combat_type": "imaginary",
+      "path": "abundance",
+      "bannerOffset": {
+        "b": -27,
+        "l": 13.5,
+        "w": 103
+      },
+      "buttonOffset": {
+        "t": -35,
+        "w": 100
+      },
+      "splashartOffset": {
+        "t": 55,
+        "w": 90,
+        "l": 54
+      },
+      "gachaCardOffset": {
+        "l": 45,
+        "t": 200,
+        "w": 450
+      }
+    },
+    {
+      "itemID": 1207,
+      "name": "yukong",
+      "rarity": 4,
+      "combat_type": "imaginary",
+      "path": "harmony",
+      "release": "1.1-2",
+      "splashartOffset": {
+        "t": 45,
+        "w": 90,
+        "l": 54
+      },
+      "gachaCardOffset": {
+        "l": 65,
+        "t": 150,
+        "w": 450
+      }
+    },
+    {
+      "itemID": 1006,
+      "name": "silver-wolf",
+      "rarity": 5,
+      "combat_type": "quantum",
+      "path": "nihility",
+      "colors": [
+        "42 38 99",
+        "85 101 214"
+      ],
+      "splashartOffset": {
+        "t": 51
+      },
+      "gachaCardOffset": {
+        "t": 125,
+        "l": 25,
+        "w": 365
+      },
+      "buttonOffset": {
+        "t": -60,
+        "w": 110
+      },
+      "bannerOffset": {
+        "b": -21,
+        "l": 20.5,
+        "w": 86
+      },
+      "textOffset": {
+        "l": 65
+      }
+    },
+    {
+      "itemID": 1204,
+      "name": "jing-yuan",
+      "rarity": 5,
+      "combat_type": "lightning",
+      "path": "erudition",
+      "splashartOffset": {
+        "t": 45,
+        "w": 100
+      },
+      "gachaCardOffset": {
+        "t": 145,
+        "l": 35,
+        "w": 530
+      },
+      "buttonOffset": {
+        "t": -30,
+        "w": 110
+      },
+      "bannerOffset": {
+        "b": -38,
+        "l": 7,
+        "w": 115
+      }
+    },
+    {
+      "itemID": 1102,
+      "name": "seele",
+      "rarity": 5,
+      "combat_type": "quantum",
+      "path": "hunt",
+      "buttonOffset": {
+        "t": -30,
+        "w": 110
+      },
+      "bannerOffset": {
+        "b": -55,
+        "l": -6,
+        "w": 163
+      },
+      "gachaCardOffset": {
+        "t": 15,
+        "l": 140,
+        "w": 585
+      },
+      "splashartOffset": {
+        "t": 35,
+        "l": 60,
+        "w": 130
+      }
+    },
+    {
+      "itemID": 1211,
+      "name": "bailu",
+      "rarity": 5,
+      "combat_type": "lightning",
+      "path": "abundance",
+      "splashartOffset": {
+        "t": 55
+      },
+      "gachaCardOffset": {
+        "w": 285,
+        "t": 100,
+        "l": 35
+      }
+    },
+    {
+      "itemID": 1209,
+      "name": "yanqing",
+      "rarity": 5,
+      "combat_type": "ice",
+      "path": "hunt",
+      "gachaCardOffset": {
+        "l": 30,
+        "t": 170
+      }
+    },
+    {
+      "itemID": 1206,
+      "name": "sushang",
+      "rarity": 4,
+      "combat_type": "physical",
+      "path": "hunt",
+      "release": "1.0-0",
+      "splashartOffset": {
+        "t": 45
+      },
+      "gachaCardOffset": {
+        "t": 145,
+        "w": 470,
+        "l": 40
+      }
+    },
+    {
+      "itemID": 1202,
+      "name": "tingyun",
+      "rarity": 4,
+      "combat_type": "lightning",
+      "path": "harmony",
+      "release": "1.0-0",
+      "splashartOffset": {
+        "t": 55
+      },
+      "gachaCardOffset": {
+        "l": 30,
+        "t": 200
+      }
+    },
+    {
+      "itemID": 1201,
+      "name": "qingque",
+      "rarity": 4,
+      "combat_type": "quantum",
+      "path": "erudition",
+      "release": "1.0-0",
+      "gachaCardOffset": {
+        "w": 350,
+        "t": 140
+      }
+    },
+    {
+      "itemID": 1109,
+      "name": "hook",
+      "rarity": 4,
+      "combat_type": "fire",
+      "path": "destruction",
+      "release": "1.0-0",
+      "gachaCardOffset": {
+        "l": 50,
+        "t": 65,
+        "w": 460
+      }
+    },
+    {
+      "itemID": 1108,
+      "name": "sampo",
+      "rarity": 4,
+      "combat_type": "wind",
+      "path": "nihility",
+      "release": "1.0-0"
+    },
+    {
+      "itemID": 1107,
+      "name": "clara",
+      "rarity": 5,
+      "combat_type": "physical",
+      "path": "destruction",
+      "gachaCardOffset": {
+        "l": 70,
+        "t": 175
+      }
+    },
+    {
+      "itemID": 1106,
+      "name": "pela",
+      "rarity": 4,
+      "combat_type": "ice",
+      "path": "nihility",
+      "release": "1.0-0",
+      "splashartOffset": {
+        "l": 58,
+        "t": 45
+      },
+      "gachaCardOffset": {
+        "t": 135,
+        "w": 480,
+        "l": 100
+      }
+    },
+    {
+      "itemID": 1105,
+      "name": "natasha",
+      "rarity": 4,
+      "combat_type": "physical",
+      "path": "abundance",
+      "release": "1.0-0",
+      "splashartOffset": {
+        "t": 50,
+        "w": 80
+      },
+      "gachaCardOffset": {
+        "l": 30,
+        "t": 215
+      }
+    },
+    {
+      "itemID": 1104,
+      "name": "gepard",
+      "rarity": 5,
+      "combat_type": "ice",
+      "path": "preservation",
+      "splashartOffset": {
+        "t": 40
+      },
+      "gachaCardOffset": {
+        "l": 0,
+        "t": 100,
+        "w": 580
+      }
+    },
+    {
+      "itemID": 1103,
+      "name": "serval",
+      "rarity": 4,
+      "combat_type": "lightning",
+      "path": "erudition",
+      "release": "1.0-0",
+      "gachaCardOffset": {
+        "l": 25,
+        "t": 125,
+        "w": 575
+      }
+    },
+    {
+      "itemID": 1101,
+      "name": "bronya",
+      "rarity": 5,
+      "combat_type": "wind",
+      "path": "harmony",
+      "splashartOffset": {
+        "t": 33,
+        "w": 100,
+        "l": 55
+      },
+      "gachaCardOffset": {
+        "t": 70,
+        "w": 640,
+        "l": 70
+      }
+    },
+    {
+      "itemID": 1013,
+      "name": "herta",
+      "rarity": 4,
+      "combat_type": "ice",
+      "path": "erudition",
+      "release": "1.0-0",
+      "splashartOffset": {
+        "t": 60,
+        "l": 55
+      },
+      "gachaCardOffset": {
+        "w": 350,
+        "t": 195,
+        "l": 45
+      }
+    },
+    {
+      "itemID": 1009,
+      "name": "asta",
+      "rarity": 4,
+      "combat_type": "fire",
+      "path": "harmony",
+      "release": "1.0-0",
+      "gachaCardOffset": {
+        "t": 145
+      }
+    },
+    {
+      "itemID": 1008,
+      "name": "arlan",
+      "rarity": 4,
+      "combat_type": "lightning",
+      "path": "destruction",
+      "release": "1.0-0",
+      "gachaCardOffset": {
+        "t": 100,
+        "l": -30,
+        "w": 450
+      }
+    },
+    {
+      "itemID": 1004,
+      "name": "welt",
+      "rarity": 5,
+      "combat_type": "imaginary",
+      "path": "nihility",
+      "gachaCardOffset": {
+        "w": 445,
+        "t": 220,
+        "l": 55
+      }
+    },
+    {
+      "name": "himeko",
+      "rarity": 5,
+      "itemID": 1003,
+      "combat_type": "fire",
+      "path": "erudition",
+      "splashartOffset": {
+        "t": 32,
+        "w": 90
+      },
+      "gachaCardOffset": {
+        "l": 55,
+        "t": 60,
+        "w": 520
+      }
+    },
+    {
+      "name": "dan-heng",
+      "itemID": 1002,
+      "rarity": 4,
+      "combat_type": "wind",
+      "path": "hunt",
+      "release": "1.0-0",
+      "splashartOffset": {
+        "w": 90,
+        "t": 45
+      },
+      "gachaCardOffset": {
+        "t": 110,
+        "l": 13,
+        "w": 520
+      }
+    },
+    {
+      "itemID": 1001,
+      "name": "march-7th",
+      "rarity": 4,
+      "combat_type": "ice",
+      "path": "preservation",
+      "release": "1.0-0",
+      "splashartOffset": {
+        "t": 45,
+        "w": 100
+      },
+      "gachaCardOffset": {
+        "t": 160
+      }
+    }
+  ],
+  "lightcones": [
+    {
+      "itemID": 23059,
+      "name": "reforged-in-hellfire",
+      "rarity": 5,
+      "path": "nihility",
+      "limited": true,
+      "bannerOffset": {
+        "b": -133,
+        "l": 33
+      }
+    },
+    {
+      "itemID": 23057,
+      "name": "until-the-flowers-bloom-again",
+      "rarity": 5,
+      "path": "elation",
+      "limited": true,
+      "bannerOffset": {
+        "b": -90,
+        "l": 33
+      }
+    },
+    {
+      "itemID": 23058,
+      "name": "welcome-to-the-cosmic-city",
+      "rarity": 5,
+      "path": "elation",
+      "limited": true,
+      "bannerOffset": {
+        "b": -110,
+        "l": 40
+      }
+    },
+    {
+      "itemID": 23056,
+      "name": "the-finale-of-a-lie",
+      "rarity": 5,
+      "path": "hunt",
+      "limited": true,
+      "bannerOffset": {
+        "b": -110,
+        "l": 40
+      }
+    },
+    {
+      "itemID": 23053,
+      "name": "dazzled-by-a-flowery-world",
+      "rarity": 5,
+      "path": "elation",
+      "limited": true,
+      "bannerOffset": {
+        "b": -110,
+        "l": 40
+      }
+    },
+    {
+      "itemID": 23054,
+      "name": "when-she-decided-to-see",
+      "rarity": 5,
+      "path": "elation",
+      "limited": true,
+      "bannerOffset": {
+        "b": -95,
+        "l": 38
+      }
+    },
+    {
+      "itemID": 20024,
+      "name": "lingering-tear",
+      "rarity": 3,
+      "path": "elation"
+    },
+    {
+      "itemID": 20023,
+      "name": "sneering",
+      "rarity": 3,
+      "path": "elation"
+    },
+    {
+      "itemID": 23050,
+      "name": "never-forget-her-flame",
+      "rarity": 5,
+      "path": "nihility",
+      "limited": true,
+      "bannerOffset": {
+        "b": -160,
+        "l": 3,
+        "w": 120
+      }
+    },
+    {
+      "itemID": 23052,
+      "name": "this-love-forever",
+      "rarity": 5,
+      "path": "remembrance",
+      "limited": true,
+      "bannerOffset": {
+        "b": -115,
+        "l": 25
+      }
+    },
+    {
+      "itemID": 23051,
+      "name": "though-worlds-apart",
+      "rarity": 5,
+      "path": "preservation",
+      "limited": true,
+      "bannerOffset": {
+        "b": -115,
+        "l": 35
+      }
+    },
+    {
+      "itemID": 23049,
+      "animationID": "ITPYWyeEEkA",
+      "name": "to-evernights-stars",
+      "rarity": 5,
+      "path": "remembrance",
+      "limited": true,
+      "bannerOffset": {
+        "b": -115,
+        "l": 35
+      }
+    },
+    {
+      "itemID": 23048,
+      "animationID": "_IytvhveZnI",
+      "name": "epoch-etched-in-golden-blood",
+      "rarity": 5,
+      "path": "harmony",
+      "limited": true,
+      "bannerOffset": {
+        "b": -115,
+        "l": 35
+      }
+    },
+    {
+      "itemID": 23047,
+      "animationID": "utYFH8ulYjI",
+      "name": "why-does-the-ocean-sing",
+      "rarity": 5,
+      "path": "nihility",
+      "limited": true,
+      "bannerOffset": {
+        "b": -115,
+        "l": 35
+      }
+    },
+    {
+      "itemID": 21054,
+      "name": "the-storys-next-page",
+      "rarity": 4,
+      "path": "remembrance",
+      "limited": true,
+      "release": "3.4-1"
+    },
+    {
+      "itemID": 23046,
+      "animationID": "jovWSHPVlUM",
+      "name": "the-hell-where-ideals-burn",
+      "rarity": 5,
+      "path": "hunt",
+      "limited": true,
+      "bannerOffset": {
+        "b": -115,
+        "l": 35
+      }
+    },
+    {
+      "itemID": 23045,
+      "animationID": "ALiFRmKnXzY",
+      "name": "a-thankless-coronation",
+      "rarity": 5,
+      "path": "destruction",
+      "limited": true,
+      "bannerOffset": {
+        "b": -115,
+        "l": 53
+      }
+    },
+    {
+      "itemID": 23044,
+      "animationID": "zo8jNDlIl6c",
+      "name": "thus-burns-the-dawn",
+      "rarity": 5,
+      "path": "destruction",
+      "limited": true,
+      "bannerOffset": {
+        "b": -105,
+        "l": 52
+      }
+    },
+    {
+      "itemID": 23043,
+      "animationID": "bBL2ve6GJ7Q",
+      "name": "lies-dance-on-the-breeze",
+      "rarity": 5,
+      "path": "nihility",
+      "limited": true,
+      "bannerOffset": {
+        "b": -40,
+        "l": 27
+      }
+    },
+    {
+      "itemID": 23042,
+      "animationID": "TrWp1Avo5yY",
+      "name": "long-may-rainbows-adorn-the-sky",
+      "rarity": 5,
+      "path": "remembrance",
+      "limited": true,
+      "bannerOffset": {
+        "b": -110,
+        "l": 20
+      }
+    },
+    {
+      "itemID": 23041,
+      "animationID": "wF3q2zOt4yc",
+      "name": "life-should-be-cast-to-flames",
+      "rarity": 5,
+      "path": "erudition",
+      "limited": true,
+      "bannerOffset": {
+        "b": -120,
+        "l": 37
+      }
+    },
+    {
+      "animationID": "klOOBYEBLQ8",
+      "itemID": 23040,
+      "name": "make-farewells-more-beautiful",
+      "rarity": 5,
+      "path": "remembrance",
+      "limited": true,
+      "bannerOffset": {
+        "b": -110,
+        "l": 40
+      }
+    },
+    {
+      "animationID": "K_l1Oc_1zaA",
+      "itemID": 23039,
+      "name": "flame-of-blood-blaze-my-path",
+      "rarity": 5,
+      "path": "destruction",
+      "limited": true,
+      "bannerOffset": {
+        "b": -132,
+        "l": 43
+      }
+    },
+    {
+      "itemID": 23038,
+      "animationID": "Rf6F7-pYKNQ",
+      "name": "if-time-were-a-flower",
+      "rarity": 5,
+      "path": "harmony",
+      "limited": true,
+      "bannerOffset": {
+        "b": -110,
+        "l": 35
+      }
+    },
+    {
+      "itemID": 21051,
+      "animationID": "R8ZZj1oJQ-Y",
+      "name": "geniuses-greetings",
+      "rarity": 4,
+      "path": "remembrance",
+      "limited": true
+    },
+    {
+      "itemID": 23036,
+      "animationID": "m9WVjeFNrSI",
+      "name": "time-woven-into-gold",
+      "rarity": 5,
+      "path": "remembrance",
+      "limited": true,
+      "bannerOffset": {
+        "b": -170,
+        "l": 25,
+        "w": 130
+      }
+    },
+    {
+      "itemID": 23037,
+      "animationID": "ra8826zieEk",
+      "name": "into-the-unreachable-veil",
+      "rarity": 5,
+      "path": "erudition",
+      "limited": true,
+      "bannerOffset": {
+        "b": -150,
+        "l": 33,
+        "w": 115
+      }
+    },
+    {
+      "itemID": 20022,
+      "name": "reminiscence",
+      "rarity": 3,
+      "path": "remembrance"
+    },
+    {
+      "itemID": 20021,
+      "name": "shadowburn",
+      "rarity": 3,
+      "path": "remembrance"
+    },
+    {
+      "itemID": 23035,
+      "animationID": "mnU1cdlaemk",
+      "name": "long-road-leads-home",
+      "rarity": 5,
+      "path": "nihility",
+      "limited": true,
+      "bannerOffset": {
+        "b": -195,
+        "l": 2,
+        "w": 145
+      }
+    },
+    {
+      "itemID": 23034,
+      "animationID": "dHlIxOaoZrI",
+      "name": "a-grounded-ascent",
+      "rarity": 5,
+      "path": "harmony",
+      "limited": true,
+      "bannerOffset": {
+        "b": -100,
+        "l": 25,
+        "w": 90
+      }
+    },
+    {
+      "itemID": 21048,
+      "name": "dreams-montage",
+      "rarity": 4,
+      "path": "abundance",
+      "limited": true
+    },
+    {
+      "itemID": 23033,
+      "animationID": "sNdRYS68Jw0",
+      "name": "ninjutsu-inscription",
+      "rarity": 5,
+      "path": "erudition",
+      "limited": true,
+      "bannerOffset": {
+        "b": -132,
+        "l": 43
+      }
+    },
+    {
+      "itemID": 21047,
+      "animationID": "BSHsAtXYusw",
+      "name": "shadowed-by-night",
+      "rarity": 4,
+      "path": "hunt",
+      "limited": true
+    },
+    {
+      "itemID": 23032,
+      "animationID": "iwaXn3FoGE8",
+      "name": "scent-alone-stays-true",
+      "rarity": 5,
+      "path": "abundance",
+      "limited": true,
+      "bannerOffset": {
+        "b": -40,
+        "l": 50
+      }
+    },
+    {
+      "itemID": 23031,
+      "animationID": "6-Iq_aD6pTc",
+      "name": "i-venture-forth-to-hunt",
+      "rarity": 5,
+      "path": "hunt",
+      "limited": true,
+      "bannerOffset": {
+        "t": -30,
+        "l": 35,
+        "w": 150
+      }
+    },
+    {
+      "itemID": 21046,
+      "animationID": "1yD19scR4FQ",
+      "name": "poised-to-bloom",
+      "rarity": 4,
+      "path": "harmony",
+      "limited": true
+    },
+    {
+      "itemID": 23029,
+      "animationID": "6vnEaW1AkXE",
+      "name": "those-many-springs",
+      "rarity": 5,
+      "path": "nihility",
+      "limited": true,
+      "bannerOffset": {
+        "t": -5,
+        "l": 40
+      }
+    },
+    {
+      "itemID": 23030,
+      "animationID": "HClcD4rj_Mw",
+      "name": "dance-at-sunset",
+      "rarity": 5,
+      "path": "destruction",
+      "limited": true,
+      "bannerOffset": {
+        "t": -40,
+        "l": 3,
+        "w": 135
+      }
+    },
+    {
+      "itemID": 21045,
+      "animationID": "2YY3vb7tIho",
+      "name": "after-the-charmony-fall",
+      "rarity": 4,
+      "path": "erudition",
+      "limited": true
+    },
+    {
+      "itemID": 23028,
+      "animationID": "ngTMWlZ6bU8",
+      "name": "yet-hope-is-priceless",
+      "rarity": 5,
+      "path": "erudition",
+      "limited": true,
+      "bannerOffset": {
+        "t": -5,
+        "l": 40
+      }
+    },
+    {
+      "itemID": 23025,
+      "animationID": "0gDodxkbzCM",
+      "name": "whereabouts-should-dreams-rest",
+      "rarity": 5,
+      "path": "destruction",
+      "limited": true,
+      "bannerOffset": {
+        "t": -5,
+        "l": 29
+      }
+    },
+    {
+      "itemID": 23027,
+      "animationID": "Bg_SF18T_zQ",
+      "name": "sailing-towards-a-second-life",
+      "rarity": 5,
+      "path": "hunt",
+      "limited": true,
+      "bannerOffset": {
+        "t": -5,
+        "l": 50
+      }
+    },
+    {
+      "itemID": 21044,
+      "animationID": "A93C0IfRWgI",
+      "name": "boundless-choreo",
+      "rarity": 4,
+      "path": "nihility",
+      "limited": true
+    },
+    {
+      "itemID": 23026,
+      "animationID": "QUqVsbYVwnk",
+      "name": "flowing-nightglow",
+      "rarity": 5,
+      "path": "harmony",
+      "limited": true,
+      "bannerOffset": {
+        "t": -90,
+        "l": 25,
+        "w": 80
+      }
+    },
+    {
+      "itemID": 21043,
+      "animationID": "AQEevegC7xE",
+      "name": "concert-for-two",
+      "rarity": 4,
+      "path": "preservation",
+      "limited": true
+    },
+    {
+      "itemID": 23023,
+      "animationID": "ErS6nbtR2XA",
+      "name": "inherently-unjust-destiny",
+      "rarity": 5,
+      "path": "preservation",
+      "limited": true,
+      "bannerOffset": {
+        "t": -35,
+        "l": 35,
+        "w": 115
+      }
+    },
+    {
+      "itemID": 23024,
+      "animationID": "yvExiR7oXl8",
+      "name": "along-the-passing-shore",
+      "rarity": 5,
+      "path": "nihility",
+      "limited": true,
+      "bannerOffset": {
+        "t": -5,
+        "l": 0,
+        "w": 110
+      }
+    },
+    {
+      "itemID": 21042,
+      "animationID": "-5HaYtTLyw0",
+      "name": "indelible-promise",
+      "rarity": 4,
+      "limited": true,
+      "path": "destruction"
+    },
+    {
+      "itemID": 23021,
+      "animationID": "sbnQ0P9mv9Q",
+      "name": "earthly-escapade",
+      "rarity": 5,
+      "path": "harmony",
+      "limited": true,
+      "bannerOffset": {
+        "t": -8,
+        "l": 50,
+        "w": 90
+      }
+    },
+    {
+      "itemID": 23022,
+      "name": "reforged-remembrance",
+      "animationID": "XKCRw_SmjK0",
+      "rarity": 5,
+      "path": "nihility",
+      "limited": true,
+      "bannerOffset": {
+        "t": -29,
+        "l": 37,
+        "w": 102,
+        "xOrigin": 110,
+        "yOrigin": 20
+      }
+    },
+    {
+      "itemID": 23020,
+      "animationID": "MADKMncaz6I",
+      "name": "baptism-of-pure-thought",
+      "rarity": 5,
+      "path": "hunt",
+      "limited": true,
+      "bannerOffset": {
+        "t": -15,
+        "l": 45,
+        "w": 75
+      }
+    },
+    {
+      "itemID": 23019,
+      "animationID": "jEvorWEMdwk",
+      "name": "past-self-in-mirror",
+      "rarity": 5,
+      "path": "harmony",
+      "limited": true,
+      "bannerOffset": {
+        "b": -88,
+        "r": -21,
+        "w": 90
+      }
+    },
+    {
+      "itemID": 23018,
+      "animationID": "nG3WNMIxI3c",
+      "name": "an-instance-before-a-gaze",
+      "rarity": 5,
+      "path": "erudition",
+      "limited": true,
+      "bannerOffset": {
+        "b": -100,
+        "r": -21,
+        "w": 90,
+        "xOrigin": 60
+      }
+    },
+    {
+      "itemID": 23017,
+      "animationID": "C9nDs-bY38U",
+      "name": "night-of-fright",
+      "rarity": 5,
+      "path": "abundance",
+      "limited": true,
+      "bannerOffset": {
+        "b": -85,
+        "r": -30,
+        "w": 85,
+        "xOrigin": 60
+      }
+    },
+    {
+      "itemID": 23016,
+      "animationID": "aBq2GbzXSfY",
+      "name": "worrisome-blissful",
+      "rarity": 5,
+      "path": "hunt",
+      "limited": true,
+      "bannerOffset": {
+        "b": -75,
+        "r": -50,
+        "w": 110
+      }
+    },
+    {
+      "itemID": 23014,
+      "animationID": "0T-6s02A5zA",
+      "name": "i-shall-be-my-own-sword",
+      "rarity": 5,
+      "path": "destruction",
+      "limited": true,
+      "bannerOffset": {
+        "b": -170,
+        "r": -45,
+        "w": 120
+      }
+    },
+    {
+      "itemID": 23011,
+      "animationID": "YW1i9z5Gjt4",
+      "name": "she-already-shut-her-eyes",
+      "rarity": 5,
+      "path": "preservation",
+      "limited": true,
+      "bannerOffset": {
+        "b": -110,
+        "r": -11,
+        "w": 100,
+        "yOrigin": 75
+      }
+    },
+    {
+      "itemID": 23015,
+      "animationID": "wa9V9v34GDU",
+      "name": "brighter-than-the-sun",
+      "rarity": 5,
+      "path": "destruction",
+      "limited": true,
+      "bannerOffset": {
+        "b": -80,
+        "r": -33,
+        "w": 80
+      }
+    },
+    {
+      "itemID": 23006,
+      "animationID": "UnVluNU9sRY",
+      "name": "patience-is-all-you-need",
+      "rarity": 5,
+      "path": "nihility",
+      "limited": true,
+      "bannerOffset": {
+        "b": -5,
+        "r": -3.5,
+        "w": 85,
+        "yOrigin": 10
+      }
+    },
+    {
+      "itemID": 23009,
+      "animationID": "TBozlbAOXVM",
+      "name": "the-unreachable-side",
+      "rarity": 5,
+      "path": "destruction",
+      "limited": true,
+      "bannerOffset": {
+        "b": -135,
+        "r": -10,
+        "xOrigin": 50,
+        "yOrigin": 100
+      }
+    },
+    {
+      "itemID": 23008,
+      "animationID": "nmKR12DS4ak",
+      "name": "echoes-of-the-coffin",
+      "rarity": 5,
+      "path": "abundance",
+      "limited": true,
+      "bannerOffset": {
+        "b": -127,
+        "r": -53
+      }
+    },
+    {
+      "itemID": 23007,
+      "animationID": "q-Np9DUs2ac",
+      "name": "incessant-rain",
+      "rarity": 5,
+      "path": "nihility",
+      "limited": true,
+      "bannerOffset": {
+        "b": -110,
+        "r": -22,
+        "xOrigin": 50,
+        "yOrigin": 0
+      }
+    },
+    {
+      "itemID": 23010,
+      "animationID": "RjTQyEpt4Fo",
+      "name": "before-dawn",
+      "rarity": 5,
+      "path": "erudition",
+      "limited": true,
+      "bannerOffset": {
+        "b": -120,
+        "r": -60,
+        "w": 105,
+        "xOrigin": 60
+      }
+    },
+    {
+      "itemID": 23001,
+      "animationID": "NasJ6nahDY8",
+      "name": "in-the-night",
+      "rarity": 5,
+      "path": "hunt",
+      "limited": true
+    },
+    {
+      "itemID": 23013,
+      "animationID": "yEphdnCVYH0",
+      "name": "time-waits-for-no-one",
+      "rarity": 5,
+      "path": "abundance"
+    },
+    {
+      "itemID": 23012,
+      "animationID": "9NvGwKZQahI",
+      "name": "sleep-like-the-dead",
+      "rarity": 5,
+      "path": "hunt"
+    },
+    {
+      "itemID": 23005,
+      "animationID": "q52nd-93Z4E",
+      "name": "moment-of-victory",
+      "rarity": 5,
+      "path": "preservation"
+    },
+    {
+      "itemID": 23004,
+      "animationID": "W1HK01G6hAA",
+      "name": "in-the-name-of-the-world",
+      "rarity": 5,
+      "path": "nihility"
+    },
+    {
+      "itemID": 23003,
+      "animationID": "-6d8Rr8aqlc",
+      "name": "but-the-battle-isnt-over",
+      "rarity": 5,
+      "path": "harmony"
+    },
+    {
+      "itemID": 23002,
+      "animationID": "kmowycK9_i0",
+      "name": "something-irreplaceable",
+      "rarity": 5,
+      "path": "destruction"
+    },
+    {
+      "itemID": 23000,
+      "animationID": "253h_EYkl2Y",
+      "name": "night-on-the-milky-way",
+      "rarity": 5,
+      "path": "erudition"
+    },
+    {
+      "itemID": 21020,
+      "name": "geniuses-repose",
+      "rarity": 4,
+      "path": "erudition"
+    },
+    {
+      "itemID": 21019,
+      "name": "under-the-blue-sky",
+      "rarity": 4,
+      "path": "destruction"
+    },
+    {
+      "itemID": 21018,
+      "name": "dance-dance-dance",
+      "rarity": 4,
+      "path": "harmony"
+    },
+    {
+      "itemID": 21017,
+      "animationID": "ilzzuEMrvBY",
+      "name": "subscribe-for-more",
+      "rarity": 4,
+      "path": "hunt"
+    },
+    {
+      "itemID": 21016,
+      "name": "trend-of-the-universal-market",
+      "rarity": 4,
+      "path": "preservation"
+    },
+    {
+      "itemID": 21015,
+      "animationID": "z6Wx9r9-Yyk",
+      "name": "resolution-shines-as-pearls-of-sweat",
+      "rarity": 4,
+      "path": "nihility"
+    },
+    {
+      "itemID": 21014,
+      "animationID": "6RvUYLoLwdU",
+      "name": "perfect-timing",
+      "rarity": 4,
+      "path": "abundance"
+    },
+    {
+      "itemID": 21013,
+      "animationID": "dv1iKGqDukU",
+      "name": "make-the-world-clamor",
+      "rarity": 4,
+      "path": "erudition"
+    },
+    {
+      "itemID": 21012,
+      "animationID": "NLf_vLmI0js",
+      "name": "a-secret-vow",
+      "rarity": 4,
+      "path": "destruction"
+    },
+    {
+      "itemID": 21011,
+      "animationID": "a7zZpEJfnao",
+      "name": "planetary-rendezvous",
+      "rarity": 4,
+      "path": "harmony"
+    },
+    {
+      "itemID": 21010,
+      "name": "swordplay",
+      "rarity": 4,
+      "path": "hunt"
+    },
+    {
+      "itemID": 21009,
+      "animationID": "wT1sgjJ3e7E",
+      "name": "landaus-choice",
+      "rarity": 4,
+      "path": "preservation"
+    },
+    {
+      "itemID": 21008,
+      "animationID": "CI7LC4qjWWk",
+      "name": "eyes-of-the-prey",
+      "rarity": 4,
+      "path": "nihility"
+    },
+    {
+      "itemID": 21007,
+      "animationID": "q1-h-zbho3k",
+      "name": "shared-feeling",
+      "rarity": 4,
+      "path": "abundance"
+    },
+    {
+      "itemID": 21006,
+      "animationID": "jEugKDGVG90",
+      "name": "the-birth-of-the-self",
+      "rarity": 4,
+      "path": "erudition"
+    },
+    {
+      "itemID": 21005,
+      "animationID": "v6gl5nrnkXk",
+      "name": "the-moles-welcome-you",
+      "rarity": 4,
+      "path": "destruction"
+    },
+    {
+      "itemID": 21004,
+      "animationID": "Ooh0cVjgmtQ",
+      "name": "memories-of-the-past",
+      "rarity": 4,
+      "path": "harmony"
+    },
+    {
+      "itemID": 21003,
+      "animationID": "BTyv-qofLw8",
+      "name": "only-silence-remains",
+      "rarity": 4,
+      "path": "hunt"
+    },
+    {
+      "itemID": 21002,
+      "animationID": "pO2JeQdmEIc",
+      "name": "day-one-of-my-new-life",
+      "rarity": 4,
+      "path": "preservation"
+    },
+    {
+      "itemID": 21001,
+      "animationID": "2zviBc-u1Ko",
+      "name": "good-night-and-sleep-well",
+      "rarity": 4,
+      "path": "nihility"
+    },
+    {
+      "itemID": 21000,
+      "animationID": "FWa_eq11oDM",
+      "name": "post-op-conversation",
+      "rarity": 4,
+      "path": "abundance"
+    },
+    {
+      "itemID": 20020,
+      "name": "sagacity",
+      "rarity": 3,
+      "path": "erudition"
+    },
+    {
+      "itemID": 20019,
+      "name": "mediation",
+      "rarity": 3,
+      "path": "harmony"
+    },
+    {
+      "itemID": 20018,
+      "name": "hidden-shadow",
+      "rarity": 3,
+      "path": "nihility"
+    },
+    {
+      "itemID": 20017,
+      "name": "pioneering",
+      "rarity": 3,
+      "path": "preservation"
+    },
+    {
+      "itemID": 20016,
+      "name": "mutual-demise",
+      "rarity": 3,
+      "path": "destruction"
+    },
+    {
+      "itemID": 20015,
+      "name": "multiplication",
+      "rarity": 3,
+      "path": "abundance"
+    },
+    {
+      "itemID": 20014,
+      "name": "adversarial",
+      "rarity": 3,
+      "path": "hunt"
+    },
+    {
+      "itemID": 20013,
+      "name": "passkey",
+      "rarity": 3,
+      "path": "erudition"
+    },
+    {
+      "itemID": 20012,
+      "name": "meshing-cogs",
+      "rarity": 3,
+      "path": "harmony"
+    },
+    {
+      "itemID": 20011,
+      "name": "loop",
+      "rarity": 3,
+      "path": "nihility"
+    },
+    {
+      "itemID": 20010,
+      "name": "defense",
+      "rarity": 3,
+      "path": "preservation"
+    },
+    {
+      "itemID": 20009,
+      "name": "shattered-home",
+      "rarity": 3,
+      "path": "destruction"
+    },
+    {
+      "itemID": 20008,
+      "name": "fine-fruit",
+      "rarity": 3,
+      "path": "abundance"
+    },
+    {
+      "itemID": 20007,
+      "name": "darting-arrow",
+      "rarity": 3,
+      "path": "hunt"
+    },
+    {
+      "itemID": 20006,
+      "name": "data-bank",
+      "rarity": 3,
+      "path": "erudition"
+    },
+    {
+      "itemID": 20005,
+      "name": "chorus",
+      "rarity": 3,
+      "path": "harmony"
+    },
+    {
+      "itemID": 20004,
+      "name": "void",
+      "rarity": 3,
+      "path": "nihility"
+    },
+    {
+      "itemID": 20003,
+      "name": "amber",
+      "rarity": 3,
+      "path": "preservation"
+    },
+    {
+      "itemID": 20002,
+      "name": "collapsing-sky",
+      "rarity": 3,
+      "path": "destruction"
+    },
+    {
+      "itemID": 20001,
+      "name": "cornucopia",
+      "rarity": 3,
+      "path": "abundance"
+    },
+    {
+      "itemID": 20000,
+      "name": "arrows",
+      "rarity": 3,
+      "path": "hunt"
+    }
+  ],
+  "banners": [
+    {
+      "id": 1,
+      "name": "departure",
+      "type": "starter"
+    },
+    {
+      "id": 2,
+      "name": "stellar",
+      "type": "regular"
+    },
+    {
+      "id": 3,
+      "name": "brilliant-fixation",
+      "featured": "in-the-night",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 4,
+      "name": "butterfly-on-swordtip",
+      "featured": "seele",
+      "type": "character-event"
+    },
+    {
+      "id": 5,
+      "name": "swirl-of-heavenly-spear",
+      "featured": "jing-yuan",
+      "type": "character-event"
+    },
+    {
+      "id": 6,
+      "name": "contract-zero",
+      "featured": "silver-wolf",
+      "type": "character-event"
+    },
+    {
+      "id": 7,
+      "name": "laic-pursuit",
+      "featured": "luocha",
+      "type": "character-event"
+    },
+    {
+      "id": 8,
+      "name": "nessun-dorma",
+      "featured": "kafka",
+      "type": "character-event"
+    },
+    {
+      "id": 9,
+      "name": "a-lost-soul",
+      "featured": "blade",
+      "type": "character-event"
+    },
+    {
+      "id": 10,
+      "name": "epochal-spectrum",
+      "featured": "imbibitor-lunae",
+      "type": "character-event"
+    },
+    {
+      "id": 11,
+      "name": "foreseen-foreknown-foretold",
+      "featured": "fu-xuan",
+      "type": "character-event"
+    },
+    {
+      "id": 12,
+      "name": "gentle-eclipse-of-the-moon",
+      "featured": "jingliu",
+      "type": "character-event"
+    },
+    {
+      "id": 13,
+      "name": "sunset-clause",
+      "featured": "topaz",
+      "type": "character-event"
+    },
+    {
+      "id": 14,
+      "name": "brilliant-fixation",
+      "featured": "i-shall-be-my-own-sword",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 15,
+      "name": "brilliant-fixation",
+      "featured": "worrisome-blissful",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 16,
+      "name": "brilliant-fixation",
+      "featured": "before-dawn",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 17,
+      "name": "brilliant-fixation",
+      "featured": "incessant-rain",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 18,
+      "name": "brilliant-fixation",
+      "featured": "echoes-of-the-coffin",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 19,
+      "name": "brilliant-fixation",
+      "featured": "the-unreachable-side",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 20,
+      "name": "brilliant-fixation",
+      "featured": "patience-is-all-you-need",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 21,
+      "name": "brilliant-fixation",
+      "featured": "brighter-than-the-sun",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 22,
+      "name": "brilliant-fixation",
+      "featured": "she-already-shut-her-eyes",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 23,
+      "name": "bloom-in-gloom",
+      "featured": "huohuo",
+      "type": "character-event"
+    },
+    {
+      "id": 24,
+      "name": "brilliant-fixation",
+      "featured": "night-of-fright",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 25,
+      "name": "thorns-of-scented-crown",
+      "featured": "argenti",
+      "type": "character-event"
+    },
+    {
+      "id": 26,
+      "name": "brilliant-fixation",
+      "featured": "an-instance-before-a-gaze",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 27,
+      "name": "floral-triptych",
+      "featured": "ruan-mei",
+      "type": "character-event"
+    },
+    {
+      "id": 28,
+      "name": "brilliant-fixation",
+      "featured": "past-self-in-mirror",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 29,
+      "name": "panta-rhei",
+      "featured": "dr-ratio",
+      "type": "character-event"
+    },
+    {
+      "id": 30,
+      "name": "brilliant-fixation",
+      "featured": "baptism-of-pure-thought",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 31,
+      "name": "ripples-in-reflection",
+      "featured": "black-swan",
+      "type": "character-event"
+    },
+    {
+      "id": 32,
+      "name": "brilliant-fixation",
+      "featured": "reforged-remembrance",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 33,
+      "name": "sparkling-splendor",
+      "featured": "sparkle",
+      "type": "character-event"
+    },
+    {
+      "id": 34,
+      "name": "brilliant-fixation",
+      "featured": "earthly-escapade",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 35,
+      "name": "words-of-yore",
+      "featured": "acheron",
+      "type": "character-event"
+    },
+    {
+      "id": 36,
+      "name": "brilliant-fixation",
+      "featured": "along-the-passing-shore",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 37,
+      "name": "gilded-imprisonment",
+      "featured": "aventurine",
+      "type": "character-event"
+    },
+    {
+      "id": 38,
+      "name": "brilliant-fixation",
+      "featured": "inherently-unjust-destiny",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 39,
+      "name": "just-intonation",
+      "featured": "robin",
+      "type": "character-event"
+    },
+    {
+      "id": 40,
+      "name": "brilliant-fixation",
+      "featured": "flowing-nightglow",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 41,
+      "name": "dusty-trails-lone-star",
+      "featured": "boothill",
+      "type": "character-event"
+    },
+    {
+      "id": 42,
+      "name": "brilliant-fixation",
+      "featured": "sailing-towards-a-second-life",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 43,
+      "name": "firefull-flyshine",
+      "featured": "firefly",
+      "type": "character-event"
+    },
+    {
+      "id": 44,
+      "name": "brilliant-fixation",
+      "featured": "whereabouts-should-dreams-rest",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 45,
+      "name": "lien-on-life-lease-on-fate",
+      "featured": "jade",
+      "type": "character-event"
+    },
+    {
+      "id": 46,
+      "name": "brilliant-fixation",
+      "featured": "yet-hope-is-priceless",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 47,
+      "name": "earth-hurled-ether-curled",
+      "featured": "yunli",
+      "type": "character-event"
+    },
+    {
+      "id": 48,
+      "name": "brilliant-fixation",
+      "featured": "dance-at-sunset",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 49,
+      "name": "cauldron-contrivance",
+      "featured": "jiaoqiu",
+      "type": "character-event"
+    },
+    {
+      "id": 50,
+      "name": "brilliant-fixation",
+      "featured": "those-many-springs",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 51,
+      "name": "stormriders-bold",
+      "featured": "feixiao",
+      "type": "character-event"
+    },
+    {
+      "id": 52,
+      "name": "brilliant-fixation",
+      "featured": "i-venture-forth-to-hunt",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 53,
+      "name": "let-scent-sink-in",
+      "featured": "lingsha",
+      "type": "character-event"
+    },
+    {
+      "id": 54,
+      "name": "brilliant-fixation",
+      "featured": "scent-alone-stays-true",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 55,
+      "name": "eyes-of-a-ninja",
+      "featured": "rappa",
+      "type": "character-event"
+    },
+    {
+      "id": 56,
+      "name": "brilliant-fixation",
+      "featured": "ninjutsu-inscription",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 57,
+      "name": "eyes-to-the-stars",
+      "featured": "sunday",
+      "type": "character-event"
+    },
+    {
+      "id": 58,
+      "name": "brilliant-fixation",
+      "featured": "a-grounded-ascent",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 59,
+      "name": "the-long-voyage-home",
+      "featured": "fugue",
+      "type": "character-event"
+    },
+    {
+      "id": 60,
+      "name": "brilliant-fixation",
+      "featured": "long-road-leads-home",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 61,
+      "name": "tailored-fate",
+      "featured": "aglaea",
+      "type": "character-event"
+    },
+    {
+      "id": 62,
+      "name": "brilliant-fixation",
+      "featured": "time-woven-into-gold",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 63,
+      "name": "message-from-beyond",
+      "featured": "the-herta",
+      "type": "character-event"
+    },
+    {
+      "id": 64,
+      "name": "brilliant-fixation",
+      "featured": "into-the-unreachable-veil",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 65,
+      "name": "hati-singa-yang-membara",
+      "featured": "mydei",
+      "type": "character-event"
+    },
+    {
+      "id": 66,
+      "name": "brilliant-fixation",
+      "featured": "flame-of-blood-blaze-my-path",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 67,
+      "name": "back-to-fons-et-origo",
+      "featured": "tribbie",
+      "type": "character-event"
+    },
+    {
+      "id": 68,
+      "name": "brilliant-fixation",
+      "featured": "if-time-were-a-flower",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 69,
+      "name": "blossom-to-the-beyond",
+      "featured": "castorice",
+      "type": "character-event"
+    },
+    {
+      "id": 70,
+      "name": "brilliant-fixation",
+      "featured": "make-farewells-more-beautiful",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 71,
+      "name": "the-universe-in-a-seed",
+      "featured": "anaxa",
+      "type": "character-event"
+    },
+    {
+      "id": 72,
+      "name": "brilliant-fixation",
+      "featured": "life-should-be-cast-to-flames",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 73,
+      "name": "a-rainbow-onto-twilight",
+      "featured": "hyacine",
+      "type": "character-event"
+    },
+    {
+      "id": 74,
+      "name": "brilliant-fixation",
+      "featured": "long-may-rainbows-adorn-the-sky",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 75,
+      "name": "slick-and-speedy-steals-the-sky",
+      "featured": "cipher",
+      "type": "character-event"
+    },
+    {
+      "id": 76,
+      "name": "brilliant-fixation",
+      "featured": "lies-dance-on-the-breeze",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 77,
+      "name": "excalibur-excelsior",
+      "featured": "saber",
+      "type": "character-event"
+    },
+    {
+      "id": 78,
+      "name": "birth-of-a-king",
+      "featured": "a-thankless-coronation",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 79,
+      "name": "i-am-the-bone-of-my-sword",
+      "featured": "archer",
+      "type": "character-event"
+    },
+    {
+      "id": 80,
+      "name": "red-radiance-of-fuyuki",
+      "featured": "the-hell-where-ideals-burn",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 81,
+      "name": "to-evermore-burn-as-the-sun",
+      "featured": "phainon",
+      "type": "character-event"
+    },
+    {
+      "id": 82,
+      "name": "brilliant-fixation",
+      "featured": "thus-burns-the-dawn",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 83,
+      "name": "winedark-swansong",
+      "featured": "hysilens",
+      "type": "character-event"
+    },
+    {
+      "id": 84,
+      "name": "brilliant-fixation",
+      "featured": "why-does-the-ocean-sing",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 85,
+      "name": "the-iron-tamer-of-tides",
+      "featured": "cerydra",
+      "type": "character-event"
+    },
+    {
+      "id": 86,
+      "name": "brilliant-fixation",
+      "featured": "epoch-etched-in-golden-blood",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 87,
+      "name": "the-remembrance-of-none",
+      "featured": "evernight",
+      "type": "character-event"
+    },
+    {
+      "id": 88,
+      "name": "brilliant-fixation",
+      "featured": "to-evernights-stars",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 89,
+      "name": "slay-until-evil-ends",
+      "featured": "dan-heng-permansor-terrae",
+      "type": "character-event"
+    },
+    {
+      "id": 90,
+      "name": "brilliant-fixation",
+      "featured": "though-worlds-apart",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 91,
+      "name": "ripples-rejoined",
+      "featured": "cyrene",
+      "type": "character-event"
+    },
+    {
+      "id": 92,
+      "name": "brilliant-fixation",
+      "featured": "this-love-forever",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 93,
+      "name": "dance-in-flame",
+      "featured": "the-dahlia",
+      "type": "character-event"
+    },
+    {
+      "id": 94,
+      "name": "brilliant-fixation",
+      "featured": "never-forget-her-flame",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 95,
+      "name": "project-party-time",
+      "featured": "sparxie",
+      "type": "character-event"
+    },
+    {
+      "id": 96,
+      "name": "brilliant-fixation",
+      "featured": "dazzled-by-a-flowery-world",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 97,
+      "name": "gleam-of-thousand-plumes",
+      "featured": "yao-guang",
+      "type": "character-event"
+    },
+    {
+      "id": 98,
+      "name": "brilliant-fixation",
+      "featured": "when-she-decided-to-see",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 99,
+      "name": "a-hunt-through-night",
+      "featured": "ashveil",
+      "type": "character-event"
+    },
+    {
+      "id": 100,
+      "name": "brilliant-fixation",
+      "featured": "the-finale-of-a-lie",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 101,
+      "name": "godmode-player",
+      "featured": "silver-wolf-lv999",
+      "type": "character-event"
+    },
+    {
+      "id": 102,
+      "name": "brilliant-fixation",
+      "featured": "welcome-to-the-cosmic-city",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 103,
+      "name": "the-demoiselle-in-charge",
+      "featured": "evanescia",
+      "type": "character-event"
+    },
+    {
+      "id": 104,
+      "name": "brilliant-fixation",
+      "featured": "until-the-flowers-bloom-again",
+      "type": "lightcone-event"
+    },
+    {
+      "id": 105,
+      "name": "now-i-am-become-blade",
+      "featured": "mortenax-blade",
+      "type": "character-event"
+    },
+    {
+      "id": 106,
+      "name": "brilliant-fixation",
+      "featured": "reforged-in-hellfire",
+      "type": "lightcone-event"
+    }
+  ],
+  "events": [
+    {
+      "patch": 1,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "4-1"
+              ],
+              "rateup": [
+                "natasha",
+                "hook",
+                "pela"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "3-1"
+              ],
+              "rateup": [
+                "good-night-and-sleep-well",
+                "the-moles-welcome-you",
+                "post-op-conversation"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "5-1"
+              ],
+              "rateup": [
+                "sushang",
+                "march-7th",
+                "tingyun"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "16-1"
+              ],
+              "rateup": [
+                "day-one-of-my-new-life",
+                "only-silence-remains",
+                "planetary-rendezvous"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 1.1,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "6-1"
+              ],
+              "rateup": [
+                "dan-heng",
+                "asta",
+                "serval"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "17-1"
+              ],
+              "rateup": [
+                "memories-of-the-past",
+                "subscribe-for-more",
+                "make-the-world-clamor"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "7-1"
+              ],
+              "rateup": [
+                "pela",
+                "qingque",
+                "yukong"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "18-1"
+              ],
+              "rateup": [
+                "good-night-and-sleep-well",
+                "geniuses-repose",
+                "dance-dance-dance"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 1.2,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "9-1"
+              ],
+              "rateup": [
+                "arlan",
+                "sushang",
+                "natasha"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "19-1"
+              ],
+              "rateup": [
+                "swordplay",
+                "a-secret-vow",
+                "shared-feeling"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "8-1"
+              ],
+              "rateup": [
+                "luka",
+                "sampo",
+                "serval"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "20-1"
+              ],
+              "rateup": [
+                "eyes-of-the-prey",
+                "resolution-shines-as-pearls-of-sweat",
+                "the-birth-of-the-self"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 1.3,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "10-1"
+              ],
+              "rateup": [
+                "yukong",
+                "asta",
+                "march-7th"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "21-1"
+              ],
+              "rateup": [
+                "dance-dance-dance",
+                "planetary-rendezvous",
+                "landaus-choice"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "11-1"
+              ],
+              "rateup": [
+                "lynx",
+                "hook",
+                "pela"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "22-1"
+              ],
+              "rateup": [
+                "perfect-timing",
+                "trend-of-the-universal-market",
+                "under-the-blue-sky"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 1.4,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "12-1"
+              ],
+              "rateup": [
+                "tingyun",
+                "qingque",
+                "sampo"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "14-1"
+              ],
+              "rateup": [
+                "memories-of-the-past",
+                "make-the-world-clamor",
+                "eyes-of-the-prey"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "13-1",
+                "4-2"
+              ],
+              "rateup": [
+                "guinaifen",
+                "luka",
+                "sushang"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "15-1",
+                "3-2"
+              ],
+              "rateup": [
+                "resolution-shines-as-pearls-of-sweat",
+                "the-moles-welcome-you",
+                "only-silence-remains"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 1.5,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "23-1"
+              ],
+              "rateup": [
+                "dan-heng",
+                "arlan",
+                "serval"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "24-1"
+              ],
+              "rateup": [
+                "subscribe-for-more",
+                "shared-feeling",
+                "trend-of-the-universal-market"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "25-1",
+                "6-2"
+              ],
+              "rateup": [
+                "hanya",
+                "lynx",
+                "asta"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "26-1",
+                "17-2"
+              ],
+              "rateup": [
+                "post-op-conversation",
+                "under-the-blue-sky",
+                "the-birth-of-the-self"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 1.6,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "27-1",
+                "9-2"
+              ],
+              "rateup": [
+                "xueyi",
+                "march-7th",
+                "tingyun"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "28-1",
+                "19-2"
+              ],
+              "rateup": [
+                "day-one-of-my-new-life",
+                "planetary-rendezvous",
+                "a-secret-vow"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "29-1",
+                "8-2"
+              ],
+              "rateup": [
+                "sushang",
+                "natasha",
+                "hook"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "30-1",
+                "20-2"
+              ],
+              "rateup": [
+                "only-silence-remains",
+                "perfect-timing",
+                "landaus-choice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 2,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "31-1",
+                "10-2"
+              ],
+              "rateup": [
+                "misha",
+                "tingyun",
+                "guinaifen"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "32-1",
+                "21-2"
+              ],
+              "rateup": [
+                "resolution-shines-as-pearls-of-sweat",
+                "indelible-promise",
+                "dance-dance-dance"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "33-1",
+                "5-2"
+              ],
+              "rateup": [
+                "sampo",
+                "qingque",
+                "hanya"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "34-1",
+                "16-2"
+              ],
+              "rateup": [
+                "under-the-blue-sky",
+                "planetary-rendezvous",
+                "geniuses-repose"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 2.1,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "35-1",
+                "7-2"
+              ],
+              "rateup": [
+                "gallagher",
+                "pela",
+                "dan-heng"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "36-1",
+                "18-2"
+              ],
+              "rateup": [
+                "good-night-and-sleep-well",
+                "post-op-conversation",
+                "subscribe-for-more"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "37-1",
+                "12-2"
+              ],
+              "rateup": [
+                "lynx",
+                "luka",
+                "serval"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "38-1",
+                "14-2"
+              ],
+              "rateup": [
+                "concert-for-two",
+                "shared-feeling",
+                "make-the-world-clamor"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 2.2,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "39-1",
+                "13-2"
+              ],
+              "rateup": [
+                "march-7th",
+                "hanya",
+                "xueyi"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "40-1",
+                "15-2"
+              ],
+              "rateup": [
+                "swordplay",
+                "boundless-choreo",
+                "perfect-timing"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "41-1",
+                "11-2"
+              ],
+              "rateup": [
+                "pela",
+                "luka",
+                "hook"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "42-1",
+                "22-2"
+              ],
+              "rateup": [
+                "a-secret-vow",
+                "geniuses-repose",
+                "landaus-choice"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 2.3,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "43-1",
+                "27-2"
+              ],
+              "rateup": [
+                "gallagher",
+                "misha",
+                "xueyi"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "44-1",
+                "28-2"
+              ],
+              "rateup": [
+                "day-one-of-my-new-life",
+                "memories-of-the-past",
+                "eyes-of-the-prey"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "45-1",
+                "25-2"
+              ],
+              "rateup": [
+                "serval",
+                "natasha",
+                "asta"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "46-1",
+                "26-2"
+              ],
+              "rateup": [
+                "trend-of-the-universal-market",
+                "shared-feeling",
+                "after-the-charmony-fall"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 2.4,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "47-1",
+                "23-2"
+              ],
+              "rateup": [
+                "hanya",
+                "yukong",
+                "lynx"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "48-1",
+                "24-2"
+              ],
+              "rateup": [
+                "perfect-timing",
+                "the-moles-welcome-you",
+                "the-birth-of-the-self"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "49-1",
+                "33-2"
+              ],
+              "rateup": [
+                "hook",
+                "guinaifen",
+                "arlan"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "50-1",
+                "34-2"
+              ],
+              "rateup": [
+                "eyes-of-the-prey",
+                "poised-to-bloom",
+                "a-secret-vow"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 2.5,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "51-1",
+                [
+                  "8-3",
+                  "31-2",
+                  "39-2"
+                ]
+              ],
+              "rateup": [
+                "moze",
+                "asta",
+                "luka"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "52-1",
+                [
+                  "20-3",
+                  "32-2",
+                  "40-2"
+                ]
+              ],
+              "rateup": [
+                "resolution-shines-as-pearls-of-sweat",
+                "swordplay",
+                "the-birth-of-the-self"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "53-1",
+                "13-3"
+              ],
+              "rateup": [
+                "misha",
+                "natasha",
+                "guinaifen"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "54-1",
+                "15-3"
+              ],
+              "rateup": [
+                "shared-feeling",
+                "shadowed-by-night",
+                "planetary-rendezvous"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 2.6,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "55-1",
+                "10-3"
+              ],
+              "rateup": [
+                "lynx",
+                "xueyi",
+                "yukong"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "56-1",
+                "21-3"
+              ],
+              "rateup": [
+                "dreams-montage",
+                "under-the-blue-sky",
+                "after-the-charmony-fall"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "35-2",
+                "37-2"
+              ],
+              "rateup": [
+                "march-7th",
+                "sampo",
+                "pela"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "36-2",
+                "38-2"
+              ],
+              "rateup": [
+                "day-one-of-my-new-life",
+                "boundless-choreo",
+                "make-the-world-clamor"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 2.7,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "57-1",
+                "5-3"
+              ],
+              "rateup": [
+                "qingque",
+                "arlan",
+                "tingyun"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "58-1",
+                "16-3"
+              ],
+              "rateup": [
+                "poised-to-bloom",
+                "the-birth-of-the-self",
+                "swordplay"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "59-1",
+                "43-2"
+              ],
+              "rateup": [
+                "gallagher",
+                "yukong",
+                "misha"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "60-1",
+                "44-2"
+              ],
+              "rateup": [
+                "indelible-promise",
+                "resolution-shines-as-pearls-of-sweat",
+                "concert-for-two"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 3,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "63-1",
+                [
+                  "53-2",
+                  "51-2",
+                  "45-2"
+                ]
+              ],
+              "rateup": [
+                "natasha",
+                "asta",
+                "moze"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "64-1",
+                [
+                  "54-2",
+                  "52-2",
+                  "46-2"
+                ]
+              ],
+              "rateup": [
+                "only-silence-remains",
+                "landaus-choice",
+                "geniuses-repose"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "61-1",
+                [
+                  "41-2",
+                  "39-3",
+                  "6-3"
+                ]
+              ],
+              "rateup": [
+                "tingyun",
+                "hanya",
+                "sushang"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "62-1",
+                [
+                  "42-2",
+                  "40-3",
+                  "17-3"
+                ]
+              ],
+              "rateup": [
+                "geniuses-greetings",
+                "subscribe-for-more",
+                "the-moles-welcome-you"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 3.1,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "67-1",
+                "47-2"
+              ],
+              "rateup": [
+                "lynx",
+                "hook",
+                "guinaifen"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "68-1",
+                "48-2"
+              ],
+              "rateup": [
+                "post-op-conversation",
+                "planetary-rendezvous",
+                "trend-of-the-universal-market"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "65-1",
+                "23-3"
+              ],
+              "rateup": [
+                "arlan",
+                "xueyi",
+                "natasha"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "66-1",
+                "24-3"
+              ],
+              "rateup": [
+                "perfect-timing",
+                "a-secret-vow",
+                "memories-of-the-past"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 3.2,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "69-1",
+                [
+                  "59-2",
+                  "49-2",
+                  "35-3"
+                ]
+              ],
+              "rateup": [
+                "pela",
+                "gallagher",
+                "lynx"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "70-1",
+                [
+                  "60-2",
+                  "50-2",
+                  "36-3"
+                ]
+              ],
+              "rateup": [
+                "good-night-and-sleep-well",
+                "post-op-conversation",
+                "boundless-choreo"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "71-1",
+                "29-2"
+              ],
+              "rateup": [
+                "dan-heng",
+                "serval",
+                "moze"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "72-1",
+                "30-2"
+              ],
+              "rateup": [
+                "perfect-timing",
+                "a-secret-vow",
+                "memories-of-the-past"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 3.3,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "73-1",
+                "63-2"
+              ],
+              "rateup": [
+                "misha",
+                "serval",
+                "natasha"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "74-1",
+                "64-2"
+              ],
+              "rateup": [
+                "shadowed-by-night",
+                "make-the-world-clamor",
+                "day-one-of-my-new-life"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "75-1",
+                "61-2"
+              ],
+              "rateup": [
+                "qingque",
+                "xueyi",
+                "sushang"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "76-1",
+                "62-2"
+              ],
+              "rateup": [
+                "geniuses-greetings",
+                "eyes-of-the-prey",
+                "shared-feeling"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 3.4,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "81-1",
+                [
+                  "67-2",
+                  "57-2",
+                  "33-3"
+                ],
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "tingyun",
+                "march-7th",
+                "yukong"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "82-1",
+                [
+                  "68-2",
+                  "58-2",
+                  "34-3"
+                ],
+                [
+                  "78-1",
+                  "80-1"
+                ]
+              ],
+              "rateup": [
+                "the-storys-next-page",
+                "planetary-rendezvous",
+                "under-the-blue-sky"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                [
+                  "43-3",
+                  "12-3",
+                  "9-3"
+                ],
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "hanya",
+                "lynx",
+                "luka"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                [
+                  "44-3",
+                  "14-3",
+                  "19-3"
+                ],
+                [
+                  "78-1",
+                  "80-1"
+                ]
+              ],
+              "rateup": [
+                "a-secret-vow",
+                "subscribe-for-more",
+                "resolution-shines-as-pearls-of-sweat"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 3.5,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "83-1",
+                "8-4",
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "asta",
+                "arlan",
+                "hook"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "84-1",
+                "20-4",
+                [
+                  "78-1",
+                  "80-1"
+                ]
+              ],
+              "rateup": [
+                "eyes-of-the-prey",
+                "poised-to-bloom",
+                "indelible-promise"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "85-1",
+                "6-4",
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "sampo",
+                "qingque",
+                "dan-heng"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "86-1",
+                "17-4",
+                [
+                  "78-1",
+                  "80-1"
+                ]
+              ],
+              "rateup": [
+                "the-birth-of-the-self",
+                "swordplay",
+                "good-night-and-sleep-well"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 3.6,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "87-1",
+                "63-3",
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "misha",
+                "guinaifen",
+                "xueyi"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "88-1",
+                "64-3",
+                [
+                  "78-1",
+                  "80-1"
+                ]
+              ],
+              "rateup": [
+                "dreams-montage",
+                "after-the-charmony-fall",
+                "the-moles-welcome-you"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "89-1",
+                "71-2",
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "sushang",
+                "hanya",
+                "serval"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "90-1",
+                "72-2",
+                [
+                  "78-1",
+                  "80-1"
+                ]
+              ],
+              "rateup": [
+                "landaus-choice",
+                "only-silence-remains",
+                "perfect-timing"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 3.7,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "91-1",
+                [
+                  "73-2",
+                  "69-2",
+                  "67-3"
+                ],
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "moze",
+                "lynx",
+                "pela"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "92-1",
+                [
+                  "74-2",
+                  "70-2",
+                  "68-3"
+                ]
+              ],
+              "rateup": [
+                "the-storys-next-page",
+                "concert-for-two",
+                "boundless-choreo"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "91-1",
+                [
+                  "81-2",
+                  "75-2",
+                  "65-2"
+                ],
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "moze",
+                "lynx",
+                "pela"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "92-1",
+                [
+                  "82-2",
+                  "76-2",
+                  "66-2"
+                ]
+              ],
+              "rateup": [
+                "the-storys-next-page",
+                "concert-for-two",
+                "boundless-choreo"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 3.8,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "93-1",
+                "43-4",
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "gallagher",
+                "luka",
+                "march-7th"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "94-1",
+                "44-4"
+              ],
+              "rateup": [
+                "concert-for-two",
+                "good-night-and-sleep-well",
+                "memories-of-the-past"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "59-3",
+                "53-3",
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "sampo",
+                "natasha",
+                "arlan"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "60-3",
+                "54-3"
+              ],
+              "rateup": [
+                "geniuses-repose",
+                "the-moles-welcome-you",
+                "post-op-conversation"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 3,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "61-3",
+                "57-3",
+                [
+                  "77-1",
+                  "79-1"
+                ]
+              ],
+              "rateup": [
+                "tingyun",
+                "yukong",
+                "dan-heng"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "62-3",
+                "58-3"
+              ],
+              "rateup": [
+                "geniuses-greetings",
+                "trend-of-the-universal-market",
+                "dance-dance-dance"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 4,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "97-1",
+                [
+                  "87-2",
+                  "83-2",
+                  "31-3"
+                ]
+              ],
+              "rateup": [
+                "pela",
+                "hanya",
+                "qingque"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "98-1",
+                [
+                  "88-2",
+                  "84-2",
+                  "32-3"
+                ]
+              ],
+              "rateup": [
+                "planetary-rendezvous",
+                "resolution-shines-as-pearls-of-sweat",
+                "the-storys-next-page"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "95-1",
+                [
+                  "85-2",
+                  "55-2",
+                  "33-4"
+                ]
+              ],
+              "rateup": [
+                "pela",
+                "hanya",
+                "qingque"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "96-1",
+                [
+                  "86-2",
+                  "56-2",
+                  "34-4"
+                ]
+              ],
+              "rateup": [
+                "planetary-rendezvous",
+                "resolution-shines-as-pearls-of-sweat",
+                "the-storys-next-page"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 4.1,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "99-1",
+                "73-3"
+              ],
+              "rateup": [
+                "asta",
+                "moze",
+                "misha"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "100-1",
+                "74-3"
+              ],
+              "rateup": [
+                "make-the-world-clamor",
+                "shadowed-by-night",
+                "dreams-montage"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "99-1",
+                "41-3"
+              ],
+              "rateup": [
+                "asta",
+                "moze",
+                "misha"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "100-1",
+                "42-3"
+              ],
+              "rateup": [
+                "make-the-world-clamor",
+                "shadowed-by-night",
+                "dreams-montage"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 4.2,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "101-1",
+                [
+                  "93-2",
+                  "69-3",
+                  "43-5"
+                ]
+              ],
+              "rateup": [
+                "gallagher",
+                "xueyi",
+                "hook"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "102-1",
+                [
+                  "94-2",
+                  "70-3",
+                  "44-5"
+                ]
+              ],
+              "rateup": [
+                "poised-to-bloom",
+                "indelible-promise",
+                "eyes-of-the-prey"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "103-1",
+                [
+                  "67-4",
+                  "57-4",
+                  "51-3"
+                ]
+              ],
+              "rateup": [
+                "guinaifen",
+                "lynx",
+                "sushang"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "104-1",
+                [
+                  "68-4",
+                  "58-4",
+                  "52-3"
+                ]
+              ],
+              "rateup": [
+                "swordplay",
+                "memories-of-the-past",
+                "shared-feeling"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "patch": 4.3,
+      "data": [
+        {
+          "phase": 1,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "105-1",
+                "97-2"
+              ],
+              "rateup": [
+                "sampo",
+                "luka",
+                "tingyun"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "106-1",
+                "98-2"
+              ],
+              "rateup": [
+                "good-night-and-sleep-well",
+                "day-one-of-my-new-life",
+                "the-moles-welcome-you"
+              ]
+            }
+          }
+        },
+        {
+          "phase": 2,
+          "banners": {
+            "regularVersion": 1,
+            "character": {
+              "bannerID": [
+                "91-2",
+                "81-3"
+              ],
+              "rateup": [
+                "march-7th",
+                "arlan",
+                "yukong"
+              ]
+            },
+            "lightcone": {
+              "bannerID": [
+                "92-2",
+                "82-3"
+              ],
+              "rateup": [
+                "swordplay",
+                "memories-of-the-past",
+                "shared-feeling"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

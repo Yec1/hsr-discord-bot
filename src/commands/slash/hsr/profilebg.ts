@@ -44,7 +44,7 @@ export default {
 				embeds: [
 					new EmbedBuilder()
 						.setColor("#E76161")
-						.setDescription("❌ 目前沒有可用的背景圖片，請稍後再試")
+						.setDescription(tr("profile_BackgroundNoImages"))
 				]
 			});
 			return;
@@ -53,16 +53,16 @@ export default {
 		// Build select menu options (max 25)
 		const options = [
 			{
-				label: "🎲 隨機（每日更換）",
+				label: tr("profile_BackgroundRandom"),
 				value: "random",
-				description: "每天自動從官方新聞選一張背景"
+				description: tr("profile_BackgroundRandomDesc")
 			},
 			...pool.slice(0, 24).map((article, i) => ({
 				label: article.title.length > 100
 					? article.title.slice(0, 97) + "..."
 					: article.title,
 				value: `fixed:${i}`,
-				description: "固定此圖為個人簡介背景"
+				description: tr("profile_BackgroundFixedDesc")
 			}))
 		];
 
@@ -70,17 +70,15 @@ export default {
 			embeds: [
 				new EmbedBuilder()
 					.setColor("#7B8CDE")
-					.setTitle("🖼️ 選擇個人簡介背景")
-					.setDescription(
-						"背景圖片來源：崩壞：星穹鐵道官方新聞（預告 & 版本更新）\n\n請從下方選單選擇你想要的背景："
-					)
+					.setTitle(tr("profile_BackgroundSelectTitle"))
+					.setDescription(tr("profile_BackgroundSelectDesc"))
 						.setImage(pool[0]?.url ?? null)
 			],
 			components: [
 				new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
 					new StringSelectMenuBuilder()
 						.setCustomId(`profilebg_select:${interaction.user.id}`)
-						.setPlaceholder("選擇背景圖片...")
+						.setPlaceholder(tr("profile_BackgroundPlaceholder"))
 						.addOptions(options)
 				)
 			]

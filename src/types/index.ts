@@ -6,6 +6,7 @@ import {
 } from "discord.js";
 import { ClusterClient } from "discord-hybrid-sharding";
 import { QuickDB } from "quick.db";
+import type { BotLocale } from "@/utilities/core/i18n.js";
 
 export type MessageCommandType = {
 	name: string;
@@ -22,7 +23,12 @@ export type MessageCommandType = {
 	 * @param _args - ?�數
 	 * @returns
 	 */
-	execute: (message: Message, args: string[]) => Promise<any>;
+	execute: (
+		message: Message,
+		args: string[],
+		tr?: TranslationFunction,
+		locale?: BotLocale
+	) => Promise<any>;
 };
 
 export type SlashCommandType = {
@@ -33,7 +39,11 @@ export type SlashCommandType = {
 	 * @param _args - ?�數
 	 * @returns
 	 */
-	execute: (interaction: any, ..._args: string[]) => Promise<any>;
+	execute: (
+		interaction: any,
+		tr?: TranslationFunction,
+		locale?: BotLocale
+	) => Promise<any>;
 };
 
 // Discord.js ?��?类�?

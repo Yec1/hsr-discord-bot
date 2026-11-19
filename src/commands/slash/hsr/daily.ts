@@ -1,3 +1,4 @@
+import { dailyAwardAt } from "../../../utilities/core/dailyRewards.js";
 import {
 	ChatInputCommandInteraction,
 	SlashCommandBuilder,
@@ -10,6 +11,10 @@ import { claimDaily } from "@/utilities/hsr/dailyClaim.js";
 import { database } from "@/index.js";
 import { TranslationFunction } from "@/types/index.js";
 import { getLegacyAccounts } from "@/utilities/accountStore.js";
+import {
+	resolveBotLocale,
+	type BotLocale
+} from "@/utilities/core/i18n.js";
 
 // 类型定义
 interface TimeChoice {
@@ -19,9 +24,11 @@ interface TimeChoice {
 
 interface AutoDailyConfig {
 	channelId: string;
+	guildId?: string;
 	tag: string;
 	time?: string;
 	timeZone?: string;
+	notifyType?: "dm" | "channel";
 }
 
 
@@ -135,8 +142,10 @@ export default {
 	 */
 	async execute(
 		interaction: ChatInputCommandInteraction,
-		tr: TranslationFunction
+		tr: TranslationFunction,
+		preferredLocale?: BotLocale
 	): Promise<any> {
+		const locale = resolveBotLocale(preferredLocale, interaction.locale);
 		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 		const accounts = await getLegacyAccounts(database, interaction.user.id);
 		if (accounts.length === 0) {
@@ -176,10 +185,14 @@ export default {
 				`autoDaily.${interaction.user.id}`
 			)) as AutoDailyConfig | null;
 
+			const guildId = interaction.guildId ?? existingConfig?.guildId;
 			const autoDailyConfig: AutoDailyConfig = {
 				channelId: interaction.channel!.id,
+				...(guildId ? { guildId } : {}),
 				tag: tag || existingConfig?.tag || "false",
-				time: time || existingConfig?.time || "13"
+				time: time || existingConfig?.time || "13",
+				notifyType:
+					existingConfig?.notifyType === "dm" ? "dm" : "channel"
 			};
 
 			if (existingConfig?.timeZone) {
@@ -230,7 +243,7 @@ export default {
 		if (!dailyResult) return;
 		const { info, reward, rewards, res, uid: hsrUid } = dailyResult;
 
-		if (res.code === -5003 || res.info.is_sign)
+		if (res.code === -5003)
 			return interaction.editReply({
 				embeds: [
 					new EmbedBuilder()
@@ -239,31 +252,24 @@ export default {
 				]
 			});
 
-		// info.total_sign_day is post-claim (already includes today)
-		const idx = info.total_sign_day - 1; // 0-based index of today's reward
-		const ystSign = rewards.awards[idx - 1];
-		const todaySign = rewards.awards[idx] || rewards.awards[0];
-		const nextSigns = [
-			rewards.awards[idx + 1] || rewards.awards[0],
-			rewards.awards[idx + 2] || rewards.awards[0],
-			rewards.awards[idx + 3] || rewards.awards[0],
-		];
-		const mkReward = (r: any) => ({
-			name: r?.name || "",
-			count: r?.cnt ?? 1,
-			...(r?.icon ? { icon: r.icon as string } : {}),
-		});
+		const idx = info.total_sign_day - 1;
+		const ystSign = dailyAwardAt(info, rewards, -1);
+		const todaySign = dailyAwardAt(info, rewards);
+		const nextSigns = [1, 2, 3].map(offset => dailyAwardAt(info, rewards, offset));
+		const mkReward = (r: any) => r ? { name: r.name, count: r.cnt, icon: r.icon } : undefined;
 
 		let cardFile: { attachment: Buffer; name: string } | null = null;
 		try {
 			const buf = await buildHSRDailyCard({
+				locale,
 				uid: hsrUid,
 				nickname: interaction.user.displayName || tr("autoDaily_Fallback"),
 				status: "success",
 				totalDays: info.total_sign_day,
 				month: reward.month,
+                signDate: info.today,
 				signCntMissed: info.sign_cnt_missed,
-				...(ystSign ? { yesterdayReward: { ...mkReward(ystSign), claimed: idx > 0 } } : {}),
+				...(ystSign ? { yesterdayReward: { ...mkReward(ystSign)!, claimed: idx > 0 } } : {}),
 				todayReward: mkReward(todaySign),
 				nextRewards: [mkReward(nextSigns[0]), mkReward(nextSigns[1]), mkReward(nextSigns[2])],
 				labelMonthCumulativeDays: tr("card_MonthCumulativeDays").replace("<month>", String(reward.month)),
@@ -290,7 +296,7 @@ export default {
 						.setTitle(tr("daily_SignSuccess"))
 						.setThumbnail(todaySign?.icon || null)
 						.setDescription(
-							`${tr("daily_Description", { a: `**${todaySign?.name}** x${todaySign?.cnt}` })}`
+							todaySign ? tr("daily_Description", { a: `**${todaySign.name}** x${todaySign.cnt}` }) : null
 						)
 						.addFields(
 							{

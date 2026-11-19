@@ -7,9 +7,12 @@ import {
 	StringSelectMenuBuilder,
 	StringSelectMenuInteraction
 } from "discord.js";
-import { getRandomColor, getUserLang } from "@/utilities/index.js";
+import {
+	getRandomColor,
+	getResolvedUserLocale
+} from "@/utilities/index.js";
 import { getSelectMenu } from "@/utilities/hsr/selectmenu.js";
-import { toI18nLang } from "@/utilities/core/i18n.js";
+import { toStarRailResPath } from "@/utilities/core/i18n.js";
 import type { TranslationFunction } from "@/types/index.js";
 
 const resourceBase =
@@ -32,12 +35,12 @@ export async function handleGuide(
 		components: []
 	});
 
-	const locale =
-		(await getUserLang(interaction.user.id)) ||
-		toI18nLang(interaction.locale) ||
-		"en";
+	const locale = await getResolvedUserLocale(
+		interaction.user.id,
+		interaction.locale
+	);
 	const characterData = await axios.get(
-		`${resourceBase}/index_min/${locale === "tw" ? "cht" : "en"}/characters.json`
+		`${resourceBase}/index_min/${toStarRailResPath(locale)}/characters.json`
 	);
 	const selectMenus = await getSelectMenu(interaction as any, tr, "guide");
 	const imageUrl = `${resourceBase}/guide/Nwflower/character_overview/${id}.png`;

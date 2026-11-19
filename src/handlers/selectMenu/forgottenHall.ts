@@ -54,7 +54,7 @@ export async function handleForgottenHall(
 						new EmbedBuilder()
 							.setColor("#E76161")
 							.setTitle(tr("DrawError"))
-							.setDescription("無法取得遊戲資料")
+							.setDescription(tr("error_GameDataUnavailable"))
 							.setThumbnail(errorThumbnail)
 					]
 				});
@@ -150,7 +150,7 @@ export async function handleForgottenHall(
 
 	if (drawQueue.length >= drawQueueMax) {
 		await interaction
-			.editReply({ content: "⚠️ 繪製佇列已滿，請稍後再試。" })
+			.editReply({ content: tr("error_DrawQueueFull") })
 			.catch(() => {});
 		return;
 	}

@@ -1,15 +1,8 @@
-export interface RelicSubAffixEnhancementLike {
-	count?: number | null;
-	times?: number | null;
-}
+import type { RelicAffixLike } from "./relicAffix.js";
+import { getRelicSubAffixRollCount } from "./relicRolls.js";
+export { getRelicSubAffixRollCount, type RelicRollCount } from "./relicRolls.js";
+export type RelicSubAffixEnhancementLike = RelicAffixLike;
 
-export function getRelicSubAffixEnhancementCount(
-	subAffix: RelicSubAffixEnhancementLike
-): number {
-	const rawCount =
-		subAffix.count !== undefined && subAffix.count !== null
-			? Number(subAffix.count)
-			: Number(subAffix.times ?? 0);
-	if (!Number.isFinite(rawCount)) return 0;
-	return Math.min(5, Math.max(0, Math.trunc(rawCount) - 1));
+export function getRelicSubAffixEnhancementCount(affix: RelicAffixLike, rarity = 5): number {
+	return getRelicSubAffixRollCount(affix, rarity).enhancements ?? 0;
 }

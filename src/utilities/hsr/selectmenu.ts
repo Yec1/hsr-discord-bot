@@ -1,8 +1,7 @@
 import { database } from "@/index.js";
 import axios from "axios";
 import emoji from "@/assets/emoji.js";
-import { toI18nLang } from "@/utilities/core/i18n.js";
-import { getUserLang } from "@/utilities/index.js";
+import { getResolvedUserLocale } from "@/utilities/index.js";
 import { StringSelectMenuBuilder, CommandInteraction } from "discord.js";
 import {
 	loadLightConeNamesData,
@@ -80,10 +79,10 @@ async function getSelectMenu(
 	tr: any,
 	type: string
 ) {
-	const locale =
-		(await getUserLang(interaction.user.id)) ||
-		toI18nLang(interaction.locale) ||
-		"en";
+	const locale = await getResolvedUserLocale(
+		interaction.user.id,
+		interaction.locale
+	);
 
 	const localeJson = await getCharacters(locale);
 	const leaderboardData = (await database.get("LeaderBoard")) || {};

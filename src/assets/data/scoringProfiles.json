@@ -1,0 +1,5121 @@
+{
+  "schemaVersion": 2,
+  "source": "fribbels/hsr-optimizer",
+  "revision": "bd427fa36e056a905d53d0338e518c146501ea9c",
+  "updatedAt": "2026-09-30T07:19:38.535Z",
+  "contentHash": "717eebe4d454b1820420f2700b8c76c708ebc44d4f1955cf9b98aca9b91c9711",
+  "characters": {
+    "1001": {
+      "name": "March 7th",
+      "sourceCharacterId": "1001",
+      "sourcePath": "src/lib/conditionals/character/1000/March7th.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "DefenceAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "DefenceAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "DefenceAddedRatio": 1
+        },
+        "6": {
+          "DefenceAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0.4,
+        "DefenceAddedRatio": 1,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.84,
+      "contentHash": "bb76ff8ae95ca87eb089ac283e28400d448c3ccd76507534dae10cff6bb24dcc"
+    },
+    "1002": {
+      "name": "Dan Heng",
+      "sourceCharacterId": "1002",
+      "sourcePath": "src/lib/conditionals/character/1000/DanHeng.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "WindAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "fc0245693b56d11a9813e796cabafe83657590e2426df86874506d352261944f"
+    },
+    "1003": {
+      "name": "Himeko",
+      "sourceCharacterId": "1003",
+      "sourcePath": "src/lib/conditionals/character/1000/Himeko.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "FireAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "aa03499fd2b9097d108e855e86dd02ca4c867b058fa874f8baac396bd2405881"
+    },
+    "1004": {
+      "name": "Welt",
+      "sourceCharacterId": "1004b1",
+      "sourcePath": "src/lib/conditionals/character/1000/WeltB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.75,
+      "contentHash": "7ad09df37c513f6b5f234a3b6b360755c2e155961d87a5df4742a48f6c14ed6d"
+    },
+    "1005": {
+      "name": "Kafka",
+      "sourceCharacterId": "1005b1",
+      "sourcePath": "src/lib/conditionals/character/1000/KafkaB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ThunderAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.6,
+      "contentHash": "14dbb0048f06b2a34c9e859679a45a974a530bcc945ca83ae340bd927c26c813"
+    },
+    "1006": {
+      "name": "Silver Wolf",
+      "sourceCharacterId": "1006b1",
+      "sourcePath": "src/lib/conditionals/character/1000/SilverWolfB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "QuantumAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "AttackAddedRatio": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.7,
+      "contentHash": "1444035c65ebfea5d0f986a28e7aac7dc877e043c2a11580945539cabb74d0ff"
+    },
+    "1008": {
+      "name": "Arlan",
+      "sourceCharacterId": "1008",
+      "sourcePath": "src/lib/conditionals/character/1000/Arlan.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ThunderAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "1e6e8b44f7003999124120af1d6c8962dd677630f249828162a639dc0003eaaa"
+    },
+    "1009": {
+      "name": "Asta",
+      "sourceCharacterId": "1009",
+      "sourcePath": "src/lib/conditionals/character/1000/Asta.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0.1,
+        "DefenceAddedRatio": 0.25,
+        "HPDelta": 0.1,
+        "HPAddedRatio": 0.25,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 7.17,
+      "contentHash": "24174522a9f8e2f034e2b7638f6dfc8910cf659f42e33c3e16079b141d74b1e9"
+    },
+    "1013": {
+      "name": "Herta",
+      "sourceCharacterId": "1013",
+      "sourcePath": "src/lib/conditionals/character/1000/Herta.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "IceAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "0fe424d9ce6641b75385414f572a29f405a9f57bafaa722c18a9ea6469b3d70d"
+    },
+    "1014": {
+      "name": "Saber",
+      "sourceCharacterId": "1014",
+      "sourcePath": "src/lib/conditionals/character/1000/Saber.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "WindAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "b38f7a91a136e4f6e4aa1db1af1fafdf99093e42a8d7fb35cfedbd4ac80332a1"
+    },
+    "1015": {
+      "name": "Archer",
+      "sourceCharacterId": "1015",
+      "sourcePath": "src/lib/conditionals/character/1000/Archer.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "QuantumAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 0,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.6,
+      "contentHash": "9b440065ecb98b95a3571308796d175473307784b1b7686a8de5ad77f85d6ede"
+    },
+    "1101": {
+      "name": "Bronya",
+      "sourceCharacterId": "1101",
+      "sourcePath": "src/lib/conditionals/character/1100/Bronya.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.3,
+      "contentHash": "1fc6cb862658f0641234d74fe0fb3a0d3b07f9d3b1cc101eb9fa7135be066923"
+    },
+    "1102": {
+      "name": "Seele",
+      "sourceCharacterId": "1102b1",
+      "sourcePath": "src/lib/conditionals/character/1100/SeeleB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "QuantumAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "1feb5e156446f47e4809d398ac63de91c8a6a8170fb242d81b722c79e375fd7b"
+    },
+    "1103": {
+      "name": "Serval",
+      "sourceCharacterId": "1103",
+      "sourcePath": "src/lib/conditionals/character/1100/Serval.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ThunderAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "a7dc66b84458b3ef77ad4079277f10b736da2dd391d2a74a0422751ff32fdfbe"
+    },
+    "1104": {
+      "name": "Gepard",
+      "sourceCharacterId": "1104",
+      "sourcePath": "src/lib/conditionals/character/1100/Gepard.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "DefenceAddedRatio": 1
+        },
+        "4": {
+          "DefenceAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "DefenceAddedRatio": 1
+        },
+        "6": {
+          "DefenceAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0.4,
+        "DefenceAddedRatio": 1,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0.75,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.54,
+      "contentHash": "e989e9e945cc179d582b9043f369d0347b9838a8bdf3fda1f2cc282e7cb891f8"
+    },
+    "1105": {
+      "name": "Natasha",
+      "sourceCharacterId": "1105",
+      "sourcePath": "src/lib/conditionals/character/1100/Natasha.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "HealRatioBase": 1
+        },
+        "4": {
+          "HPAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9,
+      "contentHash": "1c8189e9d8b5e66ec36549e5a28fc775877f69ac99f36733969fcb67b10a0b64"
+    },
+    "1106": {
+      "name": "Pela",
+      "sourceCharacterId": "1106",
+      "sourcePath": "src/lib/conditionals/character/1100/Pela.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "StatusProbabilityBase": 1,
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "IceAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0.1,
+        "DefenceAddedRatio": 0.25,
+        "HPDelta": 0.1,
+        "HPAddedRatio": 0.25,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.85,
+      "contentHash": "1763fa1a05721c6ce06c5353c0f331e12975262dd6a44367efbde2f770349f8d"
+    },
+    "1107": {
+      "name": "Clara",
+      "sourceCharacterId": "1107",
+      "sourcePath": "src/lib/conditionals/character/1100/Clara.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "PhysicalAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "2b370cb6248f674ffe4e48cff395dc01b5c3986057f9d1b1429648286898aa59"
+    },
+    "1108": {
+      "name": "Sampo",
+      "sourceCharacterId": "1108",
+      "sourcePath": "src/lib/conditionals/character/1100/Sampo.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "WindAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "AttackAddedRatio": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.6,
+      "contentHash": "a8f215aa1140e452fe644b1f37bfce02981dd0ba2899c9314ca6e5e37100e254"
+    },
+    "1109": {
+      "name": "Hook",
+      "sourceCharacterId": "1109",
+      "sourcePath": "src/lib/conditionals/character/1100/Hook.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "FireAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "aa03499fd2b9097d108e855e86dd02ca4c867b058fa874f8baac396bd2405881"
+    },
+    "1110": {
+      "name": "Lynx",
+      "sourceCharacterId": "1110",
+      "sourcePath": "src/lib/conditionals/character/1100/Lynx.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "HealRatioBase": 1
+        },
+        "4": {
+          "HPAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9,
+      "contentHash": "1c8189e9d8b5e66ec36549e5a28fc775877f69ac99f36733969fcb67b10a0b64"
+    },
+    "1111": {
+      "name": "Luka",
+      "sourceCharacterId": "1111",
+      "sourcePath": "src/lib/conditionals/character/1100/Luka.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "PhysicalAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 10.44,
+      "contentHash": "ce1427094dc3be61a39eb5af2053d3e9575c7c9d570b0f76169b94030b41e395"
+    },
+    "1112": {
+      "name": "Topaz & Numby",
+      "sourceCharacterId": "1112",
+      "sourcePath": "src/lib/conditionals/character/1100/Topaz.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "FireAddedRatio": 1,
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "5b156fac18eb55123378bc4856e632d058916ecfa610bd9d16eea18f8902e5c7"
+    },
+    "1201": {
+      "name": "Qingque",
+      "sourceCharacterId": "1201",
+      "sourcePath": "src/lib/conditionals/character/1200/Qingque.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "QuantumAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "1feb5e156446f47e4809d398ac63de91c8a6a8170fb242d81b722c79e375fd7b"
+    },
+    "1202": {
+      "name": "Tingyun",
+      "sourceCharacterId": "1202",
+      "sourcePath": "src/lib/conditionals/character/1200/Tingyun.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0.1,
+        "DefenceAddedRatio": 0.25,
+        "HPDelta": 0.1,
+        "HPAddedRatio": 0.25,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.35,
+      "contentHash": "69f8a7d6ebd008710526c40cfecf2518f944693831c79a15dfbecbac8578069a"
+    },
+    "1203": {
+      "name": "Luocha",
+      "sourceCharacterId": "1203",
+      "sourcePath": "src/lib/conditionals/character/1200/Luocha.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HealRatioBase": 1,
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.2,
+      "contentHash": "3ca703a0f60570b29a1df89483cecb313e9a7c9b9dbb56dbc272a6dac97b29ae"
+    },
+    "1204": {
+      "name": "Jing Yuan",
+      "sourceCharacterId": "1204",
+      "sourcePath": "src/lib/conditionals/character/1200/JingYuan.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ThunderAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "1e6e8b44f7003999124120af1d6c8962dd677630f249828162a639dc0003eaaa"
+    },
+    "1205": {
+      "name": "Blade",
+      "sourceCharacterId": "1205b1",
+      "sourcePath": "src/lib/conditionals/character/1200/BladeB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "HPAddedRatio": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "WindAddedRatio": 1,
+          "HPAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.44,
+      "contentHash": "68001bff3d7341a971cac82ddfe7734bbc52ca5ca6a4b84a47c39059d413909d"
+    },
+    "1206": {
+      "name": "Sushang",
+      "sourceCharacterId": "1206",
+      "sourcePath": "src/lib/conditionals/character/1200/Sushang.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "PhysicalAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "1c5a8126327e7d2d1641241f17596ed3f1f373f24ac54065e644b8ae74256628"
+    },
+    "1207": {
+      "name": "Yukong",
+      "sourceCharacterId": "1207",
+      "sourcePath": "src/lib/conditionals/character/1200/Yukong.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.36,
+      "contentHash": "a90b12a3e27b7438b0c6ff50de0b79016a2552fbe69f3e8cb34fe252d6c8088e"
+    },
+    "1208": {
+      "name": "Fu Xuan",
+      "sourceCharacterId": "1208",
+      "sourcePath": "src/lib/conditionals/character/1200/FuXuan.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1
+        },
+        "4": {
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0.3,
+        "DefenceAddedRatio": 0.75,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.69,
+      "contentHash": "585ec062f3944d0c9fb3c24401975aa8b39011b4c6d839e05a05c815877ad287"
+    },
+    "1209": {
+      "name": "Yanqing",
+      "sourceCharacterId": "1209",
+      "sourcePath": "src/lib/conditionals/character/1200/Yanqing.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "IceAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "8630f1faa5606268ce3ab2f4f6772b7c33cae5f973db483c9785a1a73e1d195c"
+    },
+    "1210": {
+      "name": "Guinaifen",
+      "sourceCharacterId": "1210",
+      "sourcePath": "src/lib/conditionals/character/1200/Guinaifen.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "FireAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.2,
+        "AttackAddedRatio": 0.5,
+        "DefenceDelta": 0.1,
+        "DefenceAddedRatio": 0.25,
+        "HPDelta": 0.1,
+        "HPAddedRatio": 0.25,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.1,
+      "contentHash": "ffff98b2141292a532771e934a664307a3d058739a03e74fa99cc8adc099f5c7"
+    },
+    "1211": {
+      "name": "Bailu",
+      "sourceCharacterId": "1211",
+      "sourcePath": "src/lib/conditionals/character/1200/Bailu.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HealRatioBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "HPAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9,
+      "contentHash": "c8a141b5c524a5bd31fe8817d9391a622a22365fb2dcaa15bbe4cf0c4576d46c"
+    },
+    "1212": {
+      "name": "Jingliu",
+      "sourceCharacterId": "1212b1",
+      "sourcePath": "src/lib/conditionals/character/1200/JingliuB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HPAddedRatio": 1
+        },
+        "4": {
+          "HPAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "IceAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.56,
+      "contentHash": "3a0e00557c89c55244118b66b4782aab2098998afb98c8ca36b270fa92d6603e"
+    },
+    "1213": {
+      "name": "Dan Heng • Imbibitor Lunae",
+      "sourceCharacterId": "1213",
+      "sourcePath": "src/lib/conditionals/character/1200/ImbibitorLunae.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "09e656d74fe8b76ec43c381270d4518278c4981a2c880fc8ebecbe6bf2834659"
+    },
+    "1214": {
+      "name": "Xueyi",
+      "sourceCharacterId": "1214",
+      "sourcePath": "src/lib/conditionals/character/1200/Xueyi.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "QuantumAddedRatio": 1,
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 10.8,
+      "contentHash": "d21a4d9b863d22bfc81373d6b78ed3a121968f5b9ff80e89085d5e6961531275"
+    },
+    "1215": {
+      "name": "Hanya",
+      "sourceCharacterId": "1215",
+      "sourcePath": "src/lib/conditionals/character/1200/Hanya.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0.1,
+        "DefenceAddedRatio": 0.25,
+        "HPDelta": 0.1,
+        "HPAddedRatio": 0.25,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 7.17,
+      "contentHash": "c5a73a576aa4eb4f249cd9b70eb013c0f599b91afbcf3d768a0f897d29299e2d"
+    },
+    "1217": {
+      "name": "Huohuo",
+      "sourceCharacterId": "1217b1",
+      "sourcePath": "src/lib/conditionals/character/1200/HuohuoB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "HealRatioBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "HPAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9,
+      "contentHash": "1c8189e9d8b5e66ec36549e5a28fc775877f69ac99f36733969fcb67b10a0b64"
+    },
+    "1218": {
+      "name": "Jiaoqiu",
+      "sourceCharacterId": "1218",
+      "sourcePath": "src/lib/conditionals/character/1200/Jiaoqiu.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.2,
+        "AttackAddedRatio": 0.5,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.98,
+      "contentHash": "a454b2331d54913e7f7888e1caea31ee656cfa6f0b8ed52e72da55972ac5147b"
+    },
+    "1220": {
+      "name": "Feixiao",
+      "sourceCharacterId": "1220",
+      "sourcePath": "src/lib/conditionals/character/1200/Feixiao.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "WindAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "fc0245693b56d11a9813e796cabafe83657590e2426df86874506d352261944f"
+    },
+    "1221": {
+      "name": "Yunli",
+      "sourceCharacterId": "1221",
+      "sourcePath": "src/lib/conditionals/character/1200/Yunli.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "PhysicalAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "6f5f56f4601f00b48b8f8579a1fd2a0e337fe5648ea9995b0fa99c8e8d88c8e2"
+    },
+    "1222": {
+      "name": "Lingsha",
+      "sourceCharacterId": "1222",
+      "sourcePath": "src/lib/conditionals/character/1200/Lingsha.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "HealRatioBase": 1,
+          "DefenceAddedRatio": 1,
+          "HPAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "HPAddedRatio": 1,
+          "FireAddedRatio": 1
+        },
+        "6": {
+          "BreakDamageAddedRatioBase": 1,
+          "SPRatioBase": 1,
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 10.08,
+      "contentHash": "86364ef3fa7219c5673add58cf4548d5be10546f623a6c450ae9a13fd2dbf24f"
+    },
+    "1223": {
+      "name": "Moze",
+      "sourceCharacterId": "1223",
+      "sourcePath": "src/lib/conditionals/character/1200/Moze.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ThunderAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "a7dc66b84458b3ef77ad4079277f10b736da2dd391d2a74a0422751ff32fdfbe"
+    },
+    "1224": {
+      "name": "March 7th",
+      "sourceCharacterId": "1224",
+      "sourcePath": "src/lib/conditionals/character/1200/March7thImaginary.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 8.2,
+      "contentHash": "191ade5622d7e552fc66f6e73a100e71dc45a49936f1d10b21d7a7d48d46afcd"
+    },
+    "1225": {
+      "name": "Fugue",
+      "sourceCharacterId": "1225",
+      "sourcePath": "src/lib/conditionals/character/1200/Fugue.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 9.4,
+      "contentHash": "d520a40e308df95d119b9e5bc0af23d3d845d4ca97529bfb0b28eccadcde061d"
+    },
+    "1301": {
+      "name": "Gallagher",
+      "sourceCharacterId": "1301",
+      "sourcePath": "src/lib/conditionals/character/1300/Gallagher.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HealRatioBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 8.8,
+      "contentHash": "11cbd85f698c452ad4636470c948cc51f45d9b6eae3638e84cff9e530f45b3f5"
+    },
+    "1302": {
+      "name": "Argenti",
+      "sourceCharacterId": "1302",
+      "sourcePath": "src/lib/conditionals/character/1300/Argenti.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "PhysicalAddedRatio": 1,
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "6f5f56f4601f00b48b8f8579a1fd2a0e337fe5648ea9995b0fa99c8e8d88c8e2"
+    },
+    "1303": {
+      "name": "Ruan Mei",
+      "sourceCharacterId": "1303",
+      "sourcePath": "src/lib/conditionals/character/1300/RuanMei.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 8.7,
+      "contentHash": "0cd79284066f180932b0a31f90f48798c8be1cacf2ae2d3fc1255e91af7f4a35"
+    },
+    "1304": {
+      "name": "Aventurine",
+      "sourceCharacterId": "1304",
+      "sourcePath": "src/lib/conditionals/character/1300/Aventurine.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "DefenceAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "ImaginaryAddedRatio": 1,
+          "DefenceAddedRatio": 1
+        },
+        "6": {
+          "DefenceAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0.4,
+        "DefenceAddedRatio": 1,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0.25,
+        "CriticalDamageBase": 0.25,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.03,
+      "contentHash": "f9b1ccf9aa4daf958dd05f3f8be1c8c6347b5e225f383068cb018898220c7193"
+    },
+    "1305": {
+      "name": "Dr. Ratio",
+      "sourceCharacterId": "1305",
+      "sourcePath": "src/lib/conditionals/character/1300/DrRatio.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "09e656d74fe8b76ec43c381270d4518278c4981a2c880fc8ebecbe6bf2834659"
+    },
+    "1306": {
+      "name": "Sparkle",
+      "sourceCharacterId": "1306b1",
+      "sourcePath": "src/lib/conditionals/character/1300/SparkleB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.3,
+      "contentHash": "1fc6cb862658f0641234d74fe0fb3a0d3b07f9d3b1cc101eb9fa7135be066923"
+    },
+    "1307": {
+      "name": "Black Swan",
+      "sourceCharacterId": "1307b1",
+      "sourcePath": "src/lib/conditionals/character/1300/BlackSwanB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "WindAddedRatio": 1,
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.4,
+      "contentHash": "d79e9d555c4e7d3c250e1f4c47607cb5e6ede4b13492c3b6d256933a1d577199"
+    },
+    "1308": {
+      "name": "Acheron",
+      "sourceCharacterId": "1308",
+      "sourcePath": "src/lib/conditionals/character/1300/Acheron.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "ThunderAddedRatio": 1,
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "7c55a691bd4f1b48dc8029226d7a71bd617a0294f63e89e994c1d8f71f87f92c"
+    },
+    "1309": {
+      "name": "Robin",
+      "sourceCharacterId": "1309",
+      "sourcePath": "src/lib/conditionals/character/1300/Robin.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "PhysicalAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.9,
+      "contentHash": "792d5e9e321e74eea1d4aa347b28c70c2c981f0b396e0931770f565f175a32c2"
+    },
+    "1310": {
+      "name": "Firefly",
+      "sourceCharacterId": "1310b1",
+      "sourcePath": "src/lib/conditionals/character/1300/FireflyB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.2,
+        "AttackAddedRatio": 0.5,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 8.8,
+      "contentHash": "9eefee62b76ee1224b8c1b4529442a8b23d4c8659fb3cf048d6e84125ebd3be9"
+    },
+    "1312": {
+      "name": "Misha",
+      "sourceCharacterId": "1312",
+      "sourcePath": "src/lib/conditionals/character/1300/Misha.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "IceAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "8630f1faa5606268ce3ab2f4f6772b7c33cae5f973db483c9785a1a73e1d195c"
+    },
+    "1313": {
+      "name": "Sunday",
+      "sourceCharacterId": "1313",
+      "sourcePath": "src/lib/conditionals/character/1300/Sunday.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.5,
+      "contentHash": "a9905fd4af0f0327bf00b5a2aa7531ef48c5b6d35e6df370735cc045f48f3bdc"
+    },
+    "1314": {
+      "name": "Jade",
+      "sourceCharacterId": "1314",
+      "sourcePath": "src/lib/conditionals/character/1300/Jade.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "QuantumAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "1feb5e156446f47e4809d398ac63de91c8a6a8170fb242d81b722c79e375fd7b"
+    },
+    "1315": {
+      "name": "Boothill",
+      "sourceCharacterId": "1315",
+      "sourcePath": "src/lib/conditionals/character/1300/Boothill.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.1,
+        "AttackAddedRatio": 0.25,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0.25,
+        "CriticalDamageBase": 0.25,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 8.7,
+      "contentHash": "79b73fec7471a9319ff3a42d6bf3b6b5ed01722356718238ae93a8fd0d504cb9"
+    },
+    "1317": {
+      "name": "Rappa",
+      "sourceCharacterId": "1317",
+      "sourcePath": "src/lib/conditionals/character/1300/Rappa.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.2,
+        "AttackAddedRatio": 0.5,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 8.8,
+      "contentHash": "30e5bdd0de6c0c8a68c09d40d22ba7acb27f34ed3f6fb5bc1232b7715a305356"
+    },
+    "1321": {
+      "name": "The Dahlia",
+      "sourceCharacterId": "1321",
+      "sourcePath": "src/lib/conditionals/character/1300/TheDahlia.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 8.2,
+      "contentHash": "baf50276f4e08ea04ff41d0fa5eca99d9eb767abaaf5faf0d1ceeba8576aafb9"
+    },
+    "1401": {
+      "name": "The Herta",
+      "sourceCharacterId": "1401",
+      "sourcePath": "src/lib/conditionals/character/1400/TheHerta.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "IceAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "0fe424d9ce6641b75385414f572a29f405a9f57bafaa722c18a9ea6469b3d70d"
+    },
+    "1402": {
+      "name": "Aglaea",
+      "sourceCharacterId": "1402",
+      "sourcePath": "src/lib/conditionals/character/1400/Aglaea.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ThunderAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.2,
+        "AttackAddedRatio": 0.5,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.14,
+      "contentHash": "9e81ca3b4b46cfd32fa6f10a6522ca38c2210574f5c4fd8d4f07d1298f6c610b"
+    },
+    "1403": {
+      "name": "Tribbie",
+      "sourceCharacterId": "1403",
+      "sourcePath": "src/lib/conditionals/character/1400/Tribbie.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "HPAddedRatio": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "QuantumAddedRatio": 1,
+          "HPAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.56,
+      "contentHash": "76b8f73a8ee2bbe6491bf0dd0ebab923ae516df5fdc3852369af5951dd36f04d"
+    },
+    "1404": {
+      "name": "Mydei",
+      "sourceCharacterId": "1404",
+      "sourcePath": "src/lib/conditionals/character/1400/Mydei.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "HPAddedRatio": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "ImaginaryAddedRatio": 1,
+          "HPAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.44,
+      "contentHash": "0fc69778fcd14bf763cf83e614ccc01899a6441f42e11575abca3c48b6550da6"
+    },
+    "1405": {
+      "name": "Anaxa",
+      "sourceCharacterId": "1405",
+      "sourcePath": "src/lib/conditionals/character/1400/Anaxa.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "WindAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.68,
+      "contentHash": "0ed0d8c111f69a22400ff0a990cf9c2c068c0b5c41c309a94e81f82defc18cff"
+    },
+    "1406": {
+      "name": "Cipher",
+      "sourceCharacterId": "1406",
+      "sourcePath": "src/lib/conditionals/character/1400/Cipher.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "QuantumAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0.5,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.45,
+      "contentHash": "9f4589e2687afe8d43aab91f302223c905d3c7193844cd4bb2106383f631943c"
+    },
+    "1407": {
+      "name": "Castorice",
+      "sourceCharacterId": "1407",
+      "sourcePath": "src/lib/conditionals/character/1400/Castorice.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HPAddedRatio": 1
+        },
+        "4": {
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "QuantumAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 0,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.4,
+      "contentHash": "0a7067c473db841495e240dd9e6041ea0a3d711e9d997f7542ad5938c1a7d3e9"
+    },
+    "1408": {
+      "name": "Phainon",
+      "sourceCharacterId": "1408",
+      "sourcePath": "src/lib/conditionals/character/1400/Phainon.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "PhysicalAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "6bf648900591a47306162ecdb6d707254991c0e96aa7d861e2d914b8d39363b1"
+    },
+    "1409": {
+      "name": "Hyacine",
+      "sourceCharacterId": "1409",
+      "sourcePath": "src/lib/conditionals/character/1400/Hyacine.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "HPAddedRatio": 1,
+          "HealRatioBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "WindAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.08,
+      "contentHash": "ae64a5e68efb60d9563301cae6b5f9de2ab04a35f0c3416c2b400c8bad786e2d"
+    },
+    "1410": {
+      "name": "Hysilens",
+      "sourceCharacterId": "1410",
+      "sourcePath": "src/lib/conditionals/character/1400/Hysilens.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "PhysicalAddedRatio": 1,
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.6,
+      "contentHash": "659a113d59c6b16a7175f385aac5c469acda62d5f2507c270f523e2d6f0c06b1"
+    },
+    "1412": {
+      "name": "Cerydra",
+      "sourceCharacterId": "1412",
+      "sourcePath": "src/lib/conditionals/character/1400/Cerydra.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "WindAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0.75,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.45,
+      "contentHash": "9d9e2ce4e5b43b5658bcf1f5140e2855bfddee24ca28ec521bb15e17fb845111"
+    },
+    "1413": {
+      "name": "Evernight",
+      "sourceCharacterId": "1413",
+      "sourcePath": "src/lib/conditionals/character/1400/Evernight.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HPAddedRatio": 1
+        },
+        "4": {
+          "HPAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "IceAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.44,
+      "contentHash": "542a0da4ceb3f0d1fb6598deed987d0a7cf8ac93cc426103df6fb6aee04485c3"
+    },
+    "1414": {
+      "name": "Dan Heng • Permansor Terrae",
+      "sourceCharacterId": "1414",
+      "sourcePath": "src/lib/conditionals/character/1400/PermansorTerrae.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.7,
+      "contentHash": "7e82ab3649a73a82e8e647d1244df11934a3c2d97a9a1845e27844faa5b1c1dd"
+    },
+    "1415": {
+      "name": "Cyrene",
+      "sourceCharacterId": "1415",
+      "sourcePath": "src/lib/conditionals/character/1400/Cyrene.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "IceAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.44,
+      "contentHash": "542a0da4ceb3f0d1fb6598deed987d0a7cf8ac93cc426103df6fb6aee04485c3"
+    },
+    "1501": {
+      "name": "Sparxie",
+      "sourceCharacterId": "1501",
+      "sourcePath": "src/lib/conditionals/character/1500/Sparxie.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "FireAddedRatio": 1,
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.27,
+      "contentHash": "ee49b471725cbb07d72c3425f66c8625b1c6d8676bd380ee45d45463420e86ab"
+    },
+    "1502": {
+      "name": "Yao Guang",
+      "sourceCharacterId": "1502",
+      "sourcePath": "src/lib/conditionals/character/1500/Yaoguang.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.2,
+      "contentHash": "4027e497700866b2667f3ecb593095fa7436e234d1453b7ab0ec81e4302bd402"
+    },
+    "1503": {
+      "name": "Pearl",
+      "sourceCharacterId": "1503",
+      "sourcePath": "src/lib/conditionals/character/1500/Pearl.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "DefenceAddedRatio": 1,
+          "HealRatioBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "DefenceAddedRatio": 1
+        },
+        "5": {
+          "DefenceAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "DefenceAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0.4,
+        "DefenceAddedRatio": 1,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.08,
+      "contentHash": "5a6246010e2dfba6f7713d1abfd64e60d73c0c236defb41c3ac505e79df31d58"
+    },
+    "1504": {
+      "name": "Ashveil",
+      "sourceCharacterId": "1504",
+      "sourcePath": "src/lib/conditionals/character/1500/Ashveil.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ThunderAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 0,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.4,
+      "contentHash": "5b6b38e991bb2153a18ecc6fc9a5a7919f3cf03ddf6a2098cb13273303606d3f"
+    },
+    "1505": {
+      "name": "Evanescia",
+      "sourceCharacterId": "1505",
+      "sourcePath": "src/lib/conditionals/character/1500/Evanescia.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.1,
+        "AttackAddedRatio": 0.25,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 0,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.6,
+      "contentHash": "66537b3e9aa3f15990dbc66e402c57d3de80654ded73d89b843c2756d611903d"
+    },
+    "1506": {
+      "name": "Silver Wolf LV.999",
+      "sourceCharacterId": "1506",
+      "sourcePath": "src/lib/conditionals/character/1500/SilverWolfLv999.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "BreakDamageAddedRatioBase": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.2,
+      "contentHash": "800694a81ae1d08311a6910d97bb764a939a275f7a850d67e53b4e9a7c50510b"
+    },
+    "1507": {
+      "name": "Mortenax Blade",
+      "sourceCharacterId": "1507",
+      "sourcePath": "src/lib/conditionals/character/1500/MortenaxBlade.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "HPAddedRatio": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "FireAddedRatio": 1,
+          "HPAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.56,
+      "contentHash": "e74b0bbe2b3c7af2a8d8216dd6f3fc6dd05a7880c5f20f6737b8eb62bf169fa8"
+    },
+    "1508": {
+      "name": "Rin Tohsaka",
+      "sourceCharacterId": "1508",
+      "sourcePath": "src/lib/conditionals/character/1500/RinTohsaka.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "AttackAddedRatio": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "QuantumAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "669534008cd1d114da2f01a2093ffc6a41c2b3073c731a35f6b6e5aa89f29347"
+    },
+    "1509": {
+      "name": "Gilgamesh",
+      "sourceCharacterId": "1509",
+      "sourcePath": "src/lib/conditionals/character/1500/Gilgamesh.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "AttackAddedRatio": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ThunderAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "df1c6d34e00b7b7751290a59df041ec200e5716964e443deb42dfd9cbca7c406"
+    },
+    "1510": {
+      "name": "Himeko • Nova",
+      "sourceCharacterId": "1510",
+      "sourcePath": "src/lib/conditionals/character/1500/HimekoNova.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "AttackAddedRatio": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "FireAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "ec8f732ce6968c3d062e2c01af9a68001371bc9f72dac5ce4d5eb20461c93654"
+    },
+    "1512": {
+      "name": "Robin • Summeretto",
+      "sourceCharacterId": "1512",
+      "sourcePath": "src/lib/conditionals/character/1500/RobinSummeretto.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HPAddedRatio": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "WindAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.56,
+      "contentHash": "8a9fab8d75cb4cf0cb5067df2839f595c25bf6a3318f1ba1c0c0079d15113418"
+    },
+    "1513": {
+      "name": "Aventurine • Waveflair",
+      "sourceCharacterId": "1513",
+      "sourcePath": "src/lib/conditionals/character/1500/AventurineWaveflair.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.1,
+        "AttackAddedRatio": 0.25,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.69,
+      "contentHash": "90484665ad5659261f4ce8921b303ce2105f20093731e2841d164382d00e15f9"
+    },
+    "8001": {
+      "name": "Trailblazer",
+      "sourceCharacterId": "8001",
+      "sourcePath": "src/lib/conditionals/character/8000/TrailblazerDestruction.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "PhysicalAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "1c5a8126327e7d2d1641241f17596ed3f1f373f24ac54065e644b8ae74256628"
+    },
+    "8002": {
+      "name": "Trailblazer",
+      "sourceCharacterId": "8002",
+      "sourcePath": "src/lib/conditionals/character/8000/TrailblazerDestruction.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "PhysicalAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.41,
+      "contentHash": "1c5a8126327e7d2d1641241f17596ed3f1f373f24ac54065e644b8ae74256628"
+    },
+    "8003": {
+      "name": "Trailblazer",
+      "sourceCharacterId": "8003",
+      "sourcePath": "src/lib/conditionals/character/8000/TrailblazerPreservation.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "DefenceAddedRatio": 1
+        },
+        "4": {
+          "DefenceAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "DefenceAddedRatio": 1
+        },
+        "6": {
+          "DefenceAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0.4,
+        "DefenceAddedRatio": 1,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0.75,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.54,
+      "contentHash": "e989e9e945cc179d582b9043f369d0347b9838a8bdf3fda1f2cc282e7cb891f8"
+    },
+    "8004": {
+      "name": "Trailblazer",
+      "sourceCharacterId": "8004",
+      "sourcePath": "src/lib/conditionals/character/8000/TrailblazerPreservation.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "DefenceAddedRatio": 1
+        },
+        "4": {
+          "DefenceAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "DefenceAddedRatio": 1
+        },
+        "6": {
+          "DefenceAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0.4,
+        "DefenceAddedRatio": 1,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0.75,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.54,
+      "contentHash": "e989e9e945cc179d582b9043f369d0347b9838a8bdf3fda1f2cc282e7cb891f8"
+    },
+    "8005": {
+      "name": "Trailblazer",
+      "sourceCharacterId": "8005",
+      "sourcePath": "src/lib/conditionals/character/8000/TrailblazerHarmony.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "BreakDamageAddedRatioBase": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 8.5,
+      "contentHash": "35682689643dfd4b188f6da1b3deec90132dfb7e61df23cb69faf3a90225f389"
+    },
+    "8006": {
+      "name": "Trailblazer",
+      "sourceCharacterId": "8006",
+      "sourcePath": "src/lib/conditionals/character/8000/TrailblazerHarmony.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "BreakDamageAddedRatioBase": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 8.5,
+      "contentHash": "35682689643dfd4b188f6da1b3deec90132dfb7e61df23cb69faf3a90225f389"
+    },
+    "8007": {
+      "name": "Trailblazer",
+      "sourceCharacterId": "8007",
+      "sourcePath": "src/lib/conditionals/character/8000/TrailblazerRemembrance.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.7,
+      "contentHash": "dfb9fe2a504367d038548d0bbe34d90b240c24d4284d92cb6d7dac105561fdd7"
+    },
+    "8008": {
+      "name": "Trailblazer",
+      "sourceCharacterId": "8008",
+      "sourcePath": "src/lib/conditionals/character/8000/TrailblazerRemembrance.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.7,
+      "contentHash": "dfb9fe2a504367d038548d0bbe34d90b240c24d4284d92cb6d7dac105561fdd7"
+    },
+    "8009": {
+      "name": "Trailblazer",
+      "sourceCharacterId": "8009",
+      "sourcePath": "src/lib/conditionals/character/8000/TrailblazerElation.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.1,
+        "AttackAddedRatio": 0.25,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0.25,
+        "CriticalDamageBase": 0.25,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 7.17,
+      "contentHash": "2ec5c40b143a2555b4cb7b3b8b4b1dcb4591799c37de3c2350f296639712cf8e"
+    },
+    "8010": {
+      "name": "Trailblazer",
+      "sourceCharacterId": "8010",
+      "sourcePath": "src/lib/conditionals/character/8000/TrailblazerElation.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HealRatioBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.1,
+        "AttackAddedRatio": 0.25,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0.25,
+        "CriticalDamageBase": 0.25,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 7.17,
+      "contentHash": "2ec5c40b143a2555b4cb7b3b8b4b1dcb4591799c37de3c2350f296639712cf8e"
+    },
+    "1005b1": {
+      "name": "Kafka",
+      "sourceCharacterId": "1005b1",
+      "sourcePath": "src/lib/conditionals/character/1000/KafkaB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ThunderAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.6,
+      "contentHash": "14dbb0048f06b2a34c9e859679a45a974a530bcc945ca83ae340bd927c26c813"
+    },
+    "1006b1": {
+      "name": "Silver Wolf",
+      "sourceCharacterId": "1006b1",
+      "sourcePath": "src/lib/conditionals/character/1000/SilverWolfB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "QuantumAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "HPAddedRatio": 1,
+          "DefenceAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1,
+          "AttackAddedRatio": 1,
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.7,
+      "contentHash": "1444035c65ebfea5d0f986a28e7aac7dc877e043c2a11580945539cabb74d0ff"
+    },
+    "1004b1": {
+      "name": "Welt",
+      "sourceCharacterId": "1004b1",
+      "sourcePath": "src/lib/conditionals/character/1000/WeltB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.75,
+      "contentHash": "7ad09df37c513f6b5f234a3b6b360755c2e155961d87a5df4742a48f6c14ed6d"
+    },
+    "1102b1": {
+      "name": "Seele",
+      "sourceCharacterId": "1102b1",
+      "sourcePath": "src/lib/conditionals/character/1100/SeeleB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1,
+          "QuantumAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.3,
+        "AttackAddedRatio": 0.75,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.32,
+      "contentHash": "1feb5e156446f47e4809d398ac63de91c8a6a8170fb242d81b722c79e375fd7b"
+    },
+    "1205b1": {
+      "name": "Blade",
+      "sourceCharacterId": "1205b1",
+      "sourcePath": "src/lib/conditionals/character/1200/BladeB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1,
+          "CriticalChanceBase": 1,
+          "HPAddedRatio": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "WindAddedRatio": 1,
+          "HPAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.44,
+      "contentHash": "68001bff3d7341a971cac82ddfe7734bbc52ca5ca6a4b84a47c39059d413909d"
+    },
+    "1217b1": {
+      "name": "Huohuo",
+      "sourceCharacterId": "1217b1",
+      "sourcePath": "src/lib/conditionals/character/1200/HuohuoB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "HPAddedRatio": 1,
+          "HealRatioBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "HPAddedRatio": 1
+        },
+        "5": {
+          "HPAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.5,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9,
+      "contentHash": "1c8189e9d8b5e66ec36549e5a28fc775877f69ac99f36733969fcb67b10a0b64"
+    },
+    "1212b1": {
+      "name": "Jingliu",
+      "sourceCharacterId": "1212b1",
+      "sourcePath": "src/lib/conditionals/character/1200/JingliuB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalChanceBase": 1,
+          "CriticalDamageBase": 1,
+          "HPAddedRatio": 1
+        },
+        "4": {
+          "HPAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "IceAddedRatio": 1
+        },
+        "6": {
+          "HPAddedRatio": 1,
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0.4,
+        "HPAddedRatio": 1,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 1,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 10.56,
+      "contentHash": "3a0e00557c89c55244118b66b4782aab2098998afb98c8ca36b270fa92d6603e"
+    },
+    "1307b1": {
+      "name": "Black Swan",
+      "sourceCharacterId": "1307b1",
+      "sourcePath": "src/lib/conditionals/character/1300/BlackSwanB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1,
+          "AttackAddedRatio": 1
+        },
+        "5": {
+          "WindAddedRatio": 1,
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "AttackAddedRatio": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.4,
+        "AttackAddedRatio": 1,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 1,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 9.4,
+      "contentHash": "d79e9d555c4e7d3c250e1f4c47607cb5e6ede4b13492c3b6d256933a1d577199"
+    },
+    "1310b1": {
+      "name": "Firefly",
+      "sourceCharacterId": "1310b1",
+      "sourcePath": "src/lib/conditionals/character/1300/FireflyB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "AttackAddedRatio": 1,
+          "StatusProbabilityBase": 1
+        },
+        "4": {
+          "AttackAddedRatio": 1,
+          "SpeedDelta": 1
+        },
+        "5": {
+          "AttackAddedRatio": 1
+        },
+        "6": {
+          "BreakDamageAddedRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0.2,
+        "AttackAddedRatio": 0.5,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 0,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0,
+        "BreakDamageAddedRatioBase": 1
+      },
+      "max": 8.8,
+      "contentHash": "9eefee62b76ee1224b8c1b4529442a8b23d4c8659fb3cf048d6e84125ebd3be9"
+    },
+    "1306b1": {
+      "name": "Sparkle",
+      "sourceCharacterId": "1306b1",
+      "sourcePath": "src/lib/conditionals/character/1300/SparkleB1.ts",
+      "main": {
+        "1": {
+          "HPDelta": 1
+        },
+        "2": {
+          "AttackDelta": 1
+        },
+        "3": {
+          "CriticalDamageBase": 1
+        },
+        "4": {
+          "SpeedDelta": 1
+        },
+        "5": {
+          "HPAddedRatio": 1,
+          "AttackAddedRatio": 1,
+          "DefenceAddedRatio": 1,
+          "PhysicalAddedRatio": 1,
+          "FireAddedRatio": 1,
+          "IceAddedRatio": 1,
+          "ThunderAddedRatio": 1,
+          "WindAddedRatio": 1,
+          "QuantumAddedRatio": 1,
+          "ImaginaryAddedRatio": 1
+        },
+        "6": {
+          "SPRatioBase": 1
+        }
+      },
+      "weight": {
+        "AttackDelta": 0,
+        "AttackAddedRatio": 0,
+        "DefenceDelta": 0,
+        "DefenceAddedRatio": 0,
+        "HPDelta": 0,
+        "HPAddedRatio": 0,
+        "SpeedDelta": 1,
+        "CriticalChanceBase": 0,
+        "CriticalDamageBase": 1,
+        "StatusProbabilityBase": 0,
+        "StatusResistanceBase": 0.25,
+        "BreakDamageAddedRatioBase": 0
+      },
+      "max": 8.3,
+      "contentHash": "1fc6cb862658f0641234d74fe0fb3a0d3b07f9d3b1cc101eb9fa7135be066923"
+    }
+  }
+}

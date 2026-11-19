@@ -7,9 +7,12 @@ import {
 } from "discord.js";
 import { database } from "@/index.js";
 import emoji from "@/assets/emoji.js";
-import { getRandomColor, getUserLang } from "@/utilities/index.js";
+import {
+	getRandomColor,
+	getResolvedUserLocale
+} from "@/utilities/index.js";
 import { getSelectMenu } from "@/utilities/hsr/selectmenu.js";
-import { toI18nLang } from "@/utilities/core/i18n.js";
+import { toStarRailResPath } from "@/utilities/core/i18n.js";
 import type { TranslationFunction } from "@/types/index.js";
 import type { LeaderboardData } from "@/types/selectMenu.js";
 
@@ -42,14 +45,12 @@ export async function handleLeaderboard(
 		icon: ""
 	};
 	const firstPlace = leaderboardData.score[0];
-	const locale =
-		(await getUserLang(interaction.user.id)) ||
-		toI18nLang(interaction.locale) ||
-		"en";
+	const locale = await getResolvedUserLocale(
+		interaction.user.id,
+		interaction.locale
+	);
 	const response = await axios.get(
-		`https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/index_min/${
-			locale === "tw" ? "cht" : "en"
-		}/characters.json`
+		`https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/index_min/${toStarRailResPath(locale)}/characters.json`
 	);
 	const selectMenus = await getSelectMenu(
 		interaction as any,

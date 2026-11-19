@@ -1,9 +1,11 @@
+import { startTelemetry } from "./telemetry.js";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
 import { createRequire } from "module";
 import {
 	Client,
 	GatewayIntentBits,
+	Options,
 	Partials,
 	Collection,
 	ApplicationCommandType
@@ -43,12 +45,13 @@ import type { MessageCommandType, SlashCommandType } from "@/types/index.js";
 // Utilities
 import { getAllFiles } from "@/utilities/index.js";
 import Logger from "@/utilities/core/logger.js";
+import { ensureCommandLocalizations } from "@/utilities/core/commandLocalizations.js";
 
 /**
  * @description Discord 客戶端
  */
 const client = new Client({
-	intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],
+	intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.DirectMessages],
 	partials: [
 		Partials.Channel,
 		Partials.Message,
@@ -64,6 +67,19 @@ const client = new Client({
 		timeout: 60000, // 60s，給圖片上傳足夠時間
 		agent: discordRestAgent as any
 	},
+	// Only guilds/channels/roles caches are read; drop the rest, keep the bot's own user/member.
+	makeCache: Options.cacheWithLimits({
+		...Options.DefaultMakeCacheSettings,
+		MessageManager: 0,
+		ReactionManager: 0,
+		GuildEmojiManager: 0,
+		GuildStickerManager: 0,
+		PresenceManager: 0,
+		VoiceStateManager: 0,
+		ThreadMemberManager: 0,
+		UserManager: { maxSize: 0, keepOverLimit: (u) => u.id === u.client.user?.id },
+		GuildMemberManager: { maxSize: 0, keepOverLimit: (m) => m.id === m.client.user?.id }
+	}),
 	shards: getInfo().SHARD_LIST,
 	shardCount: getInfo().TOTAL_SHARDS
 });
@@ -72,6 +88,7 @@ const client = new Client({
  * @description 集群客戶端
  */
 const cluster = new ClusterClient(client);
+startTelemetry(client, cluster, 'hsr-discord-bot', 'HSR', config.JLWEBHOOK);
 
 /**
  * @description 資料庫
@@ -147,7 +164,11 @@ async function getSlashCommands(paths: string[]) {
 			delete file.description;
 		}
 
-		result.push(file.data);
+		const commandData =
+			typeof file.data?.toJSON === "function"
+				? file.data.toJSON()
+				: { ...file.data };
+		result.push(ensureCommandLocalizations(commandData));
 	}
 
 	return result;

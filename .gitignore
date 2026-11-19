@@ -27,3 +27,24 @@ backups/
 src/assets/data/starrailres/
 
 src/server.ts
+
+# News notification runtime storage
+data/hsr-news.sqlite*
+
+# Warp simulator runtime state and downloaded art
+data/simulator.sqlite*
+data/simulator-assets/
+data/simulator-settings.json
+
+# Downloaded scoring snapshot (generated seed is tracked separately)
+data/relic-scoring.json
+
+# Runtime data and leftovers (2026-11-19)
+telemetry.sqlite*
+data/news-media/
+previews/
+*.bak-*
+._*
+/cluster.ts
+/config.ts
+/supabase.ts

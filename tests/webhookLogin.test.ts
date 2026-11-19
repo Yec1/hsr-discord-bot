@@ -1,186 +1,221 @@
-/**
- * Routing tests for drainPendingLogins.
- *
- * Note on mocking: the spec called for `jest.unstable_mockModule` + top-level
- * `await import(...)` (the ESM mocking pattern). Tests in this repo compile
- * under `tsconfig.test.json` with `module: commonjs`, which forbids top-level
- * await and treats `unstable_mockModule` as a no-op for synchronous imports.
- * We use the equivalent CJS pattern (`jest.mock` factories) — same semantics,
- * mocks are hoisted above the imports of the module under test.
- */
-import type { jest as JestType } from "@jest/globals";
-
-const mockFetchPendingLogins = jest.fn() as jest.Mock<any>;
-const mockMarkConsumed = jest.fn() as jest.Mock<any>;
-const mockDecryptString = jest.fn((s: string) => `decrypted(${s})`) as jest.Mock<any>;
-const mockGetUserGameInfo = jest.fn() as jest.Mock<any>;
-const mockUpdateAccountInfo = jest.fn() as jest.Mock<any>;
-const mockGetLegacyAccounts = jest.fn(async () => []) as jest.Mock<any>;
-const mockUpsertHoyolab = jest.fn() as jest.Mock<any>;
-const mockUpsertCharacter = jest.fn() as jest.Mock<any>;
-const mockUserSend = jest.fn() as jest.Mock<any>;
-const mockUsersFetch = jest.fn(async () => ({ send: mockUserSend })) as jest.Mock<any>;
-const mockDbGet = jest.fn(async () => []) as jest.Mock<any>;
-
-jest.mock("@/utilities/core/supabase.js", () => ({
-	fetchPendingLogins: (...a: any[]) => mockFetchPendingLogins(...a),
-	markConsumed: (...a: any[]) => mockMarkConsumed(...a),
-	decryptString: (...a: any[]) => mockDecryptString(...a)
-}));
+const mockRoles = jest.fn();
+const mockUpdate = jest.fn();
+const mockPending = jest.fn();
+const mockConsumed = jest.fn();
+const mockDecrypt = jest.fn();
+const mockAccounts = jest.fn();
+const mockCharacter = jest.fn();
 jest.mock("@/utilities/index.js", () => ({
-	getUserGameInfo: (...a: any[]) => mockGetUserGameInfo(...a),
-	updateAccountInfo: (...a: any[]) => mockUpdateAccountInfo(...a)
+  getAllGameRoles: (...a: any[]) => mockRoles(...a),
+  updateAccountInfo: (...a: any[]) => mockUpdate(...a),
 }));
-jest.mock("@/utilities/accountStore.js", () => ({
-	getLegacyAccounts: (...a: any[]) => mockGetLegacyAccounts(...a),
-	upsertHoyolab: (...a: any[]) => mockUpsertHoyolab(...a),
-	upsertCharacter: (...a: any[]) => mockUpsertCharacter(...a)
+jest.mock("../src/utilities/gameRoles.js", () => ({
+  getAccountGameRoles: (...a: any[]) => mockRoles(...a),
 }));
+jest.mock("@/index.js", () => ({ client: { db: {} }, database: {} }));
 jest.mock("@/utilities/core/config.js", () => ({
-	getConfig: () => ({ DEVIDS: [] })
+  getConfig: () => ({ DEVIDS: [] }),
 }));
 jest.mock("@/utilities/core/logger.js", () => ({
-	__esModule: true,
-	default: class {
-		info() {}
-		warn() {}
-		error() {}
-	}
+  __esModule: true,
+  default: class {
+    info() {}
+    warn() {}
+    error() {}
+    success() {}
+  },
 }));
-jest.mock("@/index.js", () => ({
-	database: {
-		get: (...a: any[]) => mockDbGet(...a)
-	},
-	client: {
-		users: { fetch: (...a: any[]) => mockUsersFetch(...a) }
-	}
+jest.mock("@/utilities/core/supabase.js", () => ({
+  claimPendingLogin: (...a: any[]) => mockPending(...a),
+  finishPendingLogin: (...a: any[]) => mockConsumed(...a),
+  renewPendingLogin: async () => true,
+  decryptString: (...a: any[]) => mockDecrypt(...a),
 }));
-
-import { drainPendingLogins } from "@/utilities/webhookLogin";
-
+jest.mock("@/utilities/accountStore.js", () => ({
+  getLegacyAccounts: (...a: any[]) => mockAccounts(...a),
+  upsertHoyolab: jest.fn(),
+  upsertCharacter: (...a: any[]) => mockCharacter(...a),
+}));
+import { drainPendingLogins } from "../src/utilities/webhookLogin";
+const roles = [
+  { uid: "800000001", nickname: "Asia", region: "asia", gameId: 6 },
+  { uid: "900000001", nickname: "TW", region: "taiwan", gameId: 6 },
+];
+const row = (extra: any = {}) => ({
+  id: 1,
+  discord_id: "user",
+  ltuid_v2: "123",
+  encrypted_cookies: "encrypted",
+  owner: "owner",
+  receipt: { attempts: 1 },
+  ...extra,
+});
+const enqueue = (extra: any = {}) =>
+  mockPending.mockResolvedValueOnce(row(extra));
 beforeEach(() => {
-	jest.clearAllMocks();
-	mockDbGet.mockImplementation(async () => []);
-	mockGetLegacyAccounts.mockResolvedValue([]);
-	mockDecryptString.mockImplementation((s: string) => `decrypted(${s})`);
-	mockUsersFetch.mockImplementation(async () => ({ send: mockUserSend }));
+  jest.resetAllMocks();
+  mockPending.mockResolvedValue(null);
+  mockConsumed.mockResolvedValue(true);
+  mockAccounts.mockResolvedValue([]);
+  mockRoles.mockResolvedValue(roles);
+  mockDecrypt.mockReturnValue("ltuid_v2=123; cookie_token_v2=test");
+});
+it.each([
+  null,
+  { cards: [], fetched_at: "2026-09-17" },
+  {
+    cards: [
+      {
+        game_id: 6,
+        game_role_id: "800000001",
+        nickname: "Asia",
+        region: "asia",
+        data: [],
+      },
+    ],
+    fetched_at: "2026-09-17",
+  },
+])("discovers all servers regardless of preview cards %j", async (enriched) => {
+  enqueue({ enriched });
+  const result = await drainPendingLogins("user");
+  expect(result.map((r) => r.uid)).toEqual(roles.map((r) => r.uid));
+  expect(mockUpdate).toHaveBeenCalledTimes(2);
+  expect(mockConsumed).toHaveBeenCalledWith(
+    expect.anything(),
+    expect.objectContaining({ status: "success" }),
+  );
+});
+it("transient discovery failure schedules retry rather than success", async () => {
+  enqueue();
+  mockRoles.mockRejectedValue(new Error("network down"));
+  expect(await drainPendingLogins("user")).toEqual([]);
+  expect(mockConsumed).toHaveBeenCalledWith(
+    expect.anything(),
+    expect.objectContaining({ status: "retrying", code: "sync_error" }),
+  );
+});
+it("updates existing accounts at the cap and reports the skipped role", async () => {
+  enqueue();
+  mockAccounts.mockResolvedValue([
+    roles[0],
+    ...[1, 2, 3, 4].map((uid) => ({ uid: String(uid) })),
+  ]);
+  expect((await drainPendingLogins("user")).map((r) => r.uid)).toEqual([
+    "800000001",
+  ]);
+  expect(mockUpdate).toHaveBeenCalledTimes(1);
+  expect(mockConsumed).toHaveBeenCalledWith(
+    expect.anything(),
+    expect.objectContaining({
+      status: "partial",
+      code: "account_limit",
+      skipped: [expect.objectContaining({ uid: "900000001" })],
+    }),
+  );
+});
+it("reports empty roles after successful discovery", async () => {
+  enqueue();
+  mockRoles.mockResolvedValue([]);
+  expect(await drainPendingLogins("user")).toEqual([]);
+  expect(mockConsumed).toHaveBeenCalledWith(
+    expect.anything(),
+    expect.objectContaining({ status: "no_roles" }),
+  );
+});
+it("preserves successful roles on partial failure and retries only unfinished writes", async () => {
+  enqueue();
+  mockUpdate
+    .mockResolvedValueOnce(undefined)
+    .mockRejectedValueOnce(new Error("db unavailable"));
+  expect((await drainPendingLogins("user")).map((r) => r.uid)).toEqual([
+    "800000001",
+  ]);
+  expect(mockConsumed).toHaveBeenCalledWith(
+    expect.anything(),
+    expect.objectContaining({
+      status: "retrying",
+      roles: [expect.objectContaining({ uid: "800000001" })],
+    }),
+  );
+  mockUpdate.mockReset();
+  mockUpdate.mockResolvedValue(undefined);
+  enqueue({ receipt: { attempts: 2, roles: [roles[0]] } });
+  expect((await drainPendingLogins("user")).map((r) => r.uid)).toEqual([
+    "800000001",
+    "900000001",
+  ]);
+  expect(mockUpdate).toHaveBeenCalledTimes(1);
+  expect(mockUpdate).toHaveBeenCalledWith(
+    "user",
+    expect.objectContaining({ uid: "900000001" }),
+  );
+});
+it("caps four existing roles at five", async () => {
+  const accounts = [1, 2, 3, 4].map((uid) => ({ uid: String(uid) }));
+  mockAccounts.mockImplementation(async () => accounts);
+  mockUpdate.mockImplementation(async (_u: string, r: any) =>
+    accounts.push({ uid: r.uid }),
+  );
+  enqueue();
+  expect((await drainPendingLogins("user")).map((r) => r.uid)).toEqual([
+    "800000001",
+  ]);
+  expect(accounts).toHaveLength(5);
+});
+it("does not attach metadata from another server", async () => {
+  enqueue({
+    enriched: {
+      cards: [{ game_id: 6, game_role_id: "not-bound", nickname: "Wrong" }],
+    },
+  });
+  await drainPendingLogins("user");
+  expect(mockCharacter).not.toHaveBeenCalled();
+});
+it("reports a decryption failure and never binds it", async () => {
+  enqueue();
+  mockDecrypt.mockImplementation(() => {
+    throw new Error("invalid");
+  });
+  await drainPendingLogins("user");
+  expect(mockUpdate).not.toHaveBeenCalled();
+  expect(mockConsumed).toHaveBeenCalledWith(
+    expect.anything(),
+    expect.objectContaining({ status: "failed", code: "invalid_credentials" }),
+  );
+});
+it("stops automatic retries after the fourth attempt", async () => {
+  enqueue({ receipt: { attempts: 4 } });
+  mockRoles.mockRejectedValue(new Error("offline"));
+  await drainPendingLogins("user");
+  expect(mockConsumed).toHaveBeenCalledWith(
+    expect.anything(),
+    expect.objectContaining({ status: "failed" }),
+  );
 });
 
-function row(opts: { id: number; enriched?: any }) {
-	return {
-		id: opts.id,
-		discord_id: "u1",
-		ltuid_v2: "L1",
-		encrypted_cookies: "enc",
-		hoyo_account: null,
-		enriched: opts.enriched ?? null,
-		created_at: "2026-04-27T00:00:00.000Z"
-	};
-}
 
-const HSR_GAME_ID = 6;
-
-describe("drainPendingLogins routing", () => {
-	it("uses bindFromEnriched (no getUserGameInfo) when enriched has matching HSR card", async () => {
-		mockFetchPendingLogins.mockResolvedValueOnce([
-			row({
-				id: 1,
-				enriched: {
-					ltuid_v2: "L1",
-					cards: [
-						{
-							game_id: HSR_GAME_ID,
-							game_role_id: "800111111",
-							nickname: "Sloop",
-							level: 70,
-							region: "prod_official_usa",
-							region_name: "America",
-							game_name: "Honkai: Star Rail",
-							logo: "logo.png",
-							background_image_v2: "cov2.png",
-							data: [
-								{ name: "Active days", value: "120" },
-								{ name: "Avatars", value: "45" },
-								{ name: "Light Cones", value: "80" },
-								{ name: "Achievements", value: "320" },
-								{ name: "Extra", value: "ignored" }
-							]
-						}
-					],
-					fetched_at: "2026-04-27T00:00:00.000Z"
-				}
-			})
-		]);
-
-		const out = await drainPendingLogins("u1");
-
-		expect(mockGetUserGameInfo).not.toHaveBeenCalled();
-		expect(mockUpsertHoyolab).toHaveBeenCalledTimes(1);
-		expect(mockUpsertCharacter).toHaveBeenCalledTimes(1);
-		const charArg = (mockUpsertCharacter.mock.calls[0] as any[])[3];
-		expect(charArg.uid).toBe("800111111");
-		expect(charArg.level).toBe(70);
-		expect(charArg.region_name).toBe("America");
-		expect(charArg.cover).toBe("cov2.png");
-		expect(charArg.stats).toHaveLength(4); // capped at 4
-		expect(out).toHaveLength(1);
-		expect(out[0]!.uid).toBe("800111111");
-		expect(mockMarkConsumed).toHaveBeenCalledWith(1);
-	});
-
-	it("falls back to bindCookieToUser when enriched present but no HSR card", async () => {
-		mockFetchPendingLogins.mockResolvedValueOnce([
-			row({
-				id: 2,
-				enriched: {
-					ltuid_v2: "L1",
-					cards: [
-						{
-							game_id: 8, // ZZZ, not HSR
-							game_role_id: "1500111111",
-							nickname: "Z",
-							level: 50,
-							region: "prod_gf_jp",
-							region_name: "Asia",
-							data: []
-						}
-					],
-					fetched_at: "2026-04-27T00:00:00.000Z"
-				}
-			})
-		]);
-		mockGetUserGameInfo.mockResolvedValueOnce({
-			uid: "800777777",
-			nickname: "Fallback"
-		});
-
-		const out = await drainPendingLogins("u1");
-
-		expect(mockGetUserGameInfo).toHaveBeenCalledTimes(1);
-		expect(mockUpsertHoyolab).not.toHaveBeenCalled();
-		expect(mockUpsertCharacter).not.toHaveBeenCalled();
-		expect(mockUpdateAccountInfo).toHaveBeenCalledTimes(1);
-		expect(out).toHaveLength(1);
-		expect(out[0]!.uid).toBe("800777777");
-		expect(mockMarkConsumed).toHaveBeenCalledWith(2);
-	});
-
-	it("falls back to bindCookieToUser path when enriched is null", async () => {
-		mockFetchPendingLogins.mockResolvedValueOnce([row({ id: 3, enriched: null })]);
-		mockGetUserGameInfo.mockResolvedValueOnce({
-			uid: "800999999",
-			nickname: "Legacy"
-		});
-
-		const out = await drainPendingLogins("u1");
-
-		expect(mockGetUserGameInfo).toHaveBeenCalledTimes(1);
-		expect(mockUpdateAccountInfo).toHaveBeenCalledTimes(1);
-		expect(out).toHaveLength(1);
-		expect(out[0]!.uid).toBe("800999999");
-		expect(mockMarkConsumed).toHaveBeenCalledWith(3);
-	});
+it("releases a stalled queue and fences late writes after timeout", async () => {
+  jest.useFakeTimers();
+  try {
+    enqueue();
+    const { processLoginQueue } = await import("../src/utilities/loginQueue");
+    let lateWrite: (() => void) | undefined;
+    const pending = processLoginQueue(async (_row, _cookie, options) => {
+      lateWrite = options.assertLease;
+      return new Promise(() => {});
+    }, "user");
+    await jest.advanceTimersByTimeAsync(120000);
+    await pending;
+    expect(mockConsumed).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ status: "retrying", code: "sync_error" }),
+    );
+    expect(lateWrite).toBeDefined();
+    expect(() => lateWrite!()).toThrow("lease_lost");
+    enqueue();
+    const next = await processLoginQueue(async () => ({ status: "success", roles: [roles[0]!] }), "user");
+    expect(next).toHaveLength(1);
+  } finally {
+    jest.useRealTimers();
+  }
 });
-
-// Suppress unused-type-import warning; kept for potential future strictness.
-type _Unused = typeof JestType;
