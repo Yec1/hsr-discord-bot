@@ -29,8 +29,9 @@ jest.mock("../src/utilities/mimo/engine.js", () => ({
 }));
 jest.mock("../src/utilities/mimo/card.js", () => ({
 	buildMimoRedeemCards: (...args: any[]) => mockCards(...args),
-	redeemSummaryText: () => "result"
+	redeemSummaryText: (...args: any[]) => mockSummary(...args)
 }));
+const mockSummary = jest.fn((..._args: any[]) => "heading\nProxy · UID 123");
 import { runAutoMimo } from "../src/utilities/mimo/runtime.js";
 import { getHoyolabs } from "../src/utilities/accountStore.js";
 
@@ -97,20 +98,31 @@ test.each(["dm", "channel"])(
 		).toEqual(nonces);
 	}
 );
-test("Mimo render failure sends one text attachment without mentioning by default", async () => {
+test("Mimo render failure puts the summary in the message, with no attachment and no mention by default", async () => {
 	mockCards.mockRejectedValueOnce(new Error("render failed"));
 	await mockAdapter.notify(
 		{ owner: "owner", ltuid: "hoyo", notifyType: "dm", tag: false },
 		result
 	);
 	expect(mockPost).toHaveBeenCalledTimes(1);
-	expect(mockPost.mock.calls[0]![1].files).toEqual([
-		{ data: Buffer.from("result"), name: "mimo-results.txt" }
-	]);
-	expect(mockPost.mock.calls[0]![1].body.allowed_mentions).toEqual({
+	const message = mockPost.mock.calls[0]![1];
+	expect(message.files).toBeUndefined();
+	expect(message.body.content).toMatch(/\nProxy · UID 123$/);
+	expect(message.body.content).not.toContain("heading");
+	expect(message.body.allowed_mentions).toEqual({
 		parse: [],
 		users: []
 	});
+});
+test("Mimo failure with nothing to list sends only the failure line", async () => {
+	mockSummary.mockReturnValueOnce("heading");
+	await mockAdapter.notify(
+		{ owner: "owner", ltuid: "hoyo", notifyType: "dm", tag: false },
+		{ id: "failed", reason: "redeemFailed", payload: { accounts: [] } }
+	);
+	const message = mockPost.mock.calls[0]![1];
+	expect(message.files).toBeUndefined();
+	expect(message.body.content).not.toContain("\n");
 });
 
 test.each([

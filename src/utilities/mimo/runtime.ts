@@ -136,7 +136,12 @@ export async function runAutoMimo(client: Client, db: any) {
 									() => []
 								)
 							: [];
-					const fallback = redeemSummaryText(payload);
+					// Without a card the summary goes in the message itself; its first line
+					// repeats the heading that `description` already gives.
+					const summary = redeemSummaryText(payload)
+						.split("\n")
+						.slice(1)
+						.join("\n");
 					for (let i = 0; i < Math.max(1, pages.length); i++) {
 						const nonce = createHash("sha256")
 							.update(`${result.id}:${i}`)
@@ -147,7 +152,7 @@ export async function runAutoMimo(client: Client, db: any) {
 							{
 								body: {
 									content:
-										`${c.tag && i === 0 ? `<@${c.owner}> ` : ""}${description}${pages.length ? "" : `\n${fallback}`}`.slice(
+										`${c.tag && i === 0 ? `<@${c.owner}> ` : ""}${description}${pages.length || !summary ? "" : `\n${summary}`}`.slice(
 											0,
 											1900
 										),
@@ -158,19 +163,16 @@ export async function runAutoMimo(client: Client, db: any) {
 										users: c.tag && i === 0 ? [c.owner] : []
 									}
 								},
-								files: pages.length
-									? [
-											{
-												data: pages[i]!,
-												name: `mimo-${i + 1}.png`
-											}
-										]
-									: [
-											{
-												data: Buffer.from(fallback),
-												name: "mimo-results.txt"
-											}
-										]
+								...(pages.length
+									? {
+											files: [
+												{
+													data: pages[i]!,
+													name: `mimo-${i + 1}.png`
+												}
+											]
+										}
+									: {})
 							}
 						);
 					}
