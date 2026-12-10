@@ -1,4 +1,4 @@
-import { redeemStore } from "../core/redeemEngine.js";
+import { redeemStore, REDEEM_POLICY } from "../core/redeemEngine.js";
 
 /**
  * HoYoverse rejects a code redemption with retcode -2016 ("redemption in
@@ -52,7 +52,10 @@ export class RedeemPacer {
 	}
 	private async waitTurn() {
 		for (;;) {
-			const target = Math.max(this.nextAt, this.deps.sharedNextAt?.() ?? 0);
+			let shared = this.deps.sharedNextAt?.() ?? 0;
+			// Farther ahead than one engine gap is a retry backoff, not a cooldown: ignore it.
+			if (shared - this.now() > REDEEM_POLICY.accountGap) shared = 0;
+			const target = Math.max(this.nextAt, shared);
 			const delay = target - this.now();
 			if (delay <= 0) return;
 			await this.sleep(delay);

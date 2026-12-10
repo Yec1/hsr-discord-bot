@@ -92,5 +92,12 @@ describe("redeem pacer", () => {
     const t = c.now();
     await other.run(async () => ({ retcode: 0 }));
     expect(c.now() - t).toBe(7000);
+    // An engine retry backoff hours ahead is not a cooldown: never wait for it.
+    redeemStore(db).cooldown("80003", c.now() + 6 * 3600000);
+    const backedOff = accountPacer(db, "80003", { now: c.now, sleep: c.sleep });
+    const t2 = c.now();
+    await backedOff.run(async () => ({ retcode: 0 }));
+    await backedOff.run(async () => ({ retcode: 0 }));
+    expect(c.now() - t2).toBe(REDEEM_COOLDOWN_MS);
   });
 });
