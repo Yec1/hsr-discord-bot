@@ -289,6 +289,30 @@ test("initial draws also play the animation without descriptive text", async () 
 	expect(finalPayload(value).files).toHaveLength(1);
 });
 
+test("an animated draw shows the image rendered during the animation instead of rendering it again", async () => {
+	const value = interaction({ banner: character.id, time: "one" });
+	const running = executeSimulator(value as any, "tw");
+	await jest.advanceTimersByTimeAsync(0);
+	expect(renderSimulatorCard).toHaveBeenCalledTimes(1);
+	await jest.advanceTimersByTimeAsync(6500);
+	await running;
+	expect(renderSimulatorCard).toHaveBeenCalledTimes(1);
+	expect(finalPayload(value).files).toHaveLength(1);
+});
+
+test("an animated draw whose pre-render failed renders again for the result", async () => {
+	jest.spyOn(console, "error").mockImplementation(() => {});
+	jest.mocked(renderSimulatorCard).mockRejectedValueOnce(
+		new Error("render failure")
+	);
+	const value = interaction({ banner: character.id, time: "one" });
+	const running = executeSimulator(value as any, "tw");
+	await jest.advanceTimersByTimeAsync(6500);
+	await running;
+	expect(renderSimulatorCard).toHaveBeenCalledTimes(2);
+	expect(finalPayload(value).files).toHaveLength(1);
+});
+
 test("render failures preserve text results and the disabled counter without a replay button", async () => {
 	jest.spyOn(console, "error").mockImplementation(() => {});
 	jest.mocked(renderSimulatorCard).mockRejectedValueOnce(
