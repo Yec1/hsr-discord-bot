@@ -232,7 +232,8 @@ async function imageFor(result: SimResult, locale: SimLocale): Promise<Buffer> {
 async function showResult(
 	interaction: DrawInteraction,
 	result: SimResult,
-	locale: SimLocale
+	locale: SimLocale,
+	rendered: Buffer | null = null
 ): Promise<void> {
 	const copy = COPY[locale];
 	const catalog = getCatalog();
@@ -245,7 +246,7 @@ async function showResult(
 		.filter(Boolean)
 		.join(" ");
 	try {
-		const buffer = await imageFor(result, locale);
+		const buffer = rendered ?? (await imageFor(result, locale));
 		await interaction.editReply({
 			content: summary,
 			embeds: [],
@@ -284,6 +285,7 @@ async function draw(
 ): Promise<void> {
 	const copy = COPY[locale],
 		store = simulatorStore();
+	let rendered: Buffer | null = null;
 	try {
 		if (!interaction.deferred && !interaction.replied)
 			await interaction.deferReply();
@@ -327,13 +329,14 @@ async function draw(
 			});
 			// Independent timer and persistent replay control survive collector expiry.
 			// Pre-render while the animation is showing.
+			// The finished job leaves renderJobs, so keep its buffer for the result.
 			const rendering = imageFor(result, locale).catch(() => null);
-			await Promise.all([
+			[rendered] = await Promise.all([
 				rendering,
 				new Promise(resolve => setTimeout(resolve, 6500))
 			]);
 		}
-		await showResult(interaction, result, locale);
+		await showResult(interaction, result, locale, rendered);
 	} catch (error) {
 		console.error("[Simulator] Draw failed", error);
 		const saved = store.getResult(requestId, interaction.user.id);

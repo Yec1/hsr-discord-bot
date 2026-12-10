@@ -73,3 +73,65 @@ it("restores official warp navigation state from the database", async () => {
 	expect(interaction.editReply).toHaveBeenCalled();
 	expect(state.get("officialWarpMessage:message-1").page).toBe(2);
 });
+
+it("starts the HoYoLAB sync before waiting for Discord to acknowledge /warp log", async () => {
+	const { getLegacyAccounts } = jest.requireMock("@/utilities/accountStore.js");
+	const { syncOfficialWarpAccount } = jest.requireMock(
+		"@/utilities/hsr/officialWarp.js"
+	);
+	getLegacyAccounts.mockResolvedValueOnce([
+		{ uid: "800000001", nickname: "Trailblazer", cookie: "c" }
+	]);
+	const order: string[] = [];
+	syncOfficialWarpAccount.mockImplementationOnce(async () => {
+		order.push("sync");
+		return { poolCards: [] };
+	});
+	const interaction = {
+		user: { id: "user-1" },
+		locale: "zh-TW",
+		options: {
+			getSubcommand: () => "log",
+			getString: () => null
+		},
+		deferReply: jest.fn(async () => {
+			order.push("defer");
+		}),
+		editReply: jest.fn(async () => ({ id: "message-2" })),
+		reply: jest.fn(async () => undefined)
+	} as any;
+
+	await (warpCommand as any).execute(interaction, (key: string) => key, "tw");
+
+	expect(order).toEqual(["sync", "defer"]);
+	expect(interaction.editReply).toHaveBeenCalledTimes(1);
+	expect(state.get("officialWarpMessage:message-2")?.stale).toBe(false);
+});
+
+it("still answers from the stored archive when the sync started before the defer fails", async () => {
+	const { getLegacyAccounts } = jest.requireMock("@/utilities/accountStore.js");
+	const { syncOfficialWarpAccount } = jest.requireMock(
+		"@/utilities/hsr/officialWarp.js"
+	);
+	jest.spyOn(console, "error").mockImplementation(() => {});
+	getLegacyAccounts.mockResolvedValueOnce([
+		{ uid: "800000001", nickname: null, cookie: "c" }
+	]);
+	syncOfficialWarpAccount.mockRejectedValueOnce(new Error("retcode -100"));
+	const interaction = {
+		user: { id: "user-1" },
+		locale: "zh-TW",
+		options: {
+			getSubcommand: () => "log",
+			getString: () => null
+		},
+		deferReply: jest.fn(async () => undefined),
+		editReply: jest.fn(async () => ({ id: "message-3" })),
+		reply: jest.fn(async () => undefined)
+	} as any;
+
+	await (warpCommand as any).execute(interaction, (key: string) => key, "tw");
+
+	expect(interaction.editReply).toHaveBeenCalledTimes(1);
+	expect(state.get("officialWarpMessage:message-3")?.stale).toBe(true);
+});

@@ -304,15 +304,18 @@ async function runOfficialWarpCommand(
 		return;
 	}
 
+	// Start the HoYoLAB sync while Discord acknowledges the command.
+	const syncing = syncOfficialWarpAccount(
+		interaction.user.id,
+		account,
+		"command"
+	);
+	syncing.catch(() => {});
 	await interaction.deferReply();
 	let store: OfficialWarpStore | null = null;
 	let stale = false;
 	try {
-		store = await syncOfficialWarpAccount(
-			interaction.user.id,
-			account,
-			"command"
-		);
+		store = await syncing;
 	} catch (error: any) {
 		console.error(`Official warp sync failed: ${error?.message || error}`);
 		store = await getOfficialWarpStore(interaction.user.id, account.uid);

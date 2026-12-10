@@ -12,6 +12,7 @@ import {
 	type OfficialWarpStore
 } from "@/utilities/hsr/officialWarp.js";
 import { getSharedImage } from "@/utilities/hsr/imageCache.js";
+import { getSimAsset, validAssetUrl } from "@/utilities/hsr/simulator/assets.js";
 import { loadStarRailRes } from "@/utilities/hsr/starRailRes.js";
 import {
 	OFFICIAL_WARP_CANVAS_COPY as COPY
@@ -589,13 +590,26 @@ export function calculateOfficialWarpStatistics(
 	};
 }
 
+let poolBackground: Promise<any> | null = null;
+
+// Official icon URLs are content-hashed and served with max-age=1y, so the
+// simulator's on-disk asset cache can keep them across renders and restarts.
+function loadImage(url: string): Promise<any> {
+	if (url === OFFICIAL_POOL_BG) {
+		poolBackground ??= getSharedImage(url).catch(() => {
+			poolBackground = null;
+			return null;
+		});
+		return poolBackground;
+	}
+	if (validAssetUrl(url)) return getSimAsset(url);
+	return getSharedImage(url).catch(() => null);
+}
+
 async function loadImages(urls: string[]): Promise<Map<string, any>> {
 	const values = [...new Set(urls.filter(Boolean))];
 	const loaded = await Promise.all(
-		values.map(
-			async url =>
-				[url, await getSharedImage(url).catch(() => null)] as const
-		)
+		values.map(async url => [url, await loadImage(url)] as const)
 	);
 	return new Map(loaded);
 }
