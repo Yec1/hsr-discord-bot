@@ -176,6 +176,20 @@ export class TelemetryStore {
       this.db.prepare("DELETE FROM reports WHERE day<? AND state='sent'").run(now - 90 * DAY);
       this.db.prepare('DELETE FROM guilds WHERE present=0').run();
     })();
+    this.thinSnapshots(now);
+  }
+  // Readers only look up "latest snapshot at or before T". Past 7 days, keep the last row of each
+  // (hour-1h, hour] bucket, so any lookup at an hour boundary (every report midnight) returns the same row.
+  // One short transaction per day so other clusters' writes never wait long. Freed pages are reused by
+  // new rows (auto_vacuum is left off: it costs ~10% more WAL per snapshot); scripts/compact-telemetry.mjs
+  // shrinks an existing file once.
+  thinSnapshots(now = Date.now()) {
+    const cut = Math.floor((now - 7 * DAY) / 3600000) * 3600000;
+    const oldest = (this.db.prepare('SELECT min(time) t FROM snapshots').get() as { t: number | null }).t;
+    const thin = this.db.prepare('DELETE FROM snapshots WHERE time>? AND time<=? AND time NOT IN (SELECT max(time) FROM snapshots WHERE time>? AND time<=? GROUP BY (time+3599999)/3600000)');
+    let removed = 0;
+    for (let end = cut; oldest !== null && end >= oldest; end -= DAY) removed += thin.run(end - DAY, end, end - DAY, end).changes;
+    return removed;
   }
 }
 
