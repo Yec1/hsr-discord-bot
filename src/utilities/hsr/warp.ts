@@ -3,7 +3,6 @@ import { join } from "path";
 import axios from "axios";
 import { database } from "@/index.js";
 import { getRandomColor } from "../index.js";
-import trans from "@/assets/data/translations.json" with { type: "json" };
 import {
 	createCanvas,
 	loadImage,
@@ -169,11 +168,8 @@ async function warpLog(
 
 		const warps: WarpData[] = [];
 
+		if (region) query.set("region", region);
 		for (const [gachaType, id] of Object.entries(gachaTypes)) {
-			const res = await fetchWarpData(query, id, 0);
-			if (!region) region = res.region;
-			if (region) query.set("region", region);
-
 			interaction.editReply({
 				embeds: [
 					new EmbedBuilder()
@@ -194,6 +190,11 @@ async function warpLog(
 
 			while (true) {
 				const warpData = await fetchWarpData(query, id, last_id);
+				// The first page doubles as the old separate region probe.
+				if (!region && warpData?.region) {
+					region = warpData.region;
+					query.set("region", region!);
+				}
 
 				if (warpData && warpData.data) {
 					const listLength = warpData.data.list.length - 1;
