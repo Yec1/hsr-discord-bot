@@ -27,6 +27,17 @@ import {
 	buildHSRRedeemCards,
 	type HSRRedeemAccountResult
 } from "@/utilities/canvas/redeemCard.js";
+import {
+	accountPacer,
+	REDEEM_COOLDOWN_MS
+} from "@/utilities/hsr/redeemPacing.js";
+
+/** Cookie maintenance the user does not need to wait for. */
+function inBackground(label: string, work: () => Promise<unknown>): void {
+	void work().catch(e =>
+		new Logger("Redeem").error(`${label}: ${(e as any)?.message}`)
+	);
+}
 
 interface RedeemCode {
 	code: string;
@@ -339,13 +350,17 @@ export default {
 	) {
 		const locale = resolveBotLocale(preferredLocale, interaction.locale);
 		const subcommand = interaction.options.getSubcommand();
+		// Fetch the code list while Discord acknowledges the interaction.
+		const codesPromise: Promise<RedeemCode[]> | null =
+			subcommand === "autoredeem" ? null : getRedeemCodes();
+		codesPromise?.catch(() => {});
 		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
 		if (subcommand == "list") {
 			const accountIndex = parseInt(
 				interaction.options.getString("account") || "0"
 			);
-			const codes = await getRedeemCodes();
+			const codes = (await codesPromise)!;
 			const uid = await getUserUid(interaction.user.id, accountIndex);
 			const userRedeemedCodes =
 				await recordedRedeemCodes(database, String(uid));
@@ -394,39 +409,33 @@ export default {
 			// ltoken_v2 and cookie_token_v2 expire independently; a stale
 			// cookie_token_v2 causes -1071 on every redemption attempt even when
 			// the user just re-bound their account via the web login flow.
-			try {
-				const account = await getLegacyAccountAtIndex(
-					database,
-					targetUser.id,
-					accountIndex
-				);
-				const accountCookie = account?.cookie;
-				if (accountCookie) {
-					await autoRefreshCookie(
-						targetUser.id,
-						accountIndex,
-						accountCookie,
-						"redeem"
-					);
-				}
-			} catch (e) {
-				new Logger("Redeem").warn(
-					`[用戶 ${targetUser.id}] [帳號 #${accountIndex}] 兌換前 cookie 刷新失敗（非致命）: ${(e as any).message}`
-				);
-			}
-
-			const redeemAllAccount = await getLegacyAccountAtIndex(
+			// It runs while the code list and history load; redemption waits for it.
+			const preAccount = await getLegacyAccountAtIndex(
 				database,
 				targetUser.id,
 				accountIndex
 			);
-			const redeemAllCookie = redeemAllAccount?.cookie;
-			if (!redeemAllCookie) {
+			if (!preAccount?.cookie) {
 				return failedReply(interaction, tr("error_NoAccount"));
 			}
-			const codes = await getRedeemCodes();
-			let userRedeemedCodes =
-				await recordedRedeemCodes(database, String(uid));
+			const refreshDone = autoRefreshCookie(
+				targetUser.id,
+				accountIndex,
+				preAccount.cookie,
+				"redeem"
+			).then(
+				() => {},
+				e => {
+					new Logger("Redeem").warn(
+						`[用戶 ${targetUser.id}] [帳號 #${accountIndex}] 兌換前 cookie 刷新失敗（非致命）: ${(e as any).message}`
+					);
+				}
+			);
+
+			const [codes, userRedeemedCodes] = await Promise.all([
+				codesPromise!,
+				recordedRedeemCodes(database, String(uid))
+			]);
 
 			const noRedeemedCodes = codes.filter(
 				code => !userRedeemedCodes.includes(code.code)
@@ -441,6 +450,9 @@ export default {
 				currentTime - lastCookieRefresh >= oneDayInMs;
 
 			if (!noRedeemedCodes || noRedeemedCodes.length === 0) {
+				// Cookie upkeep runs after the reply; nothing is redeemed here.
+				inBackground("Cookie 刷新失敗", async () => {
+				await refreshDone;
 				try {
 					// 如果距离上次刷新已经过了24小时，则刷新Cookie
 					if (shouldRefreshCookie) {
@@ -472,6 +484,7 @@ export default {
 						`[用戶 ${targetUser.id}] [帳號 #${accountIndex}] Cookie 刷新失敗: ${error.message}`
 					);
 				}
+				});
 
 				return interaction.editReply({
 					embeds: [
@@ -482,14 +495,35 @@ export default {
 				});
 			}
 
-			for (let i = 0; i < noRedeemedCodes.length; i++) {
-				const code = noRedeemedCodes[i];
-				try {
-					await interaction.editReply({
-						embeds: [createProgressEmbed(noRedeemedCodes, i, tr)]
-					});
+			await refreshDone;
+			const redeemAllAccount = await getLegacyAccountAtIndex(
+				database,
+				targetUser.id,
+				accountIndex
+			);
+			const redeemAllCookie = redeemAllAccount?.cookie;
+			if (!redeemAllCookie) {
+				return failedReply(interaction, tr("error_NoAccount"));
+			}
 
-					const res = await redeemCodeDirect(uid || "", redeemAllCookie, code.code, locale);
+			// HoYoverse enforces a per-account cooldown between redemptions; the
+			// pacer waits it out (and retries -2016) while the progress edit runs.
+			const pacer = accountPacer(database, String(uid || ""));
+			let progress: Promise<unknown> = Promise.resolve();
+			for (let i = 0; i < noRedeemedCodes.length; i++) {
+				const code = noRedeemedCodes[i]!;
+				try {
+					const embed = createProgressEmbed(noRedeemedCodes, i, tr);
+					// Never rejects: a lost progress frame must not fail the code.
+					progress = progress
+						.then(() => interaction.editReply({ embeds: [embed] }))
+						.catch(() => {});
+					const [res] = await Promise.all([
+						pacer.run(() =>
+							redeemCodeDirect(uid || "", redeemAllCookie, code.code, locale)
+						),
+						progress
+					]);
 					const result = await handleRedeemResult(
 						code.code,
 						res,
@@ -500,14 +534,14 @@ export default {
 					);
 					code.status = result.status;
 					code.message = result.message;
-
-					await new Promise(resolve => setTimeout(resolve, 3000));
 				} catch (e) {
 					code.status = "failed";
 					code.message = (e as any).message;
 					failedReply(interaction, (e as any).message);
 				}
 			}
+			// The result card must not be overwritten by a late progress frame.
+			await progress;
 
 			// 最終結果顯示
 			const results = {
@@ -534,6 +568,8 @@ export default {
 			}
 
 			// 更新Cookie的邏輯：無論是否有成功兌換，都定期更新Cookie
+			// (not awaited: the user does not wait for it)
+			inBackground("更新 Cookie 失敗", async () => {
 			try {
 				if (results.success.length > 0 || shouldRefreshCookie) {
 					// 從數據庫獲取正確的 cookie 字符串
@@ -561,6 +597,7 @@ export default {
 					`使用者 ${targetUser.id} 的帳號 #${accountIndex} 更新 Cookie 失敗: ${(e as any).message}`
 				);
 			}
+			});
 
 			const manualCardCodes = noRedeemedCodes.map(code => {
 					return {
@@ -609,11 +646,8 @@ export default {
 				await recordedRedeemCodes(database, String(uid));
 
 			try {
-					const res = await redeemCodeDirect(
-						uid,
-						accountCookie,
-						code || "",
-						locale
+					const res = await accountPacer(database, String(uid)).run(() =>
+						redeemCodeDirect(uid, accountCookie, code || "", locale)
 					);
 
 					const result = await handleRedeemResult(
@@ -625,8 +659,8 @@ export default {
 						tr
 					);
 
-					// 成功兌換後維持原本的 Cookie 更新行為
-					if (result.status === "success") {
+					// 成功兌換後維持原本的 Cookie 更新行為 (not awaited)
+					if (result.status === "success") inBackground("更新 Cookie 失敗", async () => {
 						try {
 							const refreshedAccount =
 								await getLegacyAccountAtIndex(
@@ -655,14 +689,13 @@ export default {
 								`使用者 ${targetUser.id} 的帳號 #${accountIndex} 更新 Cookie 失敗: ${(e as any).message}`
 							);
 						}
-					}
+					});
 
 					// 如果此兌換碼來自 codes API，順便帶入獎勵名稱與圖示
 					let matchedCode: RedeemCode | undefined;
 
 					try {
-						const availableCodes =
-							(await getRedeemCodes()) as RedeemCode[];
+						const availableCodes = (await codesPromise!) as RedeemCode[];
 
 						matchedCode = availableCodes.find(
 							item => item.code === code
@@ -830,7 +863,9 @@ function createProgressEmbed(
 		.setDescription(
 			tr("redeem_ProcessingDesc", {
 				noRedeemedCodes: codes.length - currentIndex,
-				seconds: (codes.length - currentIndex) * 3
+				seconds: Math.round(
+					((codes.length - currentIndex) * REDEEM_COOLDOWN_MS) / 1000
+				)
 			}) +
 				"\n\n" +
 				(processedResults
