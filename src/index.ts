@@ -47,6 +47,7 @@ import type { MessageCommandType, SlashCommandType } from "@/types/index.js";
 import { getAllFiles } from "@/utilities/index.js";
 import Logger from "@/utilities/core/logger.js";
 import { ensureCommandLocalizations } from "@/utilities/core/commandLocalizations.js";
+import { startMemoryReclaim } from "@/utilities/core/memoryReclaim.js";
 
 /**
  * @description Discord 客戶端
@@ -90,6 +91,7 @@ const client = new Client({
  */
 const cluster = new ClusterClient(client);
 startTelemetry(client, cluster, 'hsr-discord-bot', 'HSR', config.JLWEBHOOK);
+startMemoryReclaim(client, { label: `cluster ${cluster.id}` });
 
 /**
  * @description 資料庫
