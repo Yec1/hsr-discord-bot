@@ -256,6 +256,7 @@ import {
 } from "./selectmenu.js";
 import { join } from "path";
 import { createCanvas, loadImage, GlobalFonts } from "@napi-rs/canvas";
+import { createDecodedCache, imageBytes } from "../canvas/decodedCache.js";
 import {
 	EmbedBuilder,
 	AttachmentBuilder,
@@ -792,18 +793,16 @@ export const propertyMap: { [key: number]: string } = {
 	71: "Joy"
 };
 
-// 為 loadImageAsync 添加 cache 屬性
-interface LoadImageAsyncFunction {
-	(url: string, fallbackUrl?: string | null): Promise<ImageResult>;
-	cache?: Map<string, any>;
-}
-
-const MAX_CACHE_SIZE = 20; // 最大快取數量
+// Images drawn on profile cards, bounded by decoded bytes (a character portrait is 16 MB once
+// decoded) and emptied when no card has been drawn for a while.
+const profileImages = createDecodedCache<any>({
+	maxBytes: 32 * 1024 * 1024,
+	idleMs: 10 * 60_000,
+	sizeOf: imageBytes
+});
 
 export function clearImageCache(): void {
-	if (loadImageAsync.cache) {
-		loadImageAsync.cache.clear();
-	}
+	profileImages.clear();
 }
 
 const EIDOLON_ICON_SIZE = 48;
@@ -925,89 +924,47 @@ async function drawEidolonIcons(
 	}
 }
 
-const loadImageAsync: LoadImageAsyncFunction = async (
+// 對遠端 URL，先用 axios 下載成 Buffer 再傳給 loadImage
+// 避免 @napi-rs/canvas 的 native HTTP client 在雲端伺服器上被 GitHub CDN RST
+async function fetchImage(url: string): Promise<any> {
+	// 檢查URL是否有效
+	if (!url || url.trim() === "") throw new Error("Invalid URL");
+	let imageSource: string | Buffer = url;
+	if (url.startsWith("http://") || url.startsWith("https://")) {
+		const response = await axios.get(url, {
+			responseType: "arraybuffer",
+			timeout: 15000
+		});
+		imageSource = Buffer.from(response.data);
+	}
+	return loadImage(imageSource);
+}
+
+async function blankImage(): Promise<any> {
+	const canvas = createCanvas(64, 64);
+	const ctx = canvas.getContext("2d");
+	ctx.fillStyle = "#666";
+	ctx.fillRect(0, 0, 64, 64);
+	return loadImage(canvas.toBuffer("image/webp"));
+}
+
+const loadImageAsync = async (
 	url: string,
 	fallbackUrl: string | null = null
 ): Promise<ImageResult> => {
 	try {
-		if (!loadImageAsync.cache) loadImageAsync.cache = new Map();
-
-		// 檢查快取
-		if (loadImageAsync.cache!.has(url)) {
-			const cachedImage = loadImageAsync.cache!.get(url);
-			// 提升快取優先級 (LRU-like behavior for Map)
-			loadImageAsync.cache!.delete(url);
-			loadImageAsync.cache!.set(url, cachedImage);
-			return {
-				image: cachedImage,
-				usedFallback: false
-			};
-		}
-
-		// 下載前檢查快取大小
-		if (loadImageAsync.cache!.size >= MAX_CACHE_SIZE) {
-			// 刪除最舊的快取 (第一個鍵)
-			const firstKey = loadImageAsync.cache!.keys().next().value;
-			if (firstKey) loadImageAsync.cache!.delete(firstKey);
-		}
-
-		// 並行檢查 fallback 快取
-		let fallbackCached = null;
-		if (fallbackUrl && loadImageAsync.cache!.has(fallbackUrl)) {
-			fallbackCached = loadImageAsync.cache!.get(fallbackUrl);
-		}
-
-		// 嘗試載入主圖片
+		// 嘗試載入主圖片（失敗的載入不會留在快取）
 		try {
-			// 檢查URL是否有效
-			if (!url || url.trim() === "") {
-				throw new Error("Invalid URL");
-			}
-
-			// 對遠端 URL，先用 axios 下載成 Buffer 再傳給 loadImage
-			// 避免 @napi-rs/canvas 的 native HTTP client 在雲端伺服器上被 GitHub CDN RST
-			let imageSource: string | Buffer = url;
-			if (url.startsWith("http://") || url.startsWith("https://")) {
-				const response = await axios.get(url, {
-					responseType: "arraybuffer",
-					timeout: 15000
-				});
-				imageSource = Buffer.from(response.data);
-			}
-
-			const image = await loadImage(imageSource);
-			loadImageAsync.cache!.set(url, image);
+			const image = await profileImages.get(url, () => fetchImage(url));
 			return { image, usedFallback: false };
-		} catch (error) {
-			// 如果主圖片載入失敗，使用快取的 fallback 或嘗試載入 fallback
-			if (fallbackCached) {
-				return {
-					image: fallbackCached,
-					usedFallback: true
-				};
-			}
-
+		} catch {
+			// 主圖片載入失敗，使用 fallback
 			if (fallbackUrl && fallbackUrl.trim() !== "") {
 				try {
-					if (!loadImageAsync.cache!.has(fallbackUrl)) {
-						let fallbackSource: string | Buffer = fallbackUrl;
-						if (
-							fallbackUrl.startsWith("http://") ||
-							fallbackUrl.startsWith("https://")
-						) {
-							const fbResponse = await axios.get(fallbackUrl, {
-								responseType: "arraybuffer",
-								timeout: 15000
-							});
-							fallbackSource = Buffer.from(fbResponse.data);
-						}
-						const fallbackImage = await loadImage(fallbackSource);
-						loadImageAsync.cache!.set(fallbackUrl, fallbackImage);
-					}
-					return {
-						image: loadImageAsync.cache!.get(fallbackUrl),
-						usedFallback: true
-					};
+					const image = await profileImages.get(fallbackUrl, () =>
+						fetchImage(fallbackUrl)
+					);
+					return { image, usedFallback: true };
 				} catch (fallbackError) {
 					console.warn(
 						`Failed to load fallback image: ${fallbackUrl}`,
@@ -1020,46 +977,24 @@ const loadImageAsync: LoadImageAsyncFunction = async (
 			const defaultUrl =
 				"./src/assets/image/icon/property/iconAttack.png";
 			try {
-				if (!loadImageAsync.cache!.has(defaultUrl)) {
-					const defaultImage = await loadImage(defaultUrl);
-					loadImageAsync.cache!.set(defaultUrl, defaultImage);
-				}
-				return {
-					image: loadImageAsync.cache!.get(defaultUrl),
-					usedFallback: false
-				};
+				const image = await profileImages.get(defaultUrl, () =>
+					loadImage(defaultUrl)
+				);
+				return { image, usedFallback: false };
 			} catch (defaultError) {
 				console.error(
 					`Failed to load default image: ${defaultUrl}`,
 					(defaultError as Error).message
 				);
 				// 如果連預設圖片都無法載入，創建一個簡單的空白圖片
-				const canvas = createCanvas(64, 64);
-				const ctx = canvas.getContext("2d");
-				ctx.fillStyle = "#666";
-				ctx.fillRect(0, 0, 64, 64);
-				const fallbackImage = await loadImage(
-					canvas.toBuffer("image/webp")
-				);
-				loadImageAsync.cache!.set(defaultUrl, fallbackImage);
-				return {
-					image: fallbackImage,
-					usedFallback: false
-				};
+				const image = await profileImages.get(defaultUrl, blankImage);
+				return { image, usedFallback: false };
 			}
 		}
 	} catch (error) {
 		console.error(`Unexpected error in loadImageAsync: ${url}`, error);
 		// 創建簡單的空白圖片作為最後的備用方案
-		const canvas = createCanvas(64, 64);
-		const ctx = canvas.getContext("2d");
-		ctx.fillStyle = "#666";
-		ctx.fillRect(0, 0, 64, 64);
-		const fallbackImage = await loadImage(canvas.toBuffer("image/webp"));
-		return {
-			image: fallbackImage,
-			usedFallback: false
-		};
+		return { image: await blankImage(), usedFallback: false };
 	}
 };
 
