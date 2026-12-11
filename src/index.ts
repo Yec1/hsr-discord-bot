@@ -1,3 +1,4 @@
+import "./utilities/canvas/loadImageFix.js"; // first: before anything imports @napi-rs/canvas
 import { startTelemetry } from "./telemetry.js";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
