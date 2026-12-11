@@ -20,9 +20,12 @@ import { getSharedImage as getCachedImage } from "@/utilities/hsr/imageCache.js"
 import { Converter } from "opencc-js";
 
 // 簡體轉繁體的輔助函數
-const s2tConverter = Converter({ from: "cn", to: "tw" });
+// Built on first use: the cn→tw dictionary costs ~39 MB of heap per isolate (measured), and this
+// module is loaded at startup for autocomplete, which never converts.
+let s2tConverter: ((text: string) => string) | null = null;
 function s2t(text: string): string {
 	if (!text) return text;
+	s2tConverter ??= Converter({ from: "cn", to: "tw" });
 	return s2tConverter(text);
 }
 

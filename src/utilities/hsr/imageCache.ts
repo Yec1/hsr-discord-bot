@@ -1,21 +1,21 @@
 import { loadImage } from "@napi-rs/canvas";
-import { LruCache } from "./lruCache.js";
+import {
+	createDecodedCache,
+	imageBytes
+} from "../canvas/decodedCache.js";
 
-const MAX_ENTRIES = 40;
-const cache = new LruCache<string, Promise<any>>(MAX_ENTRIES);
+// Bounded by decoded bytes (a forgotten-hall or pool background is 4-13 MB once decoded) and
+// emptied when no card has been drawn for a while.
+const cache = createDecodedCache<any>({
+	maxBytes: 64 * 1024 * 1024,
+	idleMs: 10 * 60_000,
+	sizeOf: imageBytes
+});
 
 // ponytail: one bounded process-wide cache; split by renderer only if eviction contention is measured.
 export function getSharedImage(path: string): Promise<any> {
-	const cached = cache.get(path);
-	if (cached) return cached;
-
-	const pending: Promise<any> = loadImage(path).catch(error => {
-		// a failed load must not stay cached as a rejected promise
-		if (cache.get(path) === pending) cache.delete(path);
-		throw error;
-	});
-	cache.set(path, pending);
-	return pending;
+	// a failed load is not kept, so the next call retries
+	return cache.get(path, () => loadImage(path));
 }
 
 export function clearSharedImageCache(): void {

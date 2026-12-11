@@ -9,7 +9,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { getSimAsset, itemImage, mapLimited } from "../hsr/simulator/assets.js";
 import { RES } from "../hsr/simulator/catalog.js";
-import { LruCache } from "../hsr/lruCache.js";
+import { createDecodedCache, imageBytes } from "./decodedCache.js";
 import type {
 	SimItem,
 	SimPull,
@@ -59,23 +59,18 @@ const paths: Record<string, string> = {
 };
 const elements: Record<string, string> = { Thunder: "lightning" };
 const colors = { 3: "#729acb", 4: "#a78fcd", 5: "#d3ba75" };
-const originals = new LruCache<string, Promise<Image | null>>(40);
+// All 43 originals decode to ~28 MB; dropped again when no card has been drawn for a while.
+const originals = createDecodedCache<Image | null>({
+	maxBytes: 32 * 1024 * 1024,
+	idleMs: 15 * 60_000,
+	sizeOf: imageBytes
+});
 function original(name: string): Promise<Image | null> {
-	const cached = originals.get(name);
-	if (cached) return cached;
 	const path = join(ROOT, "original", `${name}.webp`);
-	if (!existsSync(path)) {
-		const missing = Promise.resolve(null);
-		originals.set(name, missing);
-		return missing;
-	}
-	const pending: Promise<Image | null> = loadImage(path).catch(() => {
-		// a failed load is not cached; the next call retries
-		if (originals.get(name) === pending) originals.delete(name);
-		return null;
-	});
-	originals.set(name, pending);
-	return pending;
+	// a failed load is not cached; the next call retries
+	return originals
+		.get(name, () => (existsSync(path) ? loadImage(path) : null))
+		.catch(() => null);
 }
 function setFont(ctx: SKRSContext2D, size: number, locale: SimLocale): void {
 	ctx.font = `${size}px ${locale === "en" ? "SimDIN" : locale === "cn" ? "SimCN" : "SimTW"}, sans-serif`;

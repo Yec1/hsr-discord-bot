@@ -1,3 +1,4 @@
+import "./utilities/canvas/loadImageFix.js"; // first: before anything imports @napi-rs/canvas
 import { startTelemetry } from "./telemetry.js";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
@@ -5,7 +6,6 @@ import { createRequire } from "module";
 import {
 	Client,
 	GatewayIntentBits,
-	Options,
 	Partials,
 	Collection,
 	ApplicationCommandType
@@ -46,6 +46,8 @@ import type { MessageCommandType, SlashCommandType } from "@/types/index.js";
 import { getAllFiles } from "@/utilities/index.js";
 import Logger from "@/utilities/core/logger.js";
 import { ensureCommandLocalizations } from "@/utilities/core/commandLocalizations.js";
+import { startMemoryReclaim } from "@/utilities/core/memoryReclaim.js";
+import { createMakeCache } from "@/utilities/core/discordCache.js";
 
 /**
  * @description Discord 客戶端
@@ -68,18 +70,7 @@ const client = new Client({
 		agent: discordRestAgent as any
 	},
 	// Only guilds/channels/roles caches are read; drop the rest, keep the bot's own user/member.
-	makeCache: Options.cacheWithLimits({
-		...Options.DefaultMakeCacheSettings,
-		MessageManager: 0,
-		ReactionManager: 0,
-		GuildEmojiManager: 0,
-		GuildStickerManager: 0,
-		PresenceManager: 0,
-		VoiceStateManager: 0,
-		ThreadMemberManager: 0,
-		UserManager: { maxSize: 0, keepOverLimit: (u) => u.id === u.client.user?.id },
-		GuildMemberManager: { maxSize: 0, keepOverLimit: (m) => m.id === m.client.user?.id }
-	}),
+	makeCache: createMakeCache(),
 	shards: getInfo().SHARD_LIST,
 	shardCount: getInfo().TOTAL_SHARDS
 });
@@ -89,6 +80,7 @@ const client = new Client({
  */
 const cluster = new ClusterClient(client);
 startTelemetry(client, cluster, 'hsr-discord-bot', 'HSR', config.JLWEBHOOK);
+startMemoryReclaim(client, { label: `cluster ${cluster.id}` });
 
 /**
  * @description 資料庫
