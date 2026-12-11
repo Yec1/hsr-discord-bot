@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
-import { join } from "node:path";
+import { mkdir, readFile, writeFile, rename, stat, utimes } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import axios from "axios";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { linkedTitle } from "./links.js";
@@ -43,6 +43,52 @@ export function cropBoundaries(width: number, height: number): number[] {
     Math.round((i * height) / count),
   );
 }
+const touch = (file: string) => {
+  const now = new Date();
+  utimes(file, now, now).catch(() => {});
+};
+/** The cache instance per directory, used to rebuild evicted attachments. */
+const restorers = new Map<string, NewsMediaCache>();
+export interface NewsAttachment {
+  file: string;
+  name: string;
+  original?: string;
+  width?: number;
+  height?: number;
+}
+export const newsAttachment = (media: NewsMedia): NewsAttachment => ({
+  file: media.file!,
+  name: media.name!,
+  original: media.original,
+  width: media.width,
+  height: media.height,
+});
+/**
+ * Read a cached attachment. If retention evicted it, rebuild it from the original URL:
+ * file names depend only on the URL and the image bytes, so the stored path comes back.
+ */
+export async function readNewsMedia(
+  f: Omit<NewsAttachment, "name">,
+): Promise<Buffer> {
+  try {
+    const data = await readFile(f.file);
+    if (f.original) touch(f.file);
+    return data;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT" || !f.original)
+      throw error;
+  }
+  const directory = dirname(f.file);
+  const cache = restorers.get(directory) ?? new NewsMediaCache(directory);
+  await cache.prepare({
+    type: "image",
+    url: f.original,
+    identity: f.original,
+    width: f.width ?? 0,
+    height: f.height ?? 0,
+  });
+  return readFile(f.file);
+}
 export class NewsMediaCache {
   private pending = new Map<string, Promise<NewsMedia[]>>();
   constructor(
@@ -63,7 +109,9 @@ export class NewsMediaCache {
       });
       return Buffer.from(response.data);
     },
-  ) {}
+  ) {
+    restorers.set(join(directory), this);
+  }
   async prepare(
     block: Extract<ArticleBlock, { type: "image" }>,
   ): Promise<NewsMedia[]> {
@@ -71,9 +119,9 @@ export class NewsMediaCache {
     if (!pending) {
       pending = this.process(block);
       this.pending.set(block.url, pending);
-      if (this.pending.size > 256)
-        this.pending.delete(this.pending.keys().next().value!);
-      pending.catch(() => this.pending.delete(block.url));
+      // Share in-flight work only: retention may delete files a settled result points to.
+      const settle = () => this.pending.delete(block.url);
+      pending.then(settle, settle);
     }
     return pending;
   }
@@ -85,7 +133,8 @@ export class NewsMediaCache {
     const manifest = join(this.directory, `${urlKey}-${CROP_VERSION}.json`);
     try {
       const saved: NewsMedia[] = JSON.parse(await readFile(manifest, "utf8"));
-      await Promise.all(saved.map((m) => readFile(m.file!)));
+      await Promise.all(saved.map((m) => stat(m.file!)));
+      touch(manifest); // last use, for retention
       return saved;
     } catch {
       /* New URL or incomplete cache: regenerate before publishing the manifest. */

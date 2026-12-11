@@ -3,6 +3,7 @@ import { Events, type BaseInteraction } from "discord.js";
 import { client, cluster } from "../index.js";
 import { getNewsRuntime } from "../utilities/news/runtime.js";
 import { isNewsInteraction } from "../utilities/news/wizard.js";
+import { startNewsMediaRetention } from "../utilities/news/mediaRetention.js";
 
 client.on(Events.InteractionCreate, async (interaction: BaseInteraction) => {
   if (
@@ -16,5 +17,8 @@ client.on(Events.InteractionCreate, async (interaction: BaseInteraction) => {
   else await runtime.wizard.handle(interaction);
 });
 client.once(Events.ClientReady, () => {
-  if (cluster.id === 0) getNewsRuntime(client, "hsr").service.start();
+  if (cluster.id !== 0) return;
+  const runtime = getNewsRuntime(client, "hsr");
+  runtime.service.start();
+  startNewsMediaRetention(runtime.publisher.media.directory);
 });
