@@ -796,7 +796,7 @@ export const propertyMap: { [key: number]: string } = {
 // Images drawn on profile cards, bounded by decoded bytes (a character portrait is 16 MB once
 // decoded) and emptied when no card has been drawn for a while.
 const profileImages = createDecodedCache<any>({
-	maxBytes: 32 * 1024 * 1024,
+	maxBytes: 16 * 1024 * 1024,
 	idleMs: 10 * 60_000,
 	sizeOf: imageBytes
 });

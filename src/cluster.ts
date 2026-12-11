@@ -14,10 +14,10 @@ if (!token) {
 	throw new Error("Discord token is required");
 }
 
-// Every cluster is a worker thread with its own full copy of the bot (~95 MB each, measured), and
-// the guild cache costs the same however it is split; all 24 shards' traffic uses a few percent
-// of one core. So one cluster by default. CLUSTERS=auto restores one per CPU core (8 at 24
-// shards), CLUSTERS=<n> sets the count.
+// Every cluster is a worker thread with its own full copy of the bot (~85 MB footprint each,
+// measured), and the guild cache costs the same however it is split; all 24 shards' traffic uses
+// a few percent of one core. So one cluster by default. CLUSTERS=auto restores one per CPU core
+// (8 at 24 shards), CLUSTERS=<n> sets the count.
 const totalClusters =
 	process.env.CLUSTERS === "auto"
 		? "auto"
