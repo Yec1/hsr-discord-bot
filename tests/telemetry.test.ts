@@ -1,6 +1,7 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import Database from "better-sqlite3";
 import { TelemetryStore, taipeiDay } from "../src/telemetry.js";
 
 // Snapshot thinning: rows older than 7 days are cut to one per hour, and every reader lookup
@@ -61,6 +62,69 @@ describe("telemetry snapshot thinning", () => {
       expect(count("SELECT count(*) n FROM snapshots")).toBe(0);
     } finally {
       db.db.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+// Guild list writes: snapshot() must leave the guilds table exactly as the old "clear all, re-mark current"
+// did (guildEvent() and cleanup() read it), while writing only rows that change.
+describe("telemetry guild writes", () => {
+  it("matches the old full rewrite and writes no guilds pages when the list is unchanged", () => {
+    const dir = mkdtempSync(join(tmpdir(), "bot-telemetry-guilds-"));
+    const store = new TelemetryStore(join(dir, "new.sqlite"), 0);
+    const ref = new Database(join(dir, "ref.sqlite"));
+    try {
+      ref.exec("CREATE TABLE guilds (id TEXT PRIMARY KEY, present INTEGER NOT NULL); CREATE TABLE guild_events (time INTEGER NOT NULL, joined INTEGER NOT NULL);");
+      const refSnapshot = (ids: string[]) => ref.transaction(() => {
+        ref.prepare("UPDATE guilds SET present=0").run();
+        const insert = ref.prepare("INSERT INTO guilds VALUES(?,1) ON CONFLICT(id) DO UPDATE SET present=1");
+        for (const id of ids) insert.run(id);
+      })();
+      const refEvent = (id: string, joined: boolean, now: number) => ref.transaction(() => {
+        const previous = ref.prepare("SELECT present FROM guilds WHERE id=?").get(id) as { present: number } | undefined;
+        if (previous?.present === Number(joined) || (!previous && !joined)) return;
+        ref.prepare("INSERT INTO guilds VALUES(?,?) ON CONFLICT(id) DO UPDATE SET present=excluded.present").run(id, Number(joined));
+        ref.prepare("INSERT INTO guild_events VALUES(?,?)").run(now, Number(joined));
+      })();
+      const state = (d: any) => JSON.stringify([d.prepare("SELECT id,present FROM guilds ORDER BY id").all(), d.prepare("SELECT time,joined FROM guild_events ORDER BY rowid").all()]);
+      let seed = 11; const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; // mulberry32
+      const pool = Array.from({ length: 400 }, (_, i) => String(100000000000 + i * 7919) + "1234567");
+      let current = pool.filter(() => rnd() < 0.6);
+      for (let step = 1; step <= 400; step++) {
+        const r = rnd();
+        if (r < 0.55) {
+          if (rnd() < 0.5) current = current.filter(() => rnd() > 0.02).concat(pool.filter(() => rnd() < 0.01));
+          const ids = step % 50 === 0 ? [] : step % 7 === 0 ? [...current, ...current.slice(0, 5)] : current; // empty list, duplicates
+          store.snapshot({ time: step * 60000, servers: ids.length, users: 1, top: [], session: "s" }, ids);
+          refSnapshot(ids);
+        } else if (r < 0.95) {
+          const id = pool[Math.floor(rnd() * pool.length)]!, joined = rnd() < 0.5;
+          store.guildEvent(id, joined, step); refEvent(id, joined, step);
+        } else {
+          store.cleanup(step * 60000); ref.prepare("DELETE FROM guilds WHERE present=0").run();
+        }
+        expect(state(store.db)).toBe(state(ref));
+      }
+      // An unchanged guild list writes no guilds page: only the snapshot row's pages reach the WAL.
+      store.db.pragma("wal_autocheckpoint = 0");
+      const big = Array.from({ length: 3000 }, (_, i) => String(110000000000 + i * 104729) + "7654321");
+      store.snapshot({ time: 1e9, servers: 3000, users: 1, top: [], session: "s" }, big);
+      const guildPages = new Set((store.db.prepare("SELECT pageno FROM dbstat WHERE name IN ('guilds','sqlite_autoindex_guilds_1')").all() as { pageno: number }[]).map((r) => r.pageno));
+      const written = (tick: number, ids: string[]) => { // guild pages among the WAL frames of one snapshot
+        store.db.pragma("wal_checkpoint(TRUNCATE)");
+        store.snapshot({ time: 1e9 + tick * 60000, servers: ids.length, users: 1, top: [], session: "s" }, ids);
+        const wal = readFileSync(join(dir, "new.sqlite-wal"));
+        let n = 0;
+        for (let o = 32; o + 4120 <= wal.length; o += 4120) if (guildPages.has(wal.readUInt32BE(o))) n++;
+        return n;
+      };
+      const same = written(1, big), changed = written(2, [...big.slice(1), "1999999999999999999"]);
+      expect(guildPages.size).toBeGreaterThan(15);
+      expect(same).toBe(0);
+      expect(changed).toBeLessThanOrEqual(6);
+    } finally {
+      store.db.close(); ref.close();
       rmSync(dir, { recursive: true, force: true });
     }
   });

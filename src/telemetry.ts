@@ -87,7 +87,7 @@ export class TelemetryStore {
       if (previous?.present === Number(joined) || (!previous && !joined)) return;
       this.db.prepare('INSERT INTO guilds VALUES(?,?) ON CONFLICT(id) DO UPDATE SET present=excluded.present').run(id, Number(joined));
       this.db.prepare('INSERT INTO guild_events VALUES(?,?)').run(now, Number(joined));
-    })();
+    }).immediate(); // lock before the read: another cluster's commit in between would fail the upgrade (SQLITE_BUSY_SNAPSHOT)
   }
   // ids is passed only on a full reconciliation; light snapshots leave the guilds table to guildEvent().
   snapshot(value: Totals, ids?: string[]) {
@@ -98,11 +98,14 @@ export class TelemetryStore {
       }
       this.db.prepare('INSERT OR REPLACE INTO snapshots VALUES(?,?,?,?,?)').run(value.time, value.servers, value.users, JSON.stringify(value.top), value.session);
       if (ids) {
-        this.db.prepare('UPDATE guilds SET present=0').run();
-        const insert = this.db.prepare('INSERT INTO guilds VALUES(?,1) ON CONFLICT(id) DO UPDATE SET present=1');
-        for (const id of ids) insert.run(id);
+        // Same end state as clearing every row and re-marking the current ids, but only rows that change are
+        // written: SQLite rewrites a row even when the value is the same, so the old way put every guilds page
+        // into the WAL each minute.
+        const list = JSON.stringify(ids.map(String));
+        this.db.prepare('UPDATE guilds SET present=0 WHERE present<>0 AND id NOT IN (SELECT value FROM json_each(?))').run(list);
+        this.db.prepare('INSERT INTO guilds SELECT value,1 FROM json_each(?) WHERE true ON CONFLICT(id) DO UPDATE SET present=1 WHERE present<>1').run(list);
       }
-    })();
+    }).immediate();
   }
   metrics(end = Date.now(), snapshot?: Totals, start = end - DAY) {
     return this.db.transaction(() => this.readMetrics(end, snapshot, start))();
