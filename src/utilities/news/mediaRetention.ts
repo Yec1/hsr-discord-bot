@@ -4,10 +4,10 @@ import { join } from "node:path";
 /**
  * Retention for data/news-media. Files are grouped by the first 16 hex chars of the
  * URL hash (manifest `<urlHash64>-<version>.json`, data `<urlHash16>-<contentHash20>-<version>-<suffix>`).
- * A group's last use is its newest file use: cache hits touch the manifest's mtime and
- * attachment reads touch the data file. A data file's atime also counts (older builds read
- * the files on every cache hit; manifests are left out because tools read them). Evicted media is rebuilt from its original URL on demand
- * (see `readNewsMedia`), so retention never breaks stored documents.
+ * A group's last use is its newest mtime: cache hits touch the manifest and attachment
+ * reads touch the data file (atime is not used: macOS only updates it on the first read
+ * after a write). Evicted media is rebuilt from its original URL on demand (see
+ * `readNewsMedia`), so retention never breaks stored documents.
  * Only `stat` is used on data files: no content reads.
  */
 export const NEWS_MEDIA_MAX_AGE_MS = 14 * 86_400_000;
@@ -16,8 +16,6 @@ export const NEWS_MEDIA_MAX_BYTES = 300 * 1024 * 1024;
 export const NEWS_MEDIA_GRACE_MS = 86_400_000;
 const TMP_MAX_AGE_MS = 3_600_000;
 const GROUPED = /^([0-9a-f]{16})[0-9a-f]*-/;
-const used = (name: string, s: { mtimeMs: number; atimeMs: number }) =>
-  /\.(json|tmp)$/.test(name) ? s.mtimeMs : Math.max(s.mtimeMs, s.atimeMs);
 
 export interface RetentionOptions {
   maxAgeMs?: number;
@@ -29,7 +27,7 @@ export interface RetentionOptions {
 export interface RetentionFile {
   name: string;
   bytes: number;
-  /** Last use: mtime, or for data files the later of mtime and atime. */
+  /** Last use (mtime). */
   usedMs: number;
 }
 export interface RetentionResult {
@@ -103,7 +101,7 @@ export async function sweepNewsMedia(
       continue; // removed meanwhile
     }
     if (!stats.isFile()) continue;
-    const file = { name, bytes: stats.size, usedMs: used(name, stats) };
+    const file = { name, bytes: stats.size, usedMs: stats.mtimeMs };
     result.files++;
     result.bytes += file.bytes;
     if (name.endsWith(".tmp")) {
@@ -125,7 +123,7 @@ export async function sweepNewsMedia(
       const touched = await Promise.all(
         group.files.map((f) =>
           lstat(join(directory, f.name)).then(
-            (s) => used(f.name, s) > group.lastUse,
+            (s) => s.mtimeMs > group.lastUse,
             () => false,
           ),
         ),
