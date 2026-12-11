@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 import {
   ActionRowBuilder,
   ButtonBuilder,
@@ -13,7 +12,8 @@ import {
 import { COPY, eventTitle } from "./copy.js";
 import { quietText } from "./article.js";
 import type { NewsEvent, NewsLocale } from "./types.js";
-import type { DisplayBlock, NewsMedia } from "./media.js";
+import type { DisplayBlock, NewsAttachment, NewsMedia } from "./media.js";
+import { newsAttachment, readNewsMedia } from "./media.js";
 export interface NewsPage {
   blocks: DisplayBlock[];
 }
@@ -240,7 +240,7 @@ export function renderPage(
     ),
   );
   container.addSeparatorComponents(new SeparatorBuilder());
-  const files: { file: string; name: string }[] = [];
+  const files: NewsAttachment[] = [];
   for (const block of page.blocks) {
     if (block.type === "markdown")
       container.addTextDisplayComponents(
@@ -255,7 +255,7 @@ export function renderPage(
               media.name &&
               !files.some((f) => f.name === media.name)
             )
-              files.push({ file: media.file, name: media.name });
+              files.push(newsAttachment(media));
             return new MediaGalleryItemBuilder()
               .setURL(media.url)
               .setDescription(
@@ -333,7 +333,7 @@ export async function pageRequest(...args: Parameters<typeof renderPage>) {
     files: await Promise.all(
       result.files.map(async (f) => ({
         name: f.name,
-        data: await readFile(f.file),
+        data: await readNewsMedia(f),
         contentType: f.name.endsWith(".png")
           ? "image/png"
           : "application/octet-stream",
