@@ -78,6 +78,8 @@ export default {
 				],
 				components: []
 			}).catch(() => {});
+			// nothing reached the user (expired interaction): fail the command, as a failed defer did
+			if (!interaction.replied && !interaction.deferred) throw error;
 		}
 	}
 };

@@ -11,10 +11,11 @@ export async function acknowledgeIfSlow(
 	interaction: { createdTimestamp: number },
 	work: Promise<unknown>,
 	acknowledge: () => Promise<unknown>,
-	maxWaitMs = 1500
+	maxWaitMs = 800
 ): Promise<boolean> {
+	// the login drain before execute() may already have used up to 1 s of the 3 s
 	const sinceCreated = Date.now() - interaction.createdTimestamp;
-	const waitMs = Math.max(250, Math.min(maxWaitMs, 2500 - sinceCreated));
+	const waitMs = Math.max(250, Math.min(maxWaitMs, 2000 - sinceCreated));
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const slow = await Promise.race([
 		work.then(

@@ -116,6 +116,29 @@ describe("/leaderboard", () => {
 	});
 });
 
+describe("/leaderboard when Discord rejects the reply", () => {
+	it("fails the command when nothing reached the user", async () => {
+		const expired = Object.assign(new Error("Unknown interaction"), {
+			code: 10062
+		});
+		const interaction: any = {
+			createdTimestamp: Date.now(),
+			user: { id: "300" },
+			locale: "zh-TW",
+			deferred: false,
+			replied: false,
+			reply: jest.fn(async () => {
+				throw expired;
+			}),
+			editReply: jest.fn()
+		};
+		await expect(
+			command.execute(interaction, translator as any)
+		).rejects.toBe(expired);
+		expect(interaction.reply).toHaveBeenCalledTimes(2); // menus, then the error embed
+	});
+});
+
 describe("leaderboard select menu", () => {
 	it("answers with one update carrying the same embed and menus as before", async () => {
 		const before = await run(() =>
