@@ -1,4 +1,3 @@
-import axios from "axios";
 import {
 	ActionRowBuilder,
 	EmbedBuilder,
@@ -7,12 +6,10 @@ import {
 } from "discord.js";
 import { database } from "@/index.js";
 import emoji from "@/assets/emoji.js";
-import {
-	getRandomColor,
-	getResolvedUserLocale
-} from "@/utilities/index.js";
+import { getResolvedUserLocale } from "@/utilities/index.js";
 import { getSelectMenu } from "@/utilities/hsr/selectmenu.js";
-import { toStarRailResPath } from "@/utilities/core/i18n.js";
+import { loadCharacterNamesData } from "@/utilities/hsr/jsonManager.js";
+import { acknowledgeIfSlow } from "@/utilities/hsr/leaderboardReply.js";
 import type { TranslationFunction } from "@/types/index.js";
 import type { LeaderboardData } from "@/types/selectMenu.js";
 
@@ -24,18 +21,30 @@ export async function handleLeaderboard(
 	tr: TranslationFunction,
 	value: string
 ): Promise<void> {
-	await interaction.update({
-		embeds: [
-			new EmbedBuilder()
-				.setTitle(tr("Searching"))
-				.setColor(getRandomColor() as any)
-				.setThumbnail(
-					"https://cdn.discordapp.com/attachments/1231256542419095623/1246723955084099678/Bailu.png"
-				)
-		],
-		components: []
-	});
+	// Built from local data in a few ms: answer with one update instead of a "Searching"
+	// update followed by an edit (two serial Discord round trips plus a GitHub download).
+	const payload = buildLeaderboardEntry(interaction, tr, value);
+	payload.catch(() => {});
+	await acknowledgeIfSlow(interaction, payload, () => interaction.deferUpdate());
+	let result: Awaited<typeof payload>;
+	try {
+		result = await payload;
+	} catch (error) {
+		// let the select-menu error path edit the message, as it did after the old "Searching" update
+		if (!interaction.deferred && !interaction.replied)
+			await interaction.deferUpdate().catch(() => {});
+		throw error;
+	}
+	await (interaction.deferred
+		? interaction.editReply(result)
+		: interaction.update(result));
+}
 
+async function buildLeaderboardEntry(
+	interaction: StringSelectMenuInteraction,
+	tr: TranslationFunction,
+	value: string
+) {
 	const leaderboardData: LeaderboardData = (await database.get(
 		`LeaderBoard.${value}`
 	)) ?? {
@@ -49,9 +58,9 @@ export async function handleLeaderboard(
 		interaction.user.id,
 		interaction.locale
 	);
-	const response = await axios.get(
-		`https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/index_min/${toStarRailResPath(locale)}/characters.json`
-	);
+	// Same StarRailRes index_min/{cht,cn,en}/characters.json, from the on-disk copy jsonManager
+	// keeps (refreshed every 24 h) instead of downloading it from GitHub on every pick.
+	const characterNames = (await loadCharacterNamesData(locale)) || {};
 	const selectMenus = await getSelectMenu(
 		interaction as any,
 		tr,
@@ -73,7 +82,7 @@ export async function handleLeaderboard(
 					.join("\n")
 			: `\`${tr("None")}\``;
 
-	await interaction.editReply({
+	return {
 		embeds: [
 			new EmbedBuilder()
 				.setColor(leaderboardData.element.color as any)
@@ -83,9 +92,9 @@ export async function handleLeaderboard(
 						: `${imageHeader}${firstPlace?.avatar || ""}`,
 					name: tr("leaderboard_Title", {
 						z:
-							response.data[leaderboardData.id]?.name === "{NICKNAME}"
+							characterNames[leaderboardData.id]?.name === "{NICKNAME}"
 								? tr("MainCharacter")
-								: response.data[leaderboardData.id]?.name || ""
+								: characterNames[leaderboardData.id]?.name || ""
 					})
 				})
 				.setThumbnail(
@@ -100,5 +109,5 @@ export async function handleLeaderboard(
 		components: selectMenus.map(selectMenu =>
 			new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(selectMenu)
 		)
-	});
+	};
 }
